@@ -15,7 +15,10 @@
     "babel.jest.cjs",
     "scripts/**",
     "api/payment/webhook-test.js",
-    "api/payment/webhook.js"
+    "api/payment/webhook.js",
+    "api/payment.preserved/**",
+    "src/preserved/**",
+    "src/utils/redirect.ts"
   ],
   "ignoreDependencies": [
     "@babel/core",

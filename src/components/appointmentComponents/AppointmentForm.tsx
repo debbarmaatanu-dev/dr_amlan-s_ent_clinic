@@ -470,7 +470,8 @@ export const AppointmentForm: React.FC<AppointmentFormProps> = ({
             <i className="fa-solid fa-ban mr-2" aria-hidden="true"></i>
             Clinic Temporarily Closed
           </>
-        ) : /* PRESERVED slot-limit CTA:
+        ) : (
+          /* PRESERVED slot-limit CTA:
         availableSlots <= 0 ? (
           <>
             <i
@@ -479,8 +480,7 @@ export const AppointmentForm: React.FC<AppointmentFormProps> = ({
             No Online Slots Available
           </>
         ) :
-        */ (
-          <>
+        */ <>
             <i
               className="fa-solid fa-calendar-check mr-2"
               aria-hidden="true"></i>

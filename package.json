@@ -15,7 +15,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit -p tsconfig.no-tests.json && vite build",
-    "lint": "oxlint .",
+    "lint": "oxlint . && oxfmt --check .",
     "lint:app": "oxlint src --ignore-pattern \"**/tests/**\" --ignore-pattern \"**/__tests__/**\" --ignore-pattern \"**/*.test.ts\" --ignore-pattern \"**/*.test.tsx\" --ignore-pattern \"**/*.spec.ts\" --ignore-pattern \"**/*.spec.tsx\"",
     "format": "oxfmt .",
     "format:check": "oxfmt --check .",
@@ -24,7 +24,7 @@
     "tsc:app": "tsc --noEmit -p tsconfig.no-tests.json --pretty false",
     "test": "jest --config jest.config.cjs",
     "test:watch": "jest --config jest.config.cjs --watch",
-    "verify": "bun lint && bun format:check && bun tsc && bun tsc:app && bun run test && bun run fallow:dead",
+    "verify": "bun lint && bun tsc && bun tsc:app && bun run test && bun run fallow:dead",
     "fallow": "fallow",
     "fallow:dead": "fallow dead-code",
     "allow-scripts": "allow-scripts",
