@@ -27,11 +27,11 @@ sequenceDiagram
   Backend-->>Browser: Booking data or failure
 ```
 
-The date is first checked by [`clinicSchedule.ts`](../src/constants/clinicSchedule.ts), then the page reads the slot count through [`appointmentService.ts`](../src/services/appointmentService.ts). The form also validates patient fields. `create-order` sends date, name, gender, age, phone, and a fixed amount of ₹400. The backend repeats schedule, amount, phone, clinic-closure, and slot checks before creating a PhonePe order and a pending booking. The frontend then navigates to the returned checkout URL.
+The date is first checked by [`clinicSchedule.ts`](../src/constants/clinicSchedule.ts), then the page reads the slot count through [`appointmentService.ts`](../src/services/appointmentService.ts). The form also validates patient fields.
 
-On return to `/appointment`, the frontend reads the transaction ID, checks whether a webhook already processed the payment, and falls back to `status-by-transaction`. A successful response is mapped to receipt data and the slot count is refreshed. The backend's booking transaction, not the browser's 30-second cache, assigns the final slot.
+**TEMPORARY (active):** `POST /api/appointment/book-pay-at-clinic` sends date, name, gender, age, phone, and a fixed amount of ₹500. The backend repeats schedule, amount, phone, clinic-closure, and slot checks, then writes `appointment_bookings` immediately with `paymentStatus: pay_at_clinic`. The frontend shows the confirmation receipt (payment collected at the clinic). No PhonePe redirect.
 
-PhonePe webhooks are a separate server-to-server path: `api/payment/webhook.js` on the frontend Vercel project forwards the POST body and Authorization header to backend `POST /payment/webhook`. The backend validates and processes it, records webhook state, and handles duplicate notifications. `api/payment/webhook-test.js` is a test proxy. The proxy uses the server-only `BACKEND_URL` and optional `WEBHOOK_ENDPOINT_PATH` variables; they are distinct from `VITE_API_BACKEND_URL`.
+**PRESERVED PhonePe path (inactive UI, code kept):** `create-order` creates a PhonePe order and pending booking; the frontend navigates to checkout. On return to `/appointment`, the frontend reads the transaction ID, checks webhook status, and falls back to `status-by-transaction`. PhonePe webhooks remain via `api/payment/webhook.js` → backend `POST /payment/webhook`.
 
 ## Appointment lookup and admin operations
 
@@ -45,20 +45,21 @@ The admin download modal retrieves bookings for a chosen date. The admin control
 
 All paths in this table are on the **backend origin**, except the final two proxy paths. JSON responses use `success` for application-level status; callers also handle fetch/parse failures.
 
-| Method and path                                         | Frontend caller                             | Main response/use                                                 |
-| ------------------------------------------------------- | ------------------------------------------- | ----------------------------------------------------------------- |
-| `GET /api/appointment/available-slots?date=YYYY-MM-DD`  | `appointmentService.checkAvailableSlots`    | `availableSlots`; 30-second browser cache                         |
-| `GET /api/appointment/clinic-status`                    | `appStore/clinicSlice`                      | Public manual-closure status and banner message                   |
-| `POST /api/appointment/search`                          | `appointmentSearchApi.searchAppointments`   | `booking` or `bookings` for receipt lookup                        |
-| `POST /api/payment/create-order`                        | `appointmentService.initiatePayment`        | `redirectUrl` for PhonePe checkout                                |
-| `GET /api/payment/webhook-status/:transactionId`        | `appointmentService.resolvePaymentCallback` | Whether a webhook has processed the transaction                   |
-| `GET /api/payment/status-by-transaction/:transactionId` | `appointmentService.resolvePaymentCallback` | Payment status and booking details                                |
-| `GET /api/protected/bookings/:date`                     | `adminBookingsApi.fetchAdminBookings`       | Date's bookings; Firebase bearer token required                   |
-| `GET /api/protected/clinic-status`                      | `adminClinicApi.fetchProtectedClinicStatus` | Admin clinic-control state; bearer token required                 |
-| `POST /api/protected/control-clinic`                    | `adminClinicApi.controlClinicClosure`       | Set `closedFrom` and optional `closedTill`; bearer token required |
-| `POST /api/protected/turn-on-clinic`                    | `adminClinicApi.turnOnClinicBookings`       | Turn bookings on for today; bearer token required                 |
-| `POST /api/payment/webhook`                             | PhonePe to frontend Vercel proxy            | Forwarded to backend `POST /payment/webhook`                      |
-| `GET/POST /api/payment/webhook-test`                    | Proxy connectivity checks                   | Forwarded to backend `/payment/webhook-test`                      |
+| Method and path                                         | Frontend caller                                  | Main response/use                                                 |
+| ------------------------------------------------------- | ------------------------------------------------ | ----------------------------------------------------------------- |
+| `GET /api/appointment/available-slots?date=YYYY-MM-DD`  | `appointmentService.checkAvailableSlots`         | `availableSlots`; 30-second browser cache                         |
+| `GET /api/appointment/clinic-status`                    | `appStore/clinicSlice`                           | Public manual-closure status and banner message                   |
+| `POST /api/appointment/search`                          | `appointmentSearchApi.searchAppointments`        | `booking` or `bookings` for receipt lookup                        |
+| `POST /api/appointment/book-pay-at-clinic`              | `appointmentService.createPayAtClinicBooking`    | Confirmed booking; payment at clinic (TEMPORARY active path)      |
+| `POST /api/payment/create-order`                        | `appointmentService.initiatePayment` (preserved) | `redirectUrl` for PhonePe checkout (inactive UI)                  |
+| `GET /api/payment/webhook-status/:transactionId`        | `appointmentService.resolvePaymentCallback`      | Whether a webhook has processed the transaction                   |
+| `GET /api/payment/status-by-transaction/:transactionId` | `appointmentService.resolvePaymentCallback`      | Payment status and booking details                                |
+| `GET /api/protected/bookings/:date`                     | `adminBookingsApi.fetchAdminBookings`            | Date's bookings; Firebase bearer token required                   |
+| `GET /api/protected/clinic-status`                      | `adminClinicApi.fetchProtectedClinicStatus`      | Admin clinic-control state; bearer token required                 |
+| `POST /api/protected/control-clinic`                    | `adminClinicApi.controlClinicClosure`            | Set `closedFrom` and optional `closedTill`; bearer token required |
+| `POST /api/protected/turn-on-clinic`                    | `adminClinicApi.turnOnClinicBookings`            | Turn bookings on for today; bearer token required                 |
+| `POST /api/payment/webhook`                             | PhonePe to frontend Vercel proxy                 | Forwarded to backend `POST /payment/webhook`                      |
+| `GET/POST /api/payment/webhook-test`                    | Proxy connectivity checks                        | Forwarded to backend `/payment/webhook-test`                      |
 
 The backend implementation is in the sibling `dr_amlan-s_ent_clinic_backend` repository: `src/routes/appointmentRoutes.ts`, `paymentRoutes.ts`, `protected.ts`, and `webhookRoutes.ts`. Its `src/services/bookingService.ts` and `phonePeService.ts` own final booking and payment work.
 

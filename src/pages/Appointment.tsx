@@ -3,7 +3,8 @@ import {
   checkAvailableSlots,
   validateBookingAvailability,
   validateDateConstraints,
-  initiatePayment,
+  createPayAtClinicBooking,
+  // PRESERVED PhonePe path: initiatePayment,
 } from '@/services/appointmentService';
 import type {PaymentBookingData} from '@/types/types';
 import {AlertModal} from '@/components/AlertModal';
@@ -11,6 +12,10 @@ import {SuccessModal} from '@/components/SuccessModal';
 import {useSEO} from '@/hooks/useSEO';
 import {useTheme} from '@/hooks/useTheme';
 import {useClinicStatus} from '@/hooks/useClinicStatus';
+import {
+  getLocalISODaysFromToday,
+  getTodayLocalISO,
+} from '@/utils/calendarDates';
 
 import {AppointmentHeader} from '@/components/appointmentComponents/AppointmentHeader';
 import {SlotAvailability} from '@/components/appointmentComponents/SlotAvailability';
@@ -20,15 +25,19 @@ import {PaymentNote} from '@/components/appointmentComponents/PaymentNote';
 import {useAppStore} from '@/appStore/appStore';
 import {PrivacyPolicyLink} from '@/components/appointmentComponents/PrivacyPolicyLink';
 import {ImportantNotices} from '@/components/appointmentComponents/ImportantNotices';
+import {clearPaymentCallbackSearchParams} from '@/utils/paymentCallbackSession';
+/* PRESERVED PhonePe return-URL helpers:
 import {
-  clearPaymentCallbackSearchParams,
   readPaymentCallbackIdFromUrl,
   resolvePaymentCallbackOnce,
 } from '@/utils/paymentCallbackSession';
+*/
+/* PRESERVED kill-switch imports (removed):
 import {
   PAYMENTS_OUTAGE_USER_MESSAGE,
   PAYMENTS_TEMPORARILY_DISABLED,
 } from '@/constants/paymentGateway';
+*/
 // Lazy load heavy components (only loaded when needed)
 const SearchAppointmentModal = lazy(() =>
   import('@/components/SearchAppointmentModal').then(module => ({
@@ -47,18 +56,20 @@ const AdminControlModal = lazy(() =>
 );
 export const Appointment = (): React.JSX.Element => {
   // Read-only capture — no history mutation here (Strict Mode may re-run this).
+  /* PRESERVED PhonePe return-URL capture (inactive while SDK removed):
   const [paymentCallbackId] = useState<string | null>(() =>
     readPaymentCallbackIdFromUrl(),
   );
+  */
+  const [paymentCallbackId] = useState<string | null>(() => null);
 
   const [selectedDate, setSelectedDate] = useState<string>('');
   const [name, setName] = useState<string>('');
   const [gender, setGender] = useState<string>('');
   const [age, setAge] = useState<string>('');
   const [phone, setPhone] = useState<string>('');
-  const [loading, setLoading] = useState<boolean>(
-    () => paymentCallbackId !== null && !PAYMENTS_TEMPORARILY_DISABLED,
-  );
+  // PRESERVED: () => paymentCallbackId !== null && !PAYMENTS_TEMPORARILY_DISABLED
+  const [loading, setLoading] = useState<boolean>(false);
   const [availableOnlineSlots, setAvailableOnlineSlots] = useState<number>(10);
   const [message, setMessage] = useState<{
     type: 'success' | 'error';
@@ -88,13 +99,8 @@ export const Appointment = (): React.JSX.Element => {
   // Get clinic status (fetched by Navbar - always mounted)
   const {isClinicClosed} = useClinicStatus();
 
-  // Get today's date in YYYY-MM-DD format for min date
-  const today = new Date().toISOString().split('T')[0];
-
-  // Calculate max date (10 days from today)
-  const maxDate = new Date();
-  maxDate.setDate(maxDate.getDate() + 10);
-  const maxDateString = maxDate.toISOString().split('T')[0];
+  const [today] = useState(() => getTodayLocalISO());
+  const [maxDateString] = useState(() => getLocalISODaysFromToday(10));
 
   const fetchAvailableSlots = useCallback(
     async (dateString: string, forceRefresh = false) => {
@@ -112,44 +118,24 @@ export const Appointment = (): React.JSX.Element => {
     [],
   );
 
-  // PhonePe return URL: clear query in an effect; single-flight resolve survives
-  // Strict Mode setup → cleanup → setup without a second backend call or lost result.
+  // TEMPORARY: PhonePe return-URL handling disabled (SDK uninstalled).
+  /* PRESERVED PhonePe callback effect:
   useEffect(() => {
     if (!paymentCallbackId) return;
-
     clearPaymentCallbackSearchParams();
-
-    // Gateway outage: drop return-URL params only; banner already explains the outage.
-    if (PAYMENTS_TEMPORARILY_DISABLED) {
-      return;
-    }
-
     let active = true;
     void resolvePaymentCallbackOnce(paymentCallbackId).then(async result => {
-      if (!active) return;
-
-      if (result.ok) {
-        setBookingData(result.booking);
-        setShowSuccessModal(true);
-        await fetchAvailableSlots(result.booking.date, true);
-      } else {
-        setModalContent({
-          title: result.title,
-          message: result.message,
-          type: 'error',
-        });
-        setShowModal(true);
-      }
-
-      if (active) {
-        setLoading(false);
-      }
+      ...
     });
-
     return () => {
       active = false;
     };
   }, [paymentCallbackId, fetchAvailableSlots]);
+  */
+  useEffect(() => {
+    clearPaymentCallbackSearchParams();
+  }, []);
+  void paymentCallbackId;
 
   const handleDateChange = (date: string) => {
     if (!date) {
@@ -229,11 +215,15 @@ export const Appointment = (): React.JSX.Element => {
       return;
     }
 
+    // TEMPORARY: daily online slot cap disabled (restore when 10-slot limit returns)
+    /* PRESERVED slot-limit gate:
     if (availableOnlineSlots <= 0) {
       // Form component will show no slots message below button
       return;
     }
+    */
 
+    /* PRESERVED kill-switch block:
     if (PAYMENTS_TEMPORARILY_DISABLED) {
       setModalContent({
         title: 'Payments Temporarily Unavailable',
@@ -247,6 +237,7 @@ export const Appointment = (): React.JSX.Element => {
       });
       return;
     }
+    */
 
     setLoading(true);
     setMessage(null);
@@ -276,7 +267,7 @@ export const Appointment = (): React.JSX.Element => {
         return;
       }
 
-      // Step 2: Initiate payment (will redirect to PhonePe)
+      /* PRESERVED PhonePe path (restore when gateway returns):
       const result = await initiatePayment(
         selectedDate,
         name,
@@ -285,12 +276,10 @@ export const Appointment = (): React.JSX.Element => {
         phone,
       );
 
-      // If we reach here, there was an error (redirect should have happened)
       if (!result.success) {
         const errorMessage =
           result.error || 'Failed to initiate payment. Please try again.';
 
-        // Show modal
         setModalContent({
           title: 'Payment Failed',
           message: errorMessage,
@@ -298,11 +287,45 @@ export const Appointment = (): React.JSX.Element => {
         });
         setShowModal(true);
 
-        // Also set text message
         setMessage({
           type: 'error',
           text: errorMessage,
         });
+      }
+      */
+
+      // TEMPORARY: book without PhonePe; payment collected at the clinic
+      const result = await createPayAtClinicBooking(
+        selectedDate,
+        name,
+        gender,
+        ageNum,
+        phone,
+      );
+
+      if (!result.success) {
+        const errorMessage =
+          result.error || 'Failed to book appointment. Please try again.';
+
+        setModalContent({
+          title: 'Booking Failed',
+          message: errorMessage,
+          type: 'error',
+        });
+        setShowModal(true);
+
+        setMessage({
+          type: 'error',
+          text: errorMessage,
+        });
+      } else {
+        setBookingData(result.booking);
+        setShowSuccessModal(true);
+        setName('');
+        setGender('');
+        setAge('');
+        setPhone('');
+        await fetchAvailableSlots(result.booking.date, true);
       }
     } catch (error) {
       logger.error('Error booking appointment:', error);

@@ -12,7 +12,7 @@ Canonical production host (from app SEO and `vercel.json`): [www.dr-major-amlan-
 ## About the clinic
 
 - Comprehensive ENT consultations, allergy testing and immunotherapy, endoscopic/microscopic procedures, serum-specific IgE testing.
-- Consultation fee: ₹400 per visit.
+- Consultation fee: ₹500 per visit (book online, pay at the clinic).
 
 ## Clinic schedule & online booking rules
 
@@ -29,13 +29,13 @@ Schedule copy and client-side date validation live in **`src/constants/clinicSch
 
 **Where it is enforced in the frontend**
 
-- **Booking form:** `appointmentService.validateDateConstraints()` → `validateBookingDate()` before slot check / payment.
+- **Booking form:** `appointmentService.validateDateConstraints()` → `validateBookingDate()` before slot check / booking (pay-at-clinic path; PhonePe `initiatePayment` preserved for restore).
 - **Navbar banner:** `getNavbarScheduleStatus()` — open/closed messaging and colors (orange = scheduled/off-hours closed, red = admin override, blue = open).
 - **Sticky header:** On **Wednesday**, **2nd/4th Saturday**, and **admin override**, the top info banner stays pinned with the nav while scrolling; on other days only the main nav is sticky.
 - **Patient copy:** `CLINIC_SCHEDULE_SUMMARY` (plain text) and `ClinicScheduleSummaryText` (styled JSX for appointment help + home FAQ).
 - **SEO:** `useSEO.ts` meta + JSON-LD; static fallback in `index.html`; `public/sitemap.xml` lastmod on content pages.
 
-Server-side enforcement on payment order creation is on the **backend**; the frontend rules improve UX and catch invalid dates early.
+Server-side enforcement on booking (and preserved payment order creation) is on the **backend**; the frontend rules improve UX and catch invalid dates early.
 
 ## Location & contact
 

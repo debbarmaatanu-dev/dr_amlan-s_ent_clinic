@@ -4,6 +4,7 @@ import {
   checkAvailableSlots,
   clearAllSlotCache,
   clearSlotCache,
+  createPayAtClinicBooking,
   formatDateToDocId,
   initiatePayment,
   validateBookingAvailability,
@@ -14,11 +15,13 @@ jest.mock('../utils/redirect', () => ({
   redirectTo: jest.fn(),
 }));
 
+/* PRESERVED kill-switch mock (paymentGateway no longer imported by active path):
 jest.mock('../constants/paymentGateway', () => ({
   PAYMENTS_TEMPORARILY_DISABLED: false,
   PAYMENTS_OUTAGE_USER_MESSAGE:
     'Online appointment payments are temporarily blocked due to a technical issue with the payment gateway.',
 }));
+*/
 
 describe('appointmentService', () => {
   const fetchMock = jest.fn() as jest.MockedFunction<typeof fetch>;
@@ -133,17 +136,17 @@ describe('appointmentService', () => {
       expect(fetchMock).not.toHaveBeenCalled();
     });
 
-    it('returns unavailable when no slots remain', async () => {
+    // TEMPORARY: with slot cap off, availableSlots 0 still means bookable.
+    // Restore a failing-when-zero assertion when the 10-slot limit returns.
+    it('still treats date as available when API reports 0 slots (cap off)', async () => {
       fetchMock.mockResolvedValue({
         ok: true,
         json: async () => ({success: true, availableSlots: 0}),
       } as Response);
 
-      const result = await validateBookingAvailability('2026-09-03');
-      expect(result).toEqual({
-        isAvailable: false,
+      await expect(validateBookingAvailability('2026-09-03')).resolves.toEqual({
+        isAvailable: true,
         availableSlots: 0,
-        error: 'No slots available for this date.',
       });
     });
 
@@ -170,17 +173,29 @@ describe('appointmentService', () => {
     });
   });
 
-  describe('initiatePayment', () => {
-    it('creates a payment order and redirects to PhonePe', async () => {
+  describe('createPayAtClinicBooking', () => {
+    it('creates a pay-at-clinic booking and returns receipt data', async () => {
       fetchMock.mockResolvedValue({
         ok: true,
         json: async () => ({
           success: true,
-          redirectUrl: 'https://phonepe.test/pay',
+          booking: {
+            slotNumber: 3,
+            date: '2026-09-03',
+            name: 'Test Patient',
+            gender: 'Male',
+            age: 30,
+            phone: '9876543210',
+            amount: 500,
+            paymentId: 'PAY_AT_CLINIC',
+            orderId: 'clinic_abc',
+            paymentMethod: 'pay_at_clinic',
+            paymentStatus: 'pay_at_clinic',
+          },
         }),
       } as Response);
 
-      const result = await initiatePayment(
+      const result = await createPayAtClinicBooking(
         '2026-09-03',
         'Test Patient',
         'Male',
@@ -189,7 +204,7 @@ describe('appointmentService', () => {
       );
 
       expect(fetchMock).toHaveBeenCalledWith(
-        'http://backend.test/api/payment/create-order',
+        'http://backend.test/api/appointment/book-pay-at-clinic',
         {
           method: 'POST',
           headers: {'Content-Type': 'application/json'},
@@ -199,28 +214,22 @@ describe('appointmentService', () => {
             gender: 'Male',
             age: 30,
             phone: '9876543210',
-            amount: 400,
+            amount: 500,
           }),
         },
       );
-      expect(redirectMock).toHaveBeenCalledWith('https://phonepe.test/pay');
-      expect(result).toEqual({success: true});
+      expect(result).toEqual({
+        success: true,
+        booking: expect.objectContaining({
+          slotNumber: 3,
+          paymentStatus: 'pay_at_clinic',
+          paymentId: 'PAY_AT_CLINIC',
+        }),
+      });
     });
 
-    it('maps GEO_RESTRICTED and CLINIC_CLOSED backend codes', async () => {
-      fetchMock.mockResolvedValueOnce({
-        ok: true,
-        json: async () => ({success: false, code: 'GEO_RESTRICTED'}),
-      } as Response);
-
-      await expect(
-        initiatePayment('2026-09-03', 'A', 'Female', 25, '9876543210'),
-      ).resolves.toEqual({
-        success: false,
-        error: expect.stringMatching(/only available in India/i),
-      });
-
-      fetchMock.mockResolvedValueOnce({
+    it('maps CLINIC_CLOSED from the temporary booking endpoint', async () => {
+      fetchMock.mockResolvedValue({
         ok: true,
         json: async () => ({
           success: false,
@@ -230,49 +239,54 @@ describe('appointmentService', () => {
       } as Response);
 
       await expect(
-        initiatePayment('2026-09-03', 'A', 'Female', 25, '9876543210'),
+        createPayAtClinicBooking('2026-09-03', 'A', 'Female', 25, '9876543210'),
       ).resolves.toEqual({
         success: false,
         error: 'Closed by admin',
       });
     });
 
-    it('returns a failure message when create-order throws', async () => {
-      fetchMock.mockRejectedValue(new Error('offline'));
+    it('maps GEO_RESTRICTED from the temporary booking endpoint', async () => {
+      fetchMock.mockResolvedValue({
+        ok: true,
+        json: async () => ({success: false, code: 'GEO_RESTRICTED'}),
+      } as Response);
 
       await expect(
-        initiatePayment('2026-09-03', 'A', 'Male', 40, '9876543210'),
+        createPayAtClinicBooking('2026-09-03', 'A', 'Male', 40, '9876543210'),
       ).resolves.toEqual({
         success: false,
-        error: 'Failed to initiate payment',
+        error: expect.stringMatching(/only available in India/i),
       });
     });
 
-    it('does not call the backend when payments are temporarily disabled', async () => {
-      jest.resetModules();
-      jest.doMock('../constants/paymentGateway', () => ({
-        PAYMENTS_TEMPORARILY_DISABLED: true,
-        PAYMENTS_OUTAGE_USER_MESSAGE: 'Payments blocked for test',
-      }));
-      jest.doMock('../utils/redirect', () => ({
-        redirectTo: jest.fn(),
-      }));
+    it('returns a failure message when book-pay-at-clinic throws', async () => {
+      fetchMock.mockRejectedValue(new Error('offline'));
 
-      const {initiatePayment: blockedInitiatePayment} =
-        await import('./appointmentService');
+      await expect(
+        createPayAtClinicBooking('2026-09-03', 'A', 'Male', 40, '9876543210'),
+      ).resolves.toEqual({
+        success: false,
+        error: 'Failed to book appointment',
+      });
+    });
+  });
 
-      const result = await blockedInitiatePayment(
+  describe('initiatePayment (PhonePe temporarily disabled)', () => {
+    it('returns disabled without calling create-order', async () => {
+      const result = await initiatePayment(
         '2026-09-03',
-        'A',
+        'Test Patient',
         'Male',
-        40,
+        30,
         '9876543210',
       );
 
       expect(fetchMock).not.toHaveBeenCalled();
+      expect(redirectMock).not.toHaveBeenCalled();
       expect(result).toEqual({
         success: false,
-        error: 'Payments blocked for test',
+        error: expect.stringMatching(/temporarily disabled/i),
       });
     });
   });

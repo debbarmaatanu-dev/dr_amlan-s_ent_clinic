@@ -6,12 +6,10 @@ import type {
   PaymentBookingData,
 } from '../types/types';
 import {validateBookingDate} from '../constants/clinicSchedule';
-import {
-  PAYMENTS_OUTAGE_USER_MESSAGE,
-  PAYMENTS_TEMPORARILY_DISABLED,
-} from '../constants/paymentGateway';
 import {logger} from '../utils/logger';
+/* PRESERVED PhonePe redirect helper (used by initiatePayment):
 import {redirectTo} from '../utils/redirect';
+*/
 
 // Re-export types for backward compatibility
 export type {PaymentBookingData, BookingData} from '../types/types';
@@ -145,6 +143,8 @@ export const validateBookingAvailability = async (
 
     const availableSlots = await checkAvailableSlots(dateString);
 
+    // TEMPORARY: daily online slot cap disabled (restore when 10-slot limit returns)
+    /* PRESERVED slot-limit gate:
     if (availableSlots <= 0) {
       return {
         isAvailable: false,
@@ -152,6 +152,7 @@ export const validateBookingAvailability = async (
         error: 'No slots available for this date.',
       };
     }
+    */
 
     return {
       isAvailable: true,
@@ -168,39 +169,31 @@ export const validateBookingAvailability = async (
 };
 
 /**
- * Initiate payment via backend using PhonePe (redirect approach)
+ * TEMPORARY: Book online with payment at the clinic (no PhonePe redirect).
  */
-export const initiatePayment = async (
+export const createPayAtClinicBooking = async (
   date: string,
   name: string,
   gender: string,
   age: number,
   phone: string,
-): Promise<PaymentInitiationResponse> => {
-  if (PAYMENTS_TEMPORARILY_DISABLED) {
-    logger.warn('Payment initiation blocked: gateway temporarily disabled');
-    return {
-      success: false,
-      error: PAYMENTS_OUTAGE_USER_MESSAGE,
-    };
-  }
-
+): Promise<
+  {success: true; booking: PaymentBookingData} | {success: false; error: string}
+> => {
   try {
-    // Step 1: Create payment order on backend
     const response = await fetch(
-      `${import.meta.env.VITE_API_BACKEND_URL}/api/payment/create-order`,
+      `${import.meta.env.VITE_API_BACKEND_URL}/api/appointment/book-pay-at-clinic`,
       {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({date, name, gender, age, phone, amount: 400}),
+        body: JSON.stringify({date, name, gender, age, phone, amount: 500}),
       },
     );
 
     const data = await response.json();
-    logger.log('Backend response:', data);
+    logger.log('Pay-at-clinic booking response:', data);
 
     if (!data.success) {
-      // Handle geolocation restriction specifically
       if (data.code === 'GEO_RESTRICTED') {
         return {
           success: false,
@@ -209,7 +202,6 @@ export const initiatePayment = async (
         };
       }
 
-      // Handle clinic closed by admin
       if (data.code === 'CLINIC_CLOSED') {
         return {
           success: false,
@@ -217,126 +209,65 @@ export const initiatePayment = async (
         };
       }
 
-      return {success: false, error: data.error};
+      return {
+        success: false,
+        error: data.error || 'Failed to book appointment',
+      };
     }
 
-    // Step 2: Redirect to PhonePe payment page
-    logger.log('Redirecting to PhonePe:', data.redirectUrl);
-    redirectTo(data.redirectUrl);
-
-    // This won't be reached due to redirect, but needed for TypeScript
-    return {success: true};
+    return {
+      success: true,
+      booking: {
+        slotNumber: data.booking.slotNumber,
+        date: data.booking.date,
+        name: data.booking.name,
+        gender: data.booking.gender,
+        age: data.booking.age,
+        phone: data.booking.phone,
+        amount: data.booking.amount,
+        paymentId: data.booking.paymentId,
+        orderId: data.booking.orderId,
+        paymentMethod: data.booking.paymentMethod,
+        paymentStatus: data.booking.paymentStatus,
+      },
+    };
   } catch (error) {
-    logger.error('Payment initiation error:', error);
-    return {success: false, error: 'Failed to initiate payment'};
+    logger.error('Pay-at-clinic booking error:', error);
+    return {success: false, error: 'Failed to book appointment'};
   }
+};
+
+/**
+ * TEMPORARY: PhonePe client helpers disabled (backend SDK uninstalled).
+ * Full implementations: `src/preserved/phonepe/appointmentPayment.preserved.ts`
+ */
+export const initiatePayment = async (
+  _date: string,
+  _name: string,
+  _gender: string,
+  _age: number,
+  _phone: string,
+): Promise<PaymentInitiationResponse> => {
+  logger.warn('initiatePayment blocked: PhonePe temporarily disabled');
+  return {
+    success: false,
+    error:
+      'Online PhonePe payments are temporarily disabled. Book online and pay at the clinic.',
+  };
 };
 
 export type PaymentCallbackResult =
   | {ok: true; booking: PaymentBookingData}
   | {ok: false; title: string; message: string};
 
-/**
- * Resolve a PhonePe payment callback transaction into booking data or an error.
- */
 export const resolvePaymentCallback = async (
-  transactionId: string,
+  _transactionId: string,
 ): Promise<PaymentCallbackResult> => {
-  if (PAYMENTS_TEMPORARILY_DISABLED) {
-    logger.warn('Payment callback blocked: gateway temporarily disabled');
-    return {
-      ok: false,
-      title: 'Payments Temporarily Unavailable',
-      message: PAYMENTS_OUTAGE_USER_MESSAGE,
-    };
-  }
-
-  try {
-    const webhookResponse = await fetch(
-      `${import.meta.env.VITE_API_BACKEND_URL}/api/payment/webhook-status/${transactionId}`,
-      {
-        method: 'GET',
-        headers: {'Content-Type': 'application/json'},
-      },
-    );
-
-    const webhookData = await webhookResponse.json();
-
-    if (webhookData.success && webhookData.webhookProcessed) {
-      if (webhookData.eventType === 'CHECKOUT_ORDER_COMPLETED') {
-        const response = await fetch(
-          `${import.meta.env.VITE_API_BACKEND_URL}/api/payment/status-by-transaction/${transactionId}`,
-          {
-            method: 'GET',
-            headers: {'Content-Type': 'application/json'},
-          },
-        );
-
-        const data = await response.json();
-        if (data.success && data.status === 'SUCCESS') {
-          return {
-            ok: true,
-            booking: {
-              slotNumber: data.slotNumber,
-              date: data.date,
-              name: data.name,
-              gender: data.bookingData.gender,
-              age: data.bookingData.age,
-              phone: data.bookingData.phone,
-              amount: 400,
-              paymentId: transactionId,
-              orderId: transactionId,
-            },
-          };
-        }
-      } else if (webhookData.eventType === 'CHECKOUT_ORDER_FAILED') {
-        return {
-          ok: false,
-          title: 'Payment Failed',
-          message: 'Payment was not successful. Please try again.',
-        };
-      }
-    }
-
-    const response = await fetch(
-      `${import.meta.env.VITE_API_BACKEND_URL}/api/payment/status-by-transaction/${transactionId}`,
-      {
-        method: 'GET',
-        headers: {'Content-Type': 'application/json'},
-      },
-    );
-
-    const data = await response.json();
-
-    if (data.success && data.status === 'SUCCESS') {
-      return {
-        ok: true,
-        booking: {
-          slotNumber: data.slotNumber,
-          date: data.date,
-          name: data.name,
-          gender: data.bookingData.gender,
-          age: data.bookingData.age,
-          phone: data.bookingData.phone,
-          amount: 400,
-          paymentId: transactionId,
-          orderId: transactionId,
-        },
-      };
-    }
-
-    return {
-      ok: false,
-      title: 'Payment Failed',
-      message: data.error || 'Payment was not successful. Please try again.',
-    };
-  } catch (error) {
-    logger.error('Error checking payment callback:', error);
-    return {
-      ok: false,
-      title: 'Payment Error',
-      message:
-        'Unable to verify payment status. Please contact support if money was deducted.',
-    };
-  }
+  logger.warn('resolvePaymentCallback blocked: PhonePe temporarily disabled');
+  return {
+    ok: false,
+    title: 'Online payments unavailable',
+    message:
+      'Online PhonePe payments are temporarily disabled. Book online and pay at the clinic.',
+  };
 };

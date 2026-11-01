@@ -40,7 +40,7 @@ export const NavBar = () => {
 
   const [menuOpen, setMenuOpen] = useState<boolean>(false);
   const [showLogoutModal, setShowLogoutModal] = useState<boolean>(false);
-  const [now, setNow] = useState(new Date());
+  const [now, setNow] = useState(() => new Date());
 
   // Refs for clock hands — avoids document.querySelector forced reflow
   const hourHandRef = useRef<HTMLDivElement>(null);

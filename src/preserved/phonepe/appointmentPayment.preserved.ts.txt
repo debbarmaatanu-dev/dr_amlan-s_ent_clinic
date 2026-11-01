@@ -1,0 +1,176 @@
+/**
+ * PRESERVED PhonePe frontend payment helpers (inactive).
+ * Not compiled — listed in tsconfig.app.json exclude.
+ * Restore into src/services/appointmentService.ts when gateway returns.
+ * Note: HEAD snapshot may still show amount 400; production path uses 500.
+ */
+export const initiatePayment = async (
+  date: string,
+  name: string,
+  gender: string,
+  age: number,
+  phone: string,
+): Promise<PaymentInitiationResponse> => {
+  if (PAYMENTS_TEMPORARILY_DISABLED) {
+    logger.warn('Payment initiation blocked: gateway temporarily disabled');
+    return {
+      success: false,
+      error: PAYMENTS_OUTAGE_USER_MESSAGE,
+    };
+  }
+
+  try {
+    // Step 1: Create payment order on backend
+    const response = await fetch(
+      `${import.meta.env.VITE_API_BACKEND_URL}/api/payment/create-order`,
+      {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({date, name, gender, age, phone, amount: 400}),
+      },
+    );
+
+    const data = await response.json();
+    logger.log('Backend response:', data);
+
+    if (!data.success) {
+      // Handle geolocation restriction specifically
+      if (data.code === 'GEO_RESTRICTED') {
+        return {
+          success: false,
+          error:
+            'This service is only available in India. Please contact us if you believe this is an error.',
+        };
+      }
+
+      // Handle clinic closed by admin
+      if (data.code === 'CLINIC_CLOSED') {
+        return {
+          success: false,
+          error: data.error || 'Clinic bookings are temporarily closed.',
+        };
+      }
+
+      return {success: false, error: data.error};
+    }
+
+    // Step 2: Redirect to PhonePe payment page
+    logger.log('Redirecting to PhonePe:', data.redirectUrl);
+    redirectTo(data.redirectUrl);
+
+    // This won't be reached due to redirect, but needed for TypeScript
+    return {success: true};
+  } catch (error) {
+    logger.error('Payment initiation error:', error);
+    return {success: false, error: 'Failed to initiate payment'};
+  }
+};
+
+export type PaymentCallbackResult =
+  | {ok: true; booking: PaymentBookingData}
+  | {ok: false; title: string; message: string};
+
+/**
+ * Resolve a PhonePe payment callback transaction into booking data or an error.
+ */
+export const resolvePaymentCallback = async (
+  transactionId: string,
+): Promise<PaymentCallbackResult> => {
+  if (PAYMENTS_TEMPORARILY_DISABLED) {
+    logger.warn('Payment callback blocked: gateway temporarily disabled');
+    return {
+      ok: false,
+      title: 'Payments Temporarily Unavailable',
+      message: PAYMENTS_OUTAGE_USER_MESSAGE,
+    };
+  }
+
+  try {
+    const webhookResponse = await fetch(
+      `${import.meta.env.VITE_API_BACKEND_URL}/api/payment/webhook-status/${transactionId}`,
+      {
+        method: 'GET',
+        headers: {'Content-Type': 'application/json'},
+      },
+    );
+
+    const webhookData = await webhookResponse.json();
+
+    if (webhookData.success && webhookData.webhookProcessed) {
+      if (webhookData.eventType === 'CHECKOUT_ORDER_COMPLETED') {
+        const response = await fetch(
+          `${import.meta.env.VITE_API_BACKEND_URL}/api/payment/status-by-transaction/${transactionId}`,
+          {
+            method: 'GET',
+            headers: {'Content-Type': 'application/json'},
+          },
+        );
+
+        const data = await response.json();
+        if (data.success && data.status === 'SUCCESS') {
+          return {
+            ok: true,
+            booking: {
+              slotNumber: data.slotNumber,
+              date: data.date,
+              name: data.name,
+              gender: data.bookingData.gender,
+              age: data.bookingData.age,
+              phone: data.bookingData.phone,
+              amount: 400,
+              paymentId: transactionId,
+              orderId: transactionId,
+            },
+          };
+        }
+      } else if (webhookData.eventType === 'CHECKOUT_ORDER_FAILED') {
+        return {
+          ok: false,
+          title: 'Payment Failed',
+          message: 'Payment was not successful. Please try again.',
+        };
+      }
+    }
+
+    const response = await fetch(
+      `${import.meta.env.VITE_API_BACKEND_URL}/api/payment/status-by-transaction/${transactionId}`,
+      {
+        method: 'GET',
+        headers: {'Content-Type': 'application/json'},
+      },
+    );
+
+    const data = await response.json();
+
+    if (data.success && data.status === 'SUCCESS') {
+      return {
+        ok: true,
+        booking: {
+          slotNumber: data.slotNumber,
+          date: data.date,
+          name: data.name,
+          gender: data.bookingData.gender,
+          age: data.bookingData.age,
+          phone: data.bookingData.phone,
+          amount: 400,
+          paymentId: transactionId,
+          orderId: transactionId,
+        },
+      };
+    }
+
+    return {
+      ok: false,
+      title: 'Payment Failed',
+      message: data.error || 'Payment was not successful. Please try again.',
+    };
+  } catch (error) {
+    logger.error('Error checking payment callback:', error);
+    return {
+      ok: false,
+      title: 'Payment Error',
+      message:
+        'Unable to verify payment status. Please contact support if money was deducted.',
+    };
+  }
+}

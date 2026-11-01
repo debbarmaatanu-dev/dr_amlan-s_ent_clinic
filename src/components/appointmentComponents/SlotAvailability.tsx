@@ -76,27 +76,18 @@ export const SlotAvailability: React.FC<SlotAvailabilityProps> = ({
   //   </div>
   // );
 
-  // Show only when slots are full (0 available)
+  // TEMPORARY: daily online slot cap disabled — hide "Fully Booked" banner
+  /* PRESERVED full-day banner (10-slot limit):
   if (availableSlots <= 0) {
     return (
       <div className="mb-6 rounded-lg border-2 border-red-300 bg-red-50 px-4 py-3">
-        <div className="flex items-center justify-between">
-          <div>
-            <p className={`text-sm font-medium ${textColor}`}>Slot Status</p>
-            <p className="text-md font-bold text-red-600">Fully Booked</p>
-          </div>
-          <div>
-            <i className="fa-solid fa-circle-xmark text-lg text-red-500"></i>
-          </div>
-        </div>
-        <p className="mt-2 text-sm text-red-600">
-          No online slots available. Please visit the clinic directly or select
-          another date.
-        </p>
+        ... Fully Booked / No online slots available ...
       </div>
     );
   }
+  */
+  void availableSlots;
 
-  // Don't show anything when slots are available (hide the count)
+  // Don't show slot count while unlimited online booking is active
   return null;
 };

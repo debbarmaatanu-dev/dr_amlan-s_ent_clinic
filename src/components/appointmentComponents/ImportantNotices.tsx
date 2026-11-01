@@ -134,14 +134,19 @@ export const ImportantNotices = (): React.JSX.Element => {
             each month
           </NoticeRow>
           <NoticeRow icon="fa-indian-rupee-sign" label="Consultation fee">
-            <strong>Consultation Fee:</strong> ₹400 (Fixed)
+            {/* PRESERVED: <strong>Consultation Fee:</strong> ₹500 (Fixed) */}
+            {/* PRESERVED PhonePe: ₹500 via secure online payment */}
+            <strong>Consultation Fee:</strong> ₹500 (Fixed) — book online, pay
+            at the clinic
           </NoticeRow>
           <NoticeRow icon="fa-calendar-check" label="Online booking slots">
-            <strong>Online Booking Slots per Day:</strong> 10
+            {/* PRESERVED: <strong>Online Booking Slots per Day:</strong> 10 */}
+            <strong>Online Booking:</strong> Open
           </NoticeRow>
           <NoticeRow icon="fa-users" label="Offline booking slots">
-            <strong>Offline Booking Slots (at clinic):</strong> 10 additional
-            slots available
+            {/* PRESERVED: 10 additional slots available */}
+            <strong>Offline Booking Slots (at clinic):</strong> available at the
+            counter
           </NoticeRow>
         </dl>
       </article>

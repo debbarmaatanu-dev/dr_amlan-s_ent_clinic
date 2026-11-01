@@ -58,11 +58,22 @@ export const FAQ = (): React.JSX.Element => {
       answer: (
         <div>
           <p className="mb-2">
-            <strong>Consultation Fee:</strong> ₹400 (Fixed)
+            <strong>Consultation Fee:</strong> ₹500 (Fixed)
           </p>
+          {/* PRESERVED PhonePe wording:
           <p className="mb-2">
             <strong>Payment Methods:</strong> Online payment via PhonePe (UPI,
             Credit/Debit Cards, Net Banking)
+          </p>
+          <p className="mb-2">
+            <strong>Payment:</strong> The consultation fee will be collected at
+            the clinic during your visit. Online payment via PhonePe is
+            temporarily unavailable.
+          </p>
+          */}
+          <p className="mb-2">
+            <strong>Payment:</strong> Book your slot online; the ₹500
+            consultation fee is payable at the clinic during your visit.
           </p>
         </div>
       ),
@@ -93,12 +104,16 @@ export const FAQ = (): React.JSX.Element => {
       answer: (
         <div>
           <p className="mb-2">
+            {/* PRESERVED: 10 online slots available per day. */}
             <strong>Online Booking:</strong> Visit our Appointment page and fill
-            the booking form. 10 online slots available per day.
+            the booking form. Online booking is open. Book online and pay at the
+            clinic — you will receive a confirmation receipt after booking; the
+            consultation fee is collected during your visit.
           </p>
           <p className="mb-2">
+            {/* PRESERVED: 10 additional offline slots available. */}
             <strong>Offline Booking:</strong> Walk-in at clinic during
-            consultation hours. 10 additional offline slots available.
+            consultation hours. Offline slots are handled at the counter.
           </p>
           <p className="mb-2">
             <strong>Contact:</strong> Call +91 6033521499 or WhatsApp +91
@@ -112,6 +127,7 @@ export const FAQ = (): React.JSX.Element => {
       question: 'What payment methods are accepted?',
       answer: (
         <div>
+          {/* PRESERVED PhonePe payment methods:
           <p className="mb-2">
             We accept secure online payments through PhonePe payment gateway:
           </p>
@@ -125,6 +141,26 @@ export const FAQ = (): React.JSX.Element => {
             All payments are processed securely through PhonePe, an
             RBI-authorized payment gateway with PCI DSS compliance. We do not
             store any card or bank details.
+          </p>
+          <p className="mb-2">
+            For online bookings, the ₹500 consultation fee is payable at the
+            clinic location during your visit.
+          </p>
+          <p className="text-sm">
+            Online payment through PhonePe (UPI, cards, and net banking) is
+            temporarily unavailable and will be restored when the payment
+            gateway is back online.
+          </p>
+          */}
+          <p className="mb-2">
+            <strong>Book online, pay at the clinic:</strong> Online bookings
+            reserve your slot. The ₹500 consultation fee is collected at the
+            clinic location during your visit. No online card or bank payment is
+            taken on this website.
+          </p>
+          <p className="text-sm">
+            You may pay the consultation fee at the clinic by cash or other
+            methods accepted at the counter.
           </p>
         </div>
       ),

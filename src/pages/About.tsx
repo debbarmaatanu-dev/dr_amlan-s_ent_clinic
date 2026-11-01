@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import {ClipLoader} from 'react-spinners';
+import {ClipLoader} from '@/components/ClipLoader';
 import {useTheme} from '@/hooks/useTheme';
 import {useSEO} from '@/hooks/useSEO';
 import {IMAGES} from '@/constants/images';

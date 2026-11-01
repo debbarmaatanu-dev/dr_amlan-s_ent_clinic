@@ -126,8 +126,17 @@ export const PrivacyPolicy = (): React.JSX.Element => {
                       telephone/mobile number, email ID
                     </li>
                     <li>
+                      {/* PRESERVED PhonePe:
                       Payment information: Transaction details (we do not store
                       card/bank details - handled securely by PhonePe)
+                      Payment information: For clinic payments, no online card
+                      or bank details are collected. When online PhonePe
+                      payments are restored, transaction details are handled
+                      securely by PhonePe (we do not store card/bank details).
+                      */}
+                      Payment information: Online booking does not collect card
+                      or bank details. The consultation fee is paid at the
+                      clinic during your visit.
                     </li>
                     <li>
                       Transaction information related to appointments and
@@ -172,23 +181,44 @@ export const PrivacyPolicy = (): React.JSX.Element => {
                       Enterprise-Grade Security Standards
                     </p>
                     <div className="mt-3 space-y-2 text-green-700">
+                      {/* PRESERVED PhonePe-only copy:
                       <p>
                         <strong>Secure Payment Processing:</strong> All payments
-                        are processed through PhonePe, a Reserve Bank of India
-                        (RBI) authorized payment gateway that complies with PCI
-                        DSS (Payment Card Industry Data Security Standard).
+                        are processed through PhonePe...
                       </p>
                       <p>
-                        <strong>No Financial Data Storage:</strong> We do not
-                        store any credit card, debit card, or bank account
-                        information on our servers. All payment details are
-                        handled securely by PhonePe&apos;s encrypted systems.
+                        <strong>No Financial Data Storage:</strong> ...
+                        handled securely by PhonePe's encrypted systems.
                       </p>
                       <p>
                         <strong>Real-time Security:</strong> Payment
                         confirmations are processed in real-time through secure
-                        webhooks with authentication and encryption to ensure
-                        immediate and secure booking confirmation.
+                        webhooks...
+                      </p>
+                      <p>
+                        <strong>PhonePe (temporarily unavailable):</strong> When
+                        restored, online payments will again be processed
+                        through PhonePe, an RBI-authorized gateway with PCI DSS
+                        compliance. We do not store card or bank details on our
+                        servers.
+                      </p>
+                      <p>
+                        Appointment records are created over HTTPS with server
+                        validation. When online payments return, confirmations
+                        will again use authenticated PhonePe webhooks.
+                      </p>
+                      */}
+                      <p>
+                        <strong>Book online, pay at the clinic:</strong> Online
+                        appointments are confirmed without taking payment on
+                        this website. The ₹500 consultation fee is collected at
+                        the clinic during your visit. No card or bank details
+                        are collected during online booking.
+                      </p>
+                      <p>
+                        <strong>Booking confirmation security:</strong>{' '}
+                        Appointment records are created over HTTPS with server
+                        validation.
                       </p>
                     </div>
                   </div>
@@ -233,9 +263,17 @@ export const PrivacyPolicy = (): React.JSX.Element => {
                       service providers:
                     </p>
                     <ul className="list-disc space-y-1 pl-6">
+                      {/* PRESERVED PhonePe partner line (restore with gateway):
                       <li>
                         <strong>PhonePe:</strong> RBI-authorized payment gateway
                         with PCI DSS compliance
+                      </li>
+                      */}
+                      <li>
+                        <strong>Clinic counter payments:</strong> Consultation
+                        fees for online bookings are collected at the clinic; no
+                        online payment gateway is used on this website at
+                        present
                       </li>
                       <li>
                         <strong>Google Firebase:</strong> Enterprise-grade data
@@ -276,39 +314,49 @@ export const PrivacyPolicy = (): React.JSX.Element => {
                       <i className="fa-solid fa-exclamation-triangle mr-2"></i>
                       Payment Issue Refund Policy:
                     </p>
+                    {/* PRESERVED PhonePe-era refund intro:
+                    While online PhonePe payments are temporarily unavailable,
+                    consultation fees are collected at the clinic, so online
+                    booking does not deduct money from your bank account. When
+                    online payments are restored: if payment money was deducted
+                    but you did not receive a booking receipt, a refund will be
+                    provided if you contact us within 2 days of the transaction
+                    date. Refunds will also be issued in case of clinic closure
+                    or doctor unavailability.
+                    */}
                     <p className="mt-2 text-orange-700">
-                      If payment money was deducted from your bank account but
-                      you did not receive a booking receipt, a refund will be
-                      provided. However, you must contact us within 2 days of
-                      the transaction date. Refunds will also be issued in case
-                      of clinic closure or doctor unavailability.
+                      Online booking reserves your appointment slot only. The
+                      consultation fee is paid at the clinic, so booking on this
+                      website does not deduct money from your bank account.
+                      Refunds for clinic-collected fees follow the clinic&apos;s
+                      counter policy. If the clinic is closed or the doctor is
+                      unavailable after you have paid at the clinic, contact us
+                      for assistance.
                     </p>
                   </div>
 
                   <h3 className={`mt-6 text-xl font-semibold ${textColor}`}>
                     Refund Process for Payment Issues
                   </h3>
+                  {/* PRESERVED online-gateway refund steps (restore with gateway):
+                  Eligibility if payment deducted but no receipt; report within
+                  2 days with transaction ID; refund in 5-7 days to original method.
+                  */}
                   <ul className="list-disc space-y-2 pl-6">
                     <li>
-                      <strong>Eligibility:</strong> Refund is only applicable if
-                      payment was deducted but no booking receipt was generated.
+                      <strong>Online booking:</strong> No money is deducted on
+                      this website. The consultation fee is paid at the clinic.
                     </li>
                     <li>
-                      <strong>Time Limit:</strong> You must report the issue
-                      within 2 days of the transaction date.
+                      <strong>Clinic payment issues:</strong> If you paid at the
+                      clinic and need help with a receipt or fee dispute,
+                      contact us with your booking details and registered phone
+                      number.
                     </li>
                     <li>
-                      <strong>Required Information:</strong> Please provide your
-                      transaction ID, payment details, and registered phone
-                      number when contacting us.
-                    </li>
-                    <li>
-                      <strong>Processing Time:</strong> Refunds will be
-                      processed within 5-7 business days after verification.
-                    </li>
-                    <li>
-                      <strong>Refund Method:</strong> Refunds will be credited
-                      back to the original payment method used.
+                      <strong>Clinic closure / doctor unavailability:</strong>{' '}
+                      Contact us for assistance if you have already paid at the
+                      clinic under those circumstances.
                     </li>
                   </ul>
 
@@ -319,8 +367,8 @@ export const PrivacyPolicy = (): React.JSX.Element => {
                     <p className="mt-2 text-blue-700">
                       Contact us immediately at <strong>+91 6033521499</strong>{' '}
                       or email <strong>debbarmaamlan@gmail.com</strong> with
-                      your transaction details if you face any payment-related
-                      issues.
+                      your booking details if you face any payment-related
+                      issues at the clinic.
                     </p>
                   </div>
                 </div>
@@ -348,8 +396,10 @@ export const PrivacyPolicy = (): React.JSX.Element => {
                   </h3>
                   <ul className="list-disc space-y-2 pl-6">
                     <li>
+                      {/* PRESERVED: booked and payment is made */}
                       <strong>No Cancellations:</strong> Once an appointment is
-                      booked and payment is made, it cannot be cancelled.
+                      booked (including online bookings with payment at the
+                      clinic), it cannot be cancelled.
                     </li>
                     <li>
                       <strong>Refunds:</strong> All payments made for

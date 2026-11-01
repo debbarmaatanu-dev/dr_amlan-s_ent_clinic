@@ -87,7 +87,11 @@ export const SuccessModal: React.FC<SuccessModalProps> = ({
               className="mb-2 text-2xl font-bold text-green-600">
               Booking Successful!
             </h2>
-            <p className="text-gray-600">Your appointment has been confirmed</p>
+            {/* PRESERVED: <p className="text-gray-600">Your appointment has been confirmed</p> */}
+            <p className="text-gray-600">
+              Your appointment has been confirmed. Please pay the consultation
+              fee at the clinic during your visit.
+            </p>
           </div>
 
           {/* Receipt */}

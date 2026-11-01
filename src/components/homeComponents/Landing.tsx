@@ -1,7 +1,7 @@
 import {useTheme} from '@/hooks/useTheme';
 import React, {useState} from 'react';
 import {useNavigate} from 'react-router-dom';
-import {ClipLoader} from 'react-spinners';
+import {ClipLoader} from '@/components/ClipLoader';
 
 import {IMAGES} from '@/constants/images';
 

@@ -61,6 +61,33 @@ html {
 }
 
 /* Modal Animation */
+/* Matches react-spinners ClipLoader "clip" keyframes exactly */
+@keyframes clip-loader-spin {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(0.8);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+.clip-loader {
+  display: inline-block;
+  box-sizing: border-box;
+  background: transparent !important;
+  border-radius: 100%;
+  border-style: solid;
+  border-width: 2px;
+  animation-name: clip-loader-spin;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+  animation-delay: 0s;
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;

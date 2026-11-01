@@ -23,12 +23,15 @@ export const FAQSection = () => {
     },
     {
       question: 'What is the consultation fee?',
-      answer: '₹400 (Fixed)',
+      // PRESERVED: answer: '₹500 (Fixed)',
+      // PRESERVED PhonePe: '₹500 via secure online payment'
+      answer: '₹500 (Fixed) — book online, pay at the clinic',
       icon: 'fa-indian-rupee-sign',
     },
     {
       question: 'How to book an appointment?',
-      answer: 'Online or walk-in at clinic',
+      // PRESERVED PhonePe: 'Book online with online payment, or walk-in'
+      answer: 'Book online and pay at the clinic, or walk-in',
       icon: 'fa-calendar-check',
     },
   ];

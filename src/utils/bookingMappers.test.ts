@@ -11,7 +11,7 @@ describe('toPaymentBookingData', () => {
       date: '2026-09-03',
       gender: 'Female',
       age: 30,
-      amount: 400,
+      amount: 500,
       paymentId: 'pay_1',
       orderId: 'ord_1',
       paymentMethod: 'UPI',
@@ -26,12 +26,37 @@ describe('toPaymentBookingData', () => {
       gender: 'Female',
       age: 30,
       phone: '9876543210',
-      amount: 400,
+      amount: 500,
       paymentId: 'pay_1',
       orderId: 'ord_1',
       paymentMethod: 'UPI',
       paymentStatus: 'successful',
       refundInfo: {refundId: 'rf_1', reason: 'n/a'},
     });
+  });
+
+  it('preserves pay-at-clinic status and method for receipt mapping', () => {
+    const row: BookingTableData = {
+      slotNumber: 1,
+      name: 'Clinic Pay',
+      phone: '9876543210',
+      date: '2026-09-04',
+      gender: 'Male',
+      age: 40,
+      amount: 500,
+      paymentId: 'PAY_AT_CLINIC',
+      orderId: 'clinic_1',
+      paymentMethod: 'pay_at_clinic',
+      paymentStatus: 'pay_at_clinic',
+    };
+
+    expect(toPaymentBookingData(row)).toEqual(
+      expect.objectContaining({
+        paymentId: 'PAY_AT_CLINIC',
+        paymentMethod: 'pay_at_clinic',
+        paymentStatus: 'pay_at_clinic',
+        amount: 500,
+      }),
+    );
   });
 });

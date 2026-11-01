@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import {ClipLoader} from 'react-spinners';
+import {ClipLoader} from '@/components/ClipLoader';
 import {ReceiptView} from './shared/ReceiptView';
 import {useModalTheme} from '@/hooks/useModalTheme';
 import {useModalState} from '@/hooks/useModalState';
@@ -283,6 +283,16 @@ export const AdminDownloadModal: React.FC<AdminDownloadModalProps> = ({
                                     className="fa-solid fa-check-circle mr-1"
                                     aria-hidden="true"></i>
                                   Successful
+                                </span>
+                              )}
+                              {booking.paymentStatus === 'pay_at_clinic' && (
+                                <span
+                                  className="inline-flex items-center rounded-full bg-amber-500 px-2.5 py-0.5 text-xs font-medium text-white"
+                                  aria-label="Payment due at clinic">
+                                  <i
+                                    className="fa-solid fa-hospital mr-1"
+                                    aria-hidden="true"></i>
+                                  Pay at Clinic
                                 </span>
                               )}
                               {booking.paymentStatus === 'refund_initiated' && (

@@ -1,9 +1,13 @@
-import React from 'react';
+import React, {useState} from 'react';
 import type {PaymentBookingData} from '../types/types';
 import {
   CLINIC_SCHEDULE_SUMMARY,
   getConsultationHoursLabelForDate,
 } from '@/constants/clinicSchedule';
+import {
+  formatLocalAppointmentDate,
+  formatLocalBookedOnNow,
+} from '@/utils/calendarDates';
 
 interface BookingReceiptProps {
   bookingData: PaymentBookingData;
@@ -12,22 +16,10 @@ interface BookingReceiptProps {
 export const BookingReceipt: React.FC<BookingReceiptProps> = ({
   bookingData,
 }) => {
-  const formattedDate = new Date(
-    bookingData.date + 'T00:00:00',
-  ).toLocaleDateString('en-IN', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  });
-
-  const bookingTime = new Date().toLocaleString('en-IN', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-  });
+  const [formattedDate] = useState(() =>
+    formatLocalAppointmentDate(bookingData.date),
+  );
+  const [bookingTime] = useState(() => formatLocalBookedOnNow());
 
   return (
     <div
@@ -116,41 +108,94 @@ export const BookingReceipt: React.FC<BookingReceiptProps> = ({
       </div>
 
       {/* Payment Details */}
-      <div className="mb-6 rounded-lg bg-green-50 p-4">
-        <h3 className="mb-3 font-semibold text-gray-800">Payment Details</h3>
-        <div className="space-y-2 text-sm">
-          <div className="flex justify-between">
-            <span className="text-gray-600">Amount Paid:</span>
-            <span className="font-bold text-green-600">
-              ₹{bookingData.amount}
-            </span>
-          </div>
-          <div className="flex justify-between">
-            <span className="text-gray-600">Payment Status:</span>
-            <span className="font-semibold text-green-600">Paid</span>
-          </div>
-          {bookingData.paymentMethod && (
-            <div className="flex justify-between">
-              <span className="text-gray-600">Payment Method:</span>
-              <span className="text-gray-800 uppercase">
-                {bookingData.paymentMethod}
-              </span>
+      {(() => {
+        const isPayAtClinic =
+          bookingData.paymentStatus === 'pay_at_clinic' ||
+          bookingData.paymentMethod === 'pay_at_clinic' ||
+          bookingData.paymentId === 'PAY_AT_CLINIC';
+
+        /* PRESERVED PhonePe paid UI:
+        Amount Paid / Payment Status: Paid / Payment Method / Payment ID / Order ID
+        */
+
+        if (isPayAtClinic) {
+          return (
+            <div className="mb-6 rounded-lg bg-amber-50 p-4">
+              <h3 className="mb-3 font-semibold text-gray-800">
+                Payment Details
+              </h3>
+              <div className="space-y-2 text-sm">
+                <div className="flex justify-between">
+                  <span className="text-gray-600">Amount Due:</span>
+                  <span className="font-bold text-amber-700">
+                    ₹{bookingData.amount}
+                  </span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-gray-600">Payment Status:</span>
+                  <span className="font-semibold text-amber-700">
+                    Payable at the clinic
+                  </span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-gray-600">Payment Method:</span>
+                  <span className="text-gray-800">At clinic location</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-gray-600">Booking ID:</span>
+                  <span className="font-mono text-xs text-gray-800">
+                    {bookingData.orderId}
+                  </span>
+                </div>
+              </div>
+              <p className="mt-3 text-xs text-amber-800">
+                Please pay the ₹{bookingData.amount} consultation fee at the
+                clinic during your visit.
+              </p>
             </div>
-          )}
-          <div className="flex justify-between">
-            <span className="text-gray-600">Payment ID:</span>
-            <span className="font-mono text-xs text-gray-800">
-              {bookingData.paymentId}
-            </span>
+          );
+        }
+
+        return (
+          <div className="mb-6 rounded-lg bg-green-50 p-4">
+            <h3 className="mb-3 font-semibold text-gray-800">
+              Payment Details
+            </h3>
+            <div className="space-y-2 text-sm">
+              <div className="flex justify-between">
+                <span className="text-gray-600">Amount Paid:</span>
+                <span className="font-bold text-green-600">
+                  ₹{bookingData.amount}
+                </span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-gray-600">Payment Status:</span>
+                <span className="font-semibold text-green-600">Paid</span>
+              </div>
+              {bookingData.paymentMethod && (
+                <div className="flex justify-between">
+                  <span className="text-gray-600">Payment Method:</span>
+                  <span className="text-gray-800 uppercase">
+                    {bookingData.paymentMethod}
+                  </span>
+                </div>
+              )}
+              <div className="flex justify-between">
+                <span className="text-gray-600">Payment ID:</span>
+                <span className="font-mono text-xs text-gray-800">
+                  {bookingData.paymentId}
+                </span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-gray-600">Order ID:</span>
+                <span className="font-mono text-xs text-gray-800">
+                  {bookingData.orderId}
+                </span>
+              </div>
+            </div>
           </div>
-          <div className="flex justify-between">
-            <span className="text-gray-600">Order ID:</span>
-            <span className="font-mono text-xs text-gray-800">
-              {bookingData.orderId}
-            </span>
-          </div>
-        </div>
-      </div>
+        );
+      })()}
 
       {/* Important Notes */}
       <div className="mb-6 rounded-lg border-l-4 border-yellow-500 bg-yellow-50 p-4">
@@ -160,6 +205,13 @@ export const BookingReceipt: React.FC<BookingReceiptProps> = ({
         <ul className="space-y-1 text-sm text-yellow-700">
           <li>• Please arrive 10 minutes before your scheduled time</li>
           <li className="font-bold">• Bring this E-Receipt for verification</li>
+          {(bookingData.paymentStatus === 'pay_at_clinic' ||
+            bookingData.paymentMethod === 'pay_at_clinic' ||
+            bookingData.paymentId === 'PAY_AT_CLINIC') && (
+            <li className="font-bold">
+              • Payment will be collected at the clinic (₹{bookingData.amount})
+            </li>
+          )}
           <li>• Clinic schedule: {CLINIC_SCHEDULE_SUMMARY}</li>
           <li>• For any queries, call: +91 6033521499</li>
         </ul>

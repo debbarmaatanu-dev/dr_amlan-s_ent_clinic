@@ -1,5 +1,5 @@
 import React, {useState, useEffect} from 'react';
-import {ClipLoader} from 'react-spinners';
+import {ClipLoader} from '@/components/ClipLoader';
 import {useTheme} from '@/hooks/useTheme';
 import {useAppStore} from '@/appStore/appStore';
 import {CLINIC_SCHEDULE_SUMMARY} from '@/constants/clinicSchedule';
@@ -13,6 +13,10 @@ import {
   isManuallyClosedOnDate,
   validateClinicClosureDates,
 } from '@/utils/clinicControlHelpers';
+import {
+  getLocalISODaysFromToday,
+  getTodayLocalISO,
+} from '@/utils/calendarDates';
 
 interface AdminControlModalProps {
   isOpen: boolean;
@@ -42,13 +46,8 @@ export const AdminControlModal: React.FC<AdminControlModalProps> = ({
     };
   }, [isOpen, setMobileNavOpen]);
 
-  // Get today's date in YYYY-MM-DD format
-  const today = new Date().toISOString().split('T')[0];
-
-  // Calculate max date (30 days from today for admin flexibility)
-  const maxDate = new Date();
-  maxDate.setDate(maxDate.getDate() + 30);
-  const maxDateString = maxDate.toISOString().split('T')[0];
+  const [today] = useState(() => getTodayLocalISO());
+  const [maxDateString] = useState(() => getLocalISODaysFromToday(30));
 
   const bgColor = actualTheme === 'light' ? 'bg-white' : 'bg-gray-800';
   const textColor = actualTheme === 'light' ? 'text-gray-700' : 'text-gray-200';
@@ -202,9 +201,16 @@ export const AdminControlModal: React.FC<AdminControlModalProps> = ({
               <strong>• Existing Bookings:</strong> Pre-existing appointments
               will remain valid. Contact patients manually if needed.
             </p>
+            {/* PRESERVED online-gateway mid-payment note:
             <p>
               <strong>• Mid-Payment Protection:</strong> If a patient is paying
               when you close bookings, automatic refund will be initiated.
+            </p>
+            */}
+            <p>
+              <strong>• Online bookings:</strong> Patients book online and pay
+              at the clinic. Closing bookings stops new online slots; existing
+              appointments remain valid.
             </p>
           </div>
         </div>

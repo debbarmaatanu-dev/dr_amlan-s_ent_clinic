@@ -66,11 +66,11 @@ const seoPages: Record<string, SEOData> = {
   },
   '/appointment': {
     title:
-      'Book ENT Appointment Online - Major Amlan Agartala | ₹400 Consultation',
+      'Book ENT Appointment Online - Major Amlan Agartala | ₹500 Consultation',
     description:
-      'Book online appointment with Major Amlan, expert ENT specialist in Agartala, Tripura. ₹400 consultation fee. ' +
+      'Book online appointment with Major Amlan, expert ENT specialist in Agartala, Tripura. ₹500 consultation fee payable at the clinic. ' +
       CLINIC_SCHEDULE_SUMMARY +
-      ' Secure online payment.',
+      /* PRESERVED: ' Secure online payment.' */ ' Payment collected at the clinic.',
     keywords:
       'book ENT appointment online Agartala, ENT consultation fee Tripura, Dr Amlan Debbarma appointment, Major Amlan appointment, online ENT booking Agartala, ENT doctor appointment Tripura, Sunday ENT clinic Agartala, best ENT appointment booking, leading ENT consultation',
     canonicalUrl: 'https://www.dr-major-amlan-ent.in/appointment',
@@ -91,9 +91,9 @@ const seoPages: Record<string, SEOData> = {
     description:
       "Frequently asked questions about Major Amlan's ENT & Allergy Clinic in Agartala, Tripura. Find answers about consultation fees, clinic timings (" +
       CLINIC_SCHEDULE_SUMMARY +
-      '), booking appointments, payment methods, and ENT treatments.',
+      '), booking appointments online with payment at the clinic, and ENT treatments.',
     keywords:
-      'ENT clinic FAQ Agartala, Dr Amlan Debbarma questions, ENT consultation fees Tripura, clinic timings Agartala, Sunday ENT clinic, Wednesday closed, ENT appointment booking, ENT treatment questions',
+      'ENT clinic FAQ Agartala, Dr Amlan Debbarma questions, ENT consultation fees Tripura, book online pay at clinic, clinic timings Agartala, Sunday ENT clinic, Wednesday closed, ENT appointment booking, ENT treatment questions',
     canonicalUrl: 'https://www.dr-major-amlan-ent.in/faq',
   },
 };
@@ -346,7 +346,11 @@ const updateStructuredData = (seo: SEOData, currentPath: string) => {
           name: 'What are the consultation fees and payment options?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Consultation fee is ₹400 (Fixed). We accept online payment via PhonePe including UPI, Credit/Debit Cards, and Net Banking.First follow-up within 2 weeks is free (offline only).',
+            /* PRESERVED PhonePe:
+            text: 'Consultation fee is ₹500 (Fixed). We accept online payment via PhonePe including UPI, Credit/Debit Cards, and Net Banking.First follow-up within 2 weeks is free (offline only).',
+            text: 'Consultation fee is ₹500 (Fixed) and is payable at the clinic during your visit. Online payment via PhonePe is temporarily unavailable. First follow-up within 2 weeks is free (offline only).',
+            */
+            text: 'Consultation fee is ₹500 (Fixed). Book your appointment online; payment is collected at the clinic during your visit. First follow-up within 2 weeks is free (offline only).',
           },
         },
         {
@@ -364,7 +368,8 @@ const updateStructuredData = (seo: SEOData, currentPath: string) => {
           name: 'How do I book an appointment?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'You can book online through our Appointment page (10 slots per day) or walk-in at the clinic during consultation hours (10 additional offline slots). Contact us at +91 6033521499 or WhatsApp +91 6033521499 for assistance.',
+            /* PRESERVED: (10 slots per day) ... (10 additional offline slots) */
+            text: 'Book online through our Appointment page and pay the ₹500 consultation fee at the clinic during your visit, or walk-in during consultation hours. Contact us at +91 6033521499 or WhatsApp +91 6033521499 for assistance.',
           },
         },
         {
@@ -372,7 +377,11 @@ const updateStructuredData = (seo: SEOData, currentPath: string) => {
           name: 'What payment methods are accepted?',
           acceptedAnswer: {
             '@type': 'Answer',
+            /* PRESERVED PhonePe:
             text: 'We accept secure online payments through PhonePe payment gateway including UPI, Credit Cards, Debit Cards, and Net Banking. All payments are processed securely with PCI DSS compliance.',
+            text: 'For online bookings, the ₹500 consultation fee is payable at the clinic location. Online PhonePe payment (UPI, cards, net banking) is temporarily unavailable and will be restored when the gateway is back online.',
+            */
+            text: 'Book online and pay at the clinic. The ₹500 consultation fee for online bookings is collected at the clinic during your visit. No online card or bank payment is taken on this website.',
           },
         },
         {

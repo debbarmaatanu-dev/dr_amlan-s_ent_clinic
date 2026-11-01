@@ -53,26 +53,31 @@ export const loadFontAwesome = () => {
     /* Size classes */
     .fa-2x { font-size: 2em; }
     
-    /* Icon definitions - only the ones we use */
+    /* Icon definitions - only the ones we use (FA6 solid / brands unicode) */
     .fa-shield-halved:before { content: "\\f3ed"; }
     .fa-exclamation-triangle:before { content: "\\f071"; }
+    .fa-triangle-exclamation:before { content: "\\f071"; }
+    .fa-exclamation-circle:before { content: "\\f06a"; }
+    .fa-circle-exclamation:before { content: "\\f06a"; }
+    .fa-info-circle:before { content: "\\f05a"; }
+    .fa-circle-info:before { content: "\\f05a"; }
     .fa-chevron-up:before { content: "\\f077"; }
     .fa-chevron-down:before { content: "\\f078"; }
     .fa-search:before { content: "\\f002"; }
+    .fa-magnifying-glass:before { content: "\\f002"; }
     .fa-pen:before { content: "\\f304"; }
     .fa-download:before { content: "\\f019"; }
-    .fa-circle-exclamation:before { content: "\\f06a"; }
     .fa-xmark:before { content: "\\f00d"; }
+    .fa-times:before { content: "\\f00d"; }
     .fa-lock:before { content: "\\f023"; }
     .fa-shield-check:before { content: "\\f2f3"; }
     .fa-circle-check:before { content: "\\f058"; }
-    .fa-triangle-exclamation:before { content: "\\f071"; }
-    .fa-circle-info:before { content: "\\f05a"; }
-    .fa-circle-xmark:before { content: "\\f057"; }
     .fa-check-circle:before { content: "\\f058"; }
+    .fa-circle-xmark:before { content: "\\f057"; }
     .fa-undo:before { content: "\\f0e2"; }
     .fa-receipt:before { content: "\\f543"; }
     .fa-arrow-left:before { content: "\\f060"; }
+    .fa-arrow-right:before { content: "\\f061"; }
     .fa-check:before { content: "\\f00c"; }
     .fa-sun:before { content: "\\f185"; }
     .fa-moon:before { content: "\\f186"; }
@@ -81,21 +86,21 @@ export const loadFontAwesome = () => {
     .fa-briefcase-medical:before { content: "\\f469"; }
     .fa-microscope:before { content: "\\f610"; }
     .fa-calendar-plus:before { content: "\\f271"; }
+    .fa-calendar-check:before { content: "\\f274"; }
+    .fa-calendar-xmark:before { content: "\\f273"; }
     .fa-user-md:before { content: "\\f0f0"; }
     .fa-clock:before { content: "\\f017"; }
-    .fa-calendar-check:before { content: "\\f274"; }
     .fa-indian-rupee-sign:before { content: "\\e1bc"; }
-    .fa-arrow-right:before { content: "\\f061"; }
     .fa-phone:before { content: "\\f095"; }
     .fa-envelope:before { content: "\\f0e0"; }
     .fa-location-dot:before { content: "\\f3c5"; }
     .fa-ban:before { content: "\\f05e"; }
-    .fa-circle-xmark:before { content: "\\f057"; }
     .fa-credit-card:before { content: "\\f09d"; }
     .fa-users:before { content: "\\f0c0"; }
     .fa-bars:before { content: "\\f0c9"; }
-    .fa-calendar-xmark:before { content: "\\f273"; }
-    
+    .fa-hospital:before { content: "\\f0f8"; }
+    .fa-power-off:before { content: "\\f011"; }
+
     /* Brand icons */
     .fa-whatsapp:before { content: "\\f232"; }
     .fa-facebook:before { content: "\\f09a"; }

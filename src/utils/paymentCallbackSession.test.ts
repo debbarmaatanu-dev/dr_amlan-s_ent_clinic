@@ -41,7 +41,7 @@ describe('paymentCallbackSession', () => {
       gender: 'Female',
       age: 30,
       phone: '9876543210',
-      amount: 400,
+      amount: 500,
       paymentId: 'tx-strict-1',
       orderId: 'tx-strict-1',
     };

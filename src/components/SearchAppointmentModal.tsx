@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import {ClipLoader} from 'react-spinners';
+import {ClipLoader} from '@/components/ClipLoader';
 import {ReceiptView} from './shared/ReceiptView';
 import {useModalTheme} from '@/hooks/useModalTheme';
 import {useModalState} from '@/hooks/useModalState';

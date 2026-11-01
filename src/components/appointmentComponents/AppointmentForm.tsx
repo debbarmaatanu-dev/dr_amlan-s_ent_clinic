@@ -1,9 +1,11 @@
 import React, {useState, useCallback} from 'react';
-import {ClipLoader} from 'react-spinners';
+import {ClipLoader} from '@/components/ClipLoader';
 import {useTheme} from '@/hooks/useTheme';
 import {useClinicStatus} from '@/hooks/useClinicStatus';
 import {ClinicScheduleSummaryText} from '@/components/ClinicScheduleSummaryText';
+/* PRESERVED kill-switch:
 import {PAYMENTS_TEMPORARILY_DISABLED} from '@/constants/paymentGateway';
+*/
 
 interface FieldError {
   field: string;
@@ -48,9 +50,17 @@ export const AppointmentForm: React.FC<AppointmentFormProps> = ({
   const {actualTheme} = useTheme();
   const {isClinicClosed, clinicStatus} = useClinicStatus();
 
+  // Prop still passed from parent; slot-cap UI temporarily commented out below.
+  void availableSlots;
+
   // Field-level validation state
   const [fieldErrors, setFieldErrors] = useState<FieldError[]>([]);
   const [submitAttempted, setSubmitAttempted] = useState(false);
+
+  // After success, parent clears patient fields under the receipt modal.
+  // Derive (don't effect-reset) so empty reset does not show sticky required errors.
+  const patientFieldsEmpty = !name && !gender && !age && !phone;
+  const shouldValidateLive = submitAttempted && !patientFieldsEmpty;
 
   const textColor = actualTheme === 'light' ? 'text-gray-700' : 'text-gray-200';
   const textTertiary =
@@ -118,8 +128,8 @@ export const AppointmentForm: React.FC<AppointmentFormProps> = ({
       ? clinicStatus.displayMessage
       : '';
 
-  // Real-time validation (only after submit attempted)
-  const currentFieldErrors = submitAttempted
+  // Real-time validation (after submit, unless form was cleared after success)
+  const currentFieldErrors = shouldValidateLive
     ? (() => {
         const errors: FieldError[] = [];
 
@@ -434,16 +444,12 @@ export const AppointmentForm: React.FC<AppointmentFormProps> = ({
         type="submit"
         disabled={
           loading ||
-          availableSlots <= 0 ||
-          isClinicClosed ||
-          PAYMENTS_TEMPORARILY_DISABLED
+          /* PRESERVED slot limit: availableSlots <= 0 || */ isClinicClosed
         }
         aria-describedby="submit-help"
         className={`w-full cursor-pointer rounded-lg px-6 py-4 font-semibold text-white transition-all duration-200 focus:ring-4 focus:ring-blue-300 focus:outline-none ${
           loading ||
-          availableSlots <= 0 ||
-          isClinicClosed ||
-          PAYMENTS_TEMPORARILY_DISABLED
+          /* PRESERVED slot limit: availableSlots <= 0 || */ isClinicClosed
             ? 'cursor-not-allowed bg-gray-400'
             : 'bg-blue-600 hover:bg-blue-700 active:scale-95'
         }`}>
@@ -452,29 +458,34 @@ export const AppointmentForm: React.FC<AppointmentFormProps> = ({
             <ClipLoader size={20} color="#ffffff" loading={loading} />
             <span className="ml-2">Processing appointment...</span>
           </span>
-        ) : PAYMENTS_TEMPORARILY_DISABLED ? (
+        ) : /* PRESERVED kill-switch CTA:
+        PAYMENTS_TEMPORARILY_DISABLED ? (
           <>
             <i className="fa-solid fa-ban mr-2" aria-hidden="true"></i>
             Online Payments Temporarily Unavailable
           </>
-        ) : isClinicClosed ? (
+        ) :
+        */ isClinicClosed ? (
           <>
             <i className="fa-solid fa-ban mr-2" aria-hidden="true"></i>
             Clinic Temporarily Closed
           </>
-        ) : availableSlots <= 0 ? (
+        ) : /* PRESERVED slot-limit CTA:
+        availableSlots <= 0 ? (
           <>
             <i
               className="fa-solid fa-calendar-xmark mr-2"
               aria-hidden="true"></i>
             No Online Slots Available
           </>
-        ) : (
+        ) :
+        */ (
           <>
             <i
               className="fa-solid fa-calendar-check mr-2"
               aria-hidden="true"></i>
-            Book Appointment & Pay ₹400
+            {/* PRESERVED: Book Appointment & Pay ₹500 */}
+            Book Appointment (Pay ₹500 at Clinic)
           </>
         )}
       </button>
@@ -506,51 +517,26 @@ export const AppointmentForm: React.FC<AppointmentFormProps> = ({
       )}
 
       {/* No Slots Available Message - Below Button */}
-      {!isClinicClosed &&
-        !PAYMENTS_TEMPORARILY_DISABLED &&
-        availableSlots <= 0 &&
-        selectedDate && (
-          <aside
-            className="mt-3 rounded-lg border border-orange-200 bg-orange-50 p-4"
-            role="alert"
-            aria-live="polite"
-            aria-labelledby="no-slots-heading">
-            <div className="flex items-start">
-              <i
-                className="fa-solid fa-calendar-xmark mt-0.5 mr-3 text-orange-500"
-                aria-hidden="true"></i>
-              <div>
-                <h4
-                  id="no-slots-heading"
-                  className="mb-1 text-sm font-semibold text-orange-800">
-                  No Online Slots Available
-                </h4>
-                <p className="text-sm text-orange-700">
-                  All online slots for{' '}
-                  {new Date(selectedDate).toLocaleDateString('en-IN', {
-                    day: 'numeric',
-                    month: 'short',
-                    year: 'numeric',
-                  })}{' '}
-                  are booked.
-                </p>
-                <p className="mt-2 text-xs text-orange-600">
-                  Please select another date or visit the clinic directly for
-                  walk-in consultation.
-                </p>
-              </div>
-            </div>
-          </aside>
-        )}
+      {/* PRESERVED: !PAYMENTS_TEMPORARILY_DISABLED && */}
+      {/* TEMPORARY: daily online slot cap disabled — restore full-day banner later
+      {!isClinicClosed && availableSlots <= 0 && selectedDate && (
+        <aside ...>No Online Slots Available</aside>
+      )}
+      */}
 
       <p id="submit-help" className="sr-only">
-        {PAYMENTS_TEMPORARILY_DISABLED
+        {/* PRESERVED kill-switch / PhonePe help:
+        PAYMENTS_TEMPORARILY_DISABLED
           ? 'Online payments are temporarily unavailable due to a technical issue with the payment gateway.'
-          : isClinicClosed
-            ? 'Clinic is temporarily closed. Please contact us for urgent consultations.'
-            : availableSlots <= 0
-              ? 'No online slots available. Please select another date or visit clinic directly.'
-              : 'Click to proceed with secure online payment via PhonePe'}
+          : ... 'Click to proceed with secure online payment via PhonePe'
+        */}
+        {/* PRESERVED slot-limit help:
+          availableSlots <= 0
+            ? 'No online slots available. Please select another date or visit clinic directly.'
+        */}
+        {isClinicClosed
+          ? 'Clinic is temporarily closed. Please contact us for urgent consultations.'
+          : 'Click to book your appointment. The consultation fee of ₹500 will be collected at the clinic.'}
       </p>
     </form>
   );

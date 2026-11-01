@@ -22,7 +22,7 @@ describe('searchAppointments', () => {
       gender: 'Female',
       age: 28,
       phone: '9876543210',
-      amount: 400,
+      amount: 500,
       paymentId: 'pay_1',
       orderId: 'ord_1',
     };
