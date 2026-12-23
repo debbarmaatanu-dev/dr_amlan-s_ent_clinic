@@ -30,3 +30,5 @@ coverage
 
 .vercel
 .fallow/*
+# Claude Code personal settings
+.claude/settings.local.json
