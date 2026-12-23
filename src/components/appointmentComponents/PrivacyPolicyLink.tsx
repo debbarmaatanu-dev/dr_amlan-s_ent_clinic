@@ -37,7 +37,7 @@ export const PrivacyPolicyLink = (): React.JSX.Element => {
             {' '}
             REFUND POLICY: If payment is deducted but no booking receipt is
             received, please contact us within 2 days for a refund. Refunds will
-            also be issued in case of clinic closure or doctor unavailability.
+            also be issued in case of closure or doctor unavailability.
           </span>
         </p>
       </div>

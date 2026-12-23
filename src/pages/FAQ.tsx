@@ -42,8 +42,9 @@ export const FAQ = (): React.JSX.Element => {
             <li>Nasal congestion, sinusitis, and allergies</li>
             <li>Throat infections, tonsillitis, and voice disorders</li>
             <li>
-              Advanced Coblation surgeries (tonsil, adenoid, turbinate, polyp,
-              sleep apnea surgeries)
+              ENT laser, now available in Agartala, and advanced Coblation
+              surgeries (tonsil, adenoid, turbinate, polyp, sleep apnea
+              surgeries)
             </li>
             <li>Asthma management and respiratory ENT conditions</li>
             <li>Endoscopic sinus surgery and microscopic ear procedures</li>
@@ -73,19 +74,20 @@ export const FAQ = (): React.JSX.Element => {
           */}
           <p className="mb-2">
             <strong>Payment:</strong> Book your slot online; the ₹500
-            consultation fee is payable at the clinic during your visit.
+            consultation fee is payable during your visit.
           </p>
         </div>
       ),
       category: 'Fees',
     },
     {
-      question: 'What are the clinic timings?',
+      question: 'What are the consultation hours?',
       answer: (
         <div>
           <p className="mb-2">
-            <strong>Evening clinic:</strong> {CLINIC_HOURS_EVENING} (Monday,
-            Tuesday, Thursday, Friday, and Saturdays except 2nd &amp; 4th)
+            <strong>Evening consultation:</strong> {CLINIC_HOURS_EVENING}{' '}
+            (Monday, Tuesday, Thursday, Friday, and Saturdays except 2nd &amp;
+            4th)
           </p>
           <p className="mb-2">
             <strong>Sunday:</strong> {CLINIC_HOURS_SUNDAY} (online booking
@@ -106,14 +108,14 @@ export const FAQ = (): React.JSX.Element => {
           <p className="mb-2">
             {/* PRESERVED: 10 online slots available per day. */}
             <strong>Online Booking:</strong> Visit our Appointment page and fill
-            the booking form. Online booking is open. Book online and pay at the
-            clinic — you will receive a confirmation receipt after booking; the
-            consultation fee is collected during your visit.
+            the booking form. Online booking is open. Book online and pay during
+            your visit — you will receive a confirmation receipt after booking;
+            the consultation fee is collected during your visit.
           </p>
           <p className="mb-2">
             {/* PRESERVED: 10 additional offline slots available. */}
-            <strong>Offline Booking:</strong> Walk-in at clinic during
-            consultation hours. Offline slots are handled at the counter.
+            <strong>Offline Booking:</strong> Walk in during consultation hours.
+            Offline slots are handled at the counter.
           </p>
           <p className="mb-2">
             <strong>Contact:</strong> Call +91 6033521499 or WhatsApp +91
@@ -153,13 +155,13 @@ export const FAQ = (): React.JSX.Element => {
           </p>
           */}
           <p className="mb-2">
-            <strong>Book online, pay at the clinic:</strong> Online bookings
+            <strong>Book online, pay during your visit:</strong> Online bookings
             reserve your slot. The ₹500 consultation fee is collected at the
-            clinic location during your visit. No online card or bank payment is
-            taken on this website.
+            counter during your visit. No online card or bank payment is taken
+            on this website.
           </p>
           <p className="text-sm">
-            You may pay the consultation fee at the clinic by cash or other
+            You may pay the consultation fee during your visit by cash or other
             methods accepted at the counter.
           </p>
         </div>
@@ -290,7 +292,7 @@ export const FAQ = (): React.JSX.Element => {
               className={`mb-6 flex shrink-0 items-center justify-center rounded-2xl bg-white p-3 shadow-lg`}>
               <img
                 src={logo}
-                alt="Major Amlan's ENT & Allergy Clinic Logo"
+                alt="Major Amlan's ENT & Allergy Care Logo"
                 className="h-40 w-40 object-contain"
                 width="160"
                 height="160"
@@ -303,8 +305,8 @@ export const FAQ = (): React.JSX.Element => {
               <span className="absolute right-0 -bottom-1 h-1 w-1/2 rounded bg-yellow-400"></span>
             </h1>
             <p className={`text-center text-lg ${textSecondary}`}>
-              Find answers to common questions about our ENT clinic, services,
-              and appointments
+              Find answers to common questions about Major Amlan&apos;s ENT
+              &amp; Allergy Care, services, and appointments
             </p>
           </header>
 

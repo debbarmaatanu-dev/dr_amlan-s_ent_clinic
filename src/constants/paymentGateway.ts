@@ -4,10 +4,10 @@
  */
 export const USE_PAY_AT_CLINIC_BOOKING = true;
 
-export const PAY_AT_CLINIC_TITLE = 'Book online — pay at the clinic';
+export const PAY_AT_CLINIC_TITLE = 'Book online — pay during your visit';
 
 export const PAY_AT_CLINIC_USER_MESSAGE =
-  'Online booking is open. Confirm your slot here; the ₹500 consultation fee is collected at the clinic during your visit.';
+  'Online booking is open. Confirm your slot here; the ₹500 consultation fee is collected at the counter during your visit.';
 
 export const PAY_AT_CLINIC_CONTACT_HINT =
   'Call or WhatsApp +91 6033521499 for appointment assistance.';

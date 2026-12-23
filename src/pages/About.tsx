@@ -85,16 +85,18 @@ export const About = (): React.JSX.Element => {
                   Dr. Debbarma is an otolaryngologist specializing in sinus
                   disorders, endoscopic nasal surgery, adenotonsillectomy, head
                   and neck surgeries, endoscopic and microscopic ear surgeries,
-                  vertigo, allergy treatment, and advanced coblation surgeries.
-                  With a wide range of clinical experience, service was rendered
-                  in the Army Medical Corps, including combat duties during
-                  counter-terrorism operations in Jammu and Kashmir, along with
-                  medical care provided to troops to keep them fighting fit in
-                  the Siachen Glacier, the highest battlefield in the world.
-                  Currently working as an ENT Surgeon at Tripura Medical
-                  College, dedication remains focused on providing
-                  patient-centered, evidence-based care for both adults and
-                  children.
+                  vertigo, allergy treatment, ENT laser, and advanced coblation
+                  surgeries. With a wide range of clinical experience, service
+                  was rendered in the Army Medical Corps, including combat
+                  duties during counter-terrorism operations in Jammu and
+                  Kashmir, along with medical care provided to troops to keep
+                  them fighting fit in the Siachen Glacier, the highest
+                  battlefield in the world. Currently working as an ENT Surgeon
+                  at Tripura Medical College, dedication remains focused on
+                  providing patient-centered, evidence-based care for both
+                  adults and children. He consults at Major Amlan&apos;s ENT
+                  &amp; Allergy Care, an ENT and allergy care centre in Agartala
+                  for consultation, daycare procedures, and ENT surgery.
                 </p>
               </div>
             </div>

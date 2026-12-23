@@ -468,7 +468,7 @@ export const AppointmentForm: React.FC<AppointmentFormProps> = ({
         */ isClinicClosed ? (
           <>
             <i className="fa-solid fa-ban mr-2" aria-hidden="true"></i>
-            Clinic Temporarily Closed
+            Temporarily Closed
           </>
         ) : (
           /* PRESERVED slot-limit CTA:
@@ -485,7 +485,7 @@ export const AppointmentForm: React.FC<AppointmentFormProps> = ({
               className="fa-solid fa-calendar-check mr-2"
               aria-hidden="true"></i>
             {/* PRESERVED: Book Appointment & Pay ₹500 */}
-            Book Appointment (Pay ₹500 at Clinic)
+            Book Appointment (Pay ₹500 during your visit)
           </>
         )}
       </button>
@@ -505,7 +505,7 @@ export const AppointmentForm: React.FC<AppointmentFormProps> = ({
               <h4
                 id="clinic-closed-heading"
                 className="mb-1 text-sm font-semibold text-red-800">
-                Clinic Temporarily Closed
+                Temporarily Closed
               </h4>
               <p className="text-sm text-red-700">{clinicClosedMessage}</p>
               <p className="mt-2 text-xs text-red-600">
@@ -532,11 +532,11 @@ export const AppointmentForm: React.FC<AppointmentFormProps> = ({
         */}
         {/* PRESERVED slot-limit help:
           availableSlots <= 0
-            ? 'No online slots available. Please select another date or visit clinic directly.'
+            ? 'No online slots available. Please select another date or visit in person.'
         */}
         {isClinicClosed
-          ? 'Clinic is temporarily closed. Please contact us for urgent consultations.'
-          : 'Click to book your appointment. The consultation fee of ₹500 will be collected at the clinic.'}
+          ? 'Temporarily closed. Please contact us for urgent consultations.'
+          : 'Click to book your appointment. The consultation fee of ₹500 will be collected during your visit.'}
       </p>
     </form>
   );

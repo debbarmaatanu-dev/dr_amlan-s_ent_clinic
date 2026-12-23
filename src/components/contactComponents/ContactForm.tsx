@@ -57,7 +57,7 @@ export const ContactForm: React.FC = () => {
             Send us a Message
           </h2>
           <p className={`mb-4 text-sm ${textSecondary}`}>
-            Get in touch with Major Amlan&apos;s ENT &amp; Allergy Clinic for
+            Get in touch with Major Amlan&apos;s ENT &amp; Allergy Care for
             inquiries or appointment assistance.
           </p>
         </header>

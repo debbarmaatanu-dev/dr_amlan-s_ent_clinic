@@ -83,7 +83,7 @@ export function Footer() {
             <header className="flex items-center space-x-4">
               <img
                 src={logo}
-                alt="Major Amlan's ENT & Allergy Clinic Logo"
+                alt="Major Amlan's ENT & Allergy Care Logo"
                 className="h-18 w-18 object-contain"
                 width="72"
                 height="72"
@@ -93,7 +93,7 @@ export function Footer() {
                 <h2
                   id="clinic-info-heading"
                   className="text-xl font-bold text-blue-600">
-                  Major Amlan&apos;s ENT &amp; Allergy Clinic
+                  Major Amlan&apos;s ENT &amp; Allergy Care
                 </h2>
                 <p
                   className={`text-md sm:text-sm ${getTextColor(actualTheme)}`}>
@@ -117,7 +117,7 @@ export function Footer() {
                   <a
                     className="cursor-pointer text-blue-600 hover:text-blue-800 focus:ring-2 focus:ring-blue-600 focus:ring-offset-2 focus:outline-none"
                     href="tel:+916033521499"
-                    aria-label="Call clinic at +91 6033521499">
+                    aria-label="Call us at +91 6033521499">
                     <span className={`${getTextColor(actualTheme)}`}>PH:</span>{' '}
                     +91 6033521499
                   </a>
@@ -139,7 +139,7 @@ export function Footer() {
                 className={`${actualTheme === 'light' ? 'text-gray-500' : 'text-gray-300'} text-md max-w-62 not-italic leading-snug sm:text-sm`}
                 aria-labelledby="clinic-address">
                 <h3 id="clinic-address" className="sr-only">
-                  Clinic Address
+                  Address
                 </h3>
                 <p className={`${getTextColor(actualTheme)} mb-1`}>Address:</p>
                 <p>Capital pathlab,</p>
@@ -199,7 +199,7 @@ export function Footer() {
             <h2
               id="location-heading"
               className={`mb-4 text-center text-2xl font-semibold sm:text-lg ${getTextColor(actualTheme)}`}>
-              Clinic Location
+              Our Location
             </h2>
             {/* mapRef container always rendered — preserves h-64 layout so no CLS */}
             <div
@@ -207,15 +207,15 @@ export function Footer() {
               className="flex h-64 w-full items-center justify-center border-gray-600 bg-gray-700">
               {mapVisible ? (
                 <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1824.7221673939662!2d91.27093479839479!3d23.838350600000005!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3753f5f9892cd077%3A0xfff222b42806a678!2sDr.%20(Major)%20Amlan&#39;s%20ENT%20clinic!5e0!3m2!1sen!2sin!4v1764597791497!5m2!1sen!2sin"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1824.7221673939662!2d91.27093479839479!3d23.838350600000005!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3753f5f9892cd077%3A0xfff222b42806a678!2sMajor%20Amlan&#39;s%20ENT%20%26%20Allergy%20Care!5e0!3m2!1sen!2sin!4v1764597791497!5m2!1sen!2sin"
                   width="100%"
                   height="256"
                   style={{border: '0.5px solid #6a7282', borderRadius: '8px'}}
                   allowFullScreen
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                  title="Major Amlan's ENT & Allergy Clinic location on Google Maps"
-                  aria-label="Interactive map showing clinic location at Capital pathlab, in between Sankar Chowmuhani and Bijoykumar Chowmuhani, near Lenskart, Agartala"
+                  title="Major Amlan's ENT & Allergy Care location on Google Maps"
+                  aria-label="Interactive map showing Major Amlan's ENT & Allergy Care location at Capital pathlab, in between Sankar Chowmuhani and Bijoykumar Chowmuhani, near Lenskart, Agartala"
                 />
               ) : (
                 // Placeholder shown before map loads — preserves layout, no CLS
@@ -272,7 +272,7 @@ export function Footer() {
         <div
           className={`text-md mt-8 flex flex-col items-center justify-between border-t sm:text-sm ${getTextColor(actualTheme)} pt-6 text-sm text-gray-600 md:flex-row`}>
           <div className="flex flex-col items-center justify-center gap-2 text-center sm:items-start sm:justify-start sm:text-start">
-            <p>© 2026 Major Amlan&apos;s ENT &amp; Allergy Clinic</p>
+            <p>© 2026 Major Amlan&apos;s ENT &amp; Allergy Care</p>
             <p>All Rights Reserved.</p>
             <button
               onClick={() => handleNav('/privacy-policy')}

@@ -17,7 +17,7 @@ export const FAQSection = () => {
     icon: string;
   }[] = [
     {
-      question: 'What are the clinic timings?',
+      question: 'What are the consultation hours?',
       answer: <ClinicScheduleSummaryText />,
       icon: 'fa-clock',
     },
@@ -25,13 +25,13 @@ export const FAQSection = () => {
       question: 'What is the consultation fee?',
       // PRESERVED: answer: '₹500 (Fixed)',
       // PRESERVED PhonePe: '₹500 via secure online payment'
-      answer: '₹500 (Fixed) — book online, pay at the clinic',
+      answer: '₹500 (Fixed) — book online, pay during your visit',
       icon: 'fa-indian-rupee-sign',
     },
     {
       question: 'How to book an appointment?',
       // PRESERVED PhonePe: 'Book online with online payment, or walk-in'
-      answer: 'Book online and pay at the clinic, or walk-in',
+      answer: 'Book online and pay during your visit, or walk in',
       icon: 'fa-calendar-check',
     },
   ];
@@ -53,7 +53,7 @@ export const FAQSection = () => {
             Quick Answers
           </h2>
           <p className={`text-lg ${textColor} opacity-80`}>
-            Common questions about our clinic
+            Common questions about Major Amlan&apos;s ENT &amp; Allergy Care
           </p>
         </header>
 

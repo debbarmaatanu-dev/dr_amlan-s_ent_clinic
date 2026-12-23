@@ -28,7 +28,7 @@ export const BookingReceipt: React.FC<BookingReceiptProps> = ({
       {/* Header */}
       <div className="mb-6 border-b-2 border-blue-600 pb-4 text-center">
         <h1 className="text-2xl font-bold text-blue-600">
-          Major Amlan&apos;s ENT &amp; Allergy Clinic
+          Major Amlan&apos;s ENT &amp; Allergy Care
         </h1>
         <p className="text-sm text-gray-600">MBBS, MS ENT</p>
         <p className="text-sm text-gray-600">Army Medical Corps (Retd.)</p>
@@ -134,12 +134,12 @@ export const BookingReceipt: React.FC<BookingReceiptProps> = ({
                 <div className="flex justify-between">
                   <span className="text-gray-600">Payment Status:</span>
                   <span className="font-semibold text-amber-700">
-                    Payable at the clinic
+                    Payable during your visit
                   </span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-gray-600">Payment Method:</span>
-                  <span className="text-gray-800">At clinic location</span>
+                  <span className="text-gray-800">At the counter</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-gray-600">Booking ID:</span>
@@ -149,8 +149,8 @@ export const BookingReceipt: React.FC<BookingReceiptProps> = ({
                 </div>
               </div>
               <p className="mt-3 text-xs text-amber-800">
-                Please pay the ₹{bookingData.amount} consultation fee at the
-                clinic during your visit.
+                Please pay the ₹{bookingData.amount} consultation fee during
+                your visit.
               </p>
             </div>
           );
@@ -209,10 +209,11 @@ export const BookingReceipt: React.FC<BookingReceiptProps> = ({
             bookingData.paymentMethod === 'pay_at_clinic' ||
             bookingData.paymentId === 'PAY_AT_CLINIC') && (
             <li className="font-bold">
-              • Payment will be collected at the clinic (₹{bookingData.amount})
+              • Payment will be collected during your visit (₹
+              {bookingData.amount})
             </li>
           )}
-          <li>• Clinic schedule: {CLINIC_SCHEDULE_SUMMARY}</li>
+          <li>• Consultation hours: {CLINIC_SCHEDULE_SUMMARY}</li>
           <li>• For any queries, call: +91 6033521499</li>
         </ul>
       </div>
@@ -223,7 +224,7 @@ export const BookingReceipt: React.FC<BookingReceiptProps> = ({
           This is a computer-generated receipt and does not require signature
         </p>
         <p className="mt-1">
-          Thank you for choosing Major Amlan&apos;s ENT &amp; Allergy Clinic
+          Thank you for choosing Major Amlan&apos;s ENT &amp; Allergy Care
         </p>
       </div>
     </div>

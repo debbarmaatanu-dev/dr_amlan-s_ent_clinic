@@ -12,10 +12,10 @@ export const FeaturesSection = () => {
           <h2
             id="features-heading"
             className={`text-3xl font-bold ${textColor} mb-4`}>
-            Why Choose Our ENT Clinic
+            Why Choose Major Amlan&apos;s ENT &amp; Allergy Care
           </h2>
           <p className={`text-lg ${textColor} opacity-80`}>
-            Comprehensive care with experienced professionals
+            Comprehensive care with advanced laser and coblation surgeries
           </p>
         </header>
 

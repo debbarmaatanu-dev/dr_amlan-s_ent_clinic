@@ -90,7 +90,7 @@ export const SuccessModal: React.FC<SuccessModalProps> = ({
             {/* PRESERVED: <p className="text-gray-600">Your appointment has been confirmed</p> */}
             <p className="text-gray-600">
               Your appointment has been confirmed. Please pay the consultation
-              fee at the clinic during your visit.
+              fee during your visit.
             </p>
           </div>
 

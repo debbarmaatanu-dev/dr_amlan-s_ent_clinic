@@ -53,7 +53,7 @@ export const createClinicSlice: StateCreator<
         let displayMessage = '';
         if (status.isManuallyOverridden) {
           if (status.closedTill) {
-            displayMessage = `Clinic bookings are temporarily closed from ${new Date(
+            displayMessage = `Online bookings are temporarily closed from ${new Date(
               status.closedFrom + 'T00:00:00',
             ).toLocaleDateString('en-IN', {
               day: 'numeric',
@@ -67,7 +67,7 @@ export const createClinicSlice: StateCreator<
               year: 'numeric',
             })}. Please contact us for urgent consultations.`;
           } else {
-            displayMessage = `Clinic bookings are temporarily closed from ${new Date(
+            displayMessage = `Online bookings are temporarily closed from ${new Date(
               status.closedFrom + 'T00:00:00',
             ).toLocaleDateString('en-IN', {
               day: 'numeric',

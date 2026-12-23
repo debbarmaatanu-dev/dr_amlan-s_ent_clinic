@@ -4,7 +4,7 @@
  * Open days:
  * - Mon, Tue, Thu, Fri: 6:00 PM – 8:30 PM
  * - Sat (except 2nd & 4th): 6:00 PM – 8:30 PM
- * - Sun: 10:30 AM – 1:00 PM
+ * - Sun: 10:30 AM – 1:30 PM
  *
  * Closed:
  * - Every Wednesday
@@ -16,15 +16,15 @@
 export const EVENING_OPEN_MINUTES = 18 * 60; // 6:00 PM
 export const EVENING_CLOSE_MINUTES = 20 * 60 + 30; // 8:30 PM
 export const SUNDAY_OPEN_MINUTES = 10 * 60 + 30; // 10:30 AM
-export const SUNDAY_CLOSE_MINUTES = 13 * 60; // 1:00 PM
+export const SUNDAY_CLOSE_MINUTES = 13 * 60 + 30; // 1:30 PM
 export const SAME_DAY_EVENING_CUTOFF_HOUR = 19; // 7:00 PM
-/** Same-day Sunday booking stops at noon; clinic session runs until 1:00 PM */
+/** Same-day Sunday booking stops at noon; clinic session runs until 1:30 PM */
 export const SAME_DAY_SUNDAY_CUTOFF_HOUR = 12; // 12:00 PM
 export const BOOKING_ADVANCE_DAYS = 10;
 
 /** Display copy — use everywhere timings are shown to patients */
 export const CLINIC_HOURS_EVENING = '6:00 PM – 8:30 PM';
-export const CLINIC_HOURS_SUNDAY = '10:30 AM – 1:00 PM';
+export const CLINIC_HOURS_SUNDAY = '10:30 AM – 1:30 PM';
 
 export const CLINIC_SCHEDULE_EXCEPT_SATURDAYS = '(except 2nd & 4th Saturday)';
 
@@ -36,8 +36,8 @@ export const CLINIC_SCHEDULE_CLOSURE_SUMMARY =
 export const CLINIC_SCHEDULE_SUMMARY = `${CLINIC_SCHEDULE_OPEN_PART} ${CLINIC_SCHEDULE_CLOSURE_SUMMARY}`;
 
 export const CLINIC_SCHEDULE_BULLET_LINES = [
-  `Evening clinic: ${CLINIC_HOURS_EVENING} (Monday, Tuesday, Thursday, Friday, and Saturdays except 2nd & 4th)`,
-  `Sunday clinic: ${CLINIC_HOURS_SUNDAY}`,
+  `Evening consultation: ${CLINIC_HOURS_EVENING} (Monday, Tuesday, Thursday, Friday, and Saturdays except 2nd & 4th)`,
+  `Sunday consultation: ${CLINIC_HOURS_SUNDAY}`,
   'Closed every Wednesday',
   'Closed on the 2nd and 4th Saturday of each month',
 ] as const;
@@ -87,10 +87,10 @@ export function isBookableClinicDay(date: Date): boolean {
 
 export function getScheduledClosureReason(date: Date): string | null {
   if (isWednesday(date)) {
-    return 'Clinic is closed every Wednesday. Please select another date.';
+    return 'Closed every Wednesday. Please select another date.';
   }
   if (isSecondOrFourthSaturday(date)) {
-    return 'Clinic is closed on the 2nd and 4th Saturday of each month. Please select another date.';
+    return 'Closed on the 2nd and 4th Saturday of each month. Please select another date.';
   }
   return null;
 }
@@ -140,7 +140,7 @@ export function validateBookingDate(dateString: string): {
   if (!isBookableClinicDay(selectedDate)) {
     return {
       isValid: false,
-      error: 'Clinic is not open on this date. Please select another date.',
+      error: 'Not open on this date. Please select another date.',
     };
   }
 

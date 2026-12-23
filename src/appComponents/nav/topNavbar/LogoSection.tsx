@@ -23,12 +23,12 @@ export const LogoSection = ({
       type="button"
       onClick={handleHomeClick}
       className="xxxs:space-x-3 flex cursor-pointer items-center space-x-2 rounded-md transition-all hover:opacity-80 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:outline-none active:scale-95"
-      aria-label="Go to Major Amlan's ENT & Allergy Clinic home">
+      aria-label="Go to Major Amlan's ENT & Allergy Care home">
       <div
         className={`flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full p-1 shadow-md ${actualTheme === 'light' ? 'bg-blue-200/80' : 'bg-white'}`}>
         <img
           src={IMAGES.LOGO_TOP}
-          alt="Major Amlan's ENT & Allergy Clinic Logo"
+          alt="Major Amlan's ENT & Allergy Care Logo"
           width="64"
           height="64"
           className="h-full w-full rounded-full object-cover"
@@ -46,7 +46,7 @@ export const LogoSection = ({
         </span>
         <span
           className={`xxxxxs:text-xs xxxxs:text-xs xxxs:text-sm xs:text-sm ${getTextColor()}`}>
-          ENT &amp; Allergy Clinic
+          ENT &amp; Allergy Care
         </span>
       </div>
     </button>

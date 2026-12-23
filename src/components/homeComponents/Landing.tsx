@@ -29,7 +29,7 @@ export const Landing = (): React.JSX.Element => {
   return (
     <section
       className={`flex grow items-center justify-center bg-linear-to-br ${gradient} px-4 py-6 shadow-xl md:py-12 lg:px-8`}
-      aria-label="Major Amlan's ENT & Allergy Clinic Introduction">
+      aria-label="Major Amlan's ENT & Allergy Care Introduction">
       <div className="h-full w-full">
         <article className="overflow-hidden">
           {/* Header Section - Split Design */}
@@ -63,7 +63,7 @@ export const Landing = (): React.JSX.Element => {
             {/* Right Box - Text Content */}
             <div className="flex flex-col justify-center p-8 md:p-12 lg:p-16">
               <h1 className="mb-3 text-2xl font-bold text-blue-600 md:text-3xl lg:text-4xl">
-                Major Amlan&apos;s ENT &amp; Allergy Clinic
+                Major Amlan&apos;s ENT &amp; Allergy Care
               </h1>
               <p
                 className={`mb-6 text-base ${textColor} md:text-lg`}

@@ -3,6 +3,8 @@ import {useLocation} from 'react-router-dom';
 import {IMAGES} from '@/constants/images';
 import {CLINIC_SCHEDULE_SUMMARY} from '@/constants/clinicSchedule';
 
+const CLINIC_NAME = "Major Amlan's ENT & Allergy Care";
+
 interface SEOData {
   title: string;
   description: string;
@@ -14,86 +16,79 @@ interface SEOData {
 }
 
 const defaultSEO: SEOData = {
-  title: 'Major Amlan - ENT Specialist in Agartala, Tripura',
+  title: `${CLINIC_NAME} | ENT Specialist in Agartala, Tripura`,
   description:
-    'Expert ENT specialist in Agartala, Tripura. Specialist in sinus surgery, vertigo treatment, asthma management, allergy testing, advanced coblation surgeries, endoscopic procedures. ' +
+    `${CLINIC_NAME} is an ENT and allergy care centre in Agartala, Tripura for consultation, daycare procedures, and ENT surgery. ENT laser is now available in Agartala. Specialist care for sinus surgery, vertigo treatment, asthma management, allergy testing, advanced coblation surgeries, and endoscopic procedures. ` +
     CLINIC_SCHEDULE_SUMMARY +
     ' Book appointment online.',
   keywords:
-    'ENT doctor Agartala, ENT specialist Tripura, otolaryngologist Agartala, Dr Amlan Debbarma, Major Amlan, ENT surgeon Tripura Medical College, asthma treatment, allergy management, coblation surgery, turbinate reduction, Sunday ENT clinic Agartala, Wednesday closed, best ENT doctor, leading ENT specialist',
+    'ENT doctor Agartala, ENT specialist Tripura, otolaryngologist Agartala, Dr Amlan Debbarma, Major Amlan, ENT surgeon Tripura Medical College, asthma treatment, allergy management, ENT laser Agartala, coblation surgery, turbinate reduction, Sunday ENT Agartala, Wednesday closed',
   ogImage: IMAGES.CLINIC_LOGO,
 };
 
 const seoPages: Record<string, SEOData> = {
   '/': {
-    title:
-      'Major Amlan - ENT Specialist in Agartala, Tripura | Online Appointment',
+    title: `${CLINIC_NAME} | ENT Specialist in Agartala, Tripura`,
     description:
-      'Book appointment with Major Amlan, expert ENT specialist in Agartala, Tripura. MBBS, MS ENT (Gold Medalist), Army Medical Corps (Retd.). Specialist in sinus surgery, vertigo treatment, asthma management, allergy testing, advanced coblation surgeries. ' +
+      `Book an appointment at ${CLINIC_NAME}, an ENT and allergy care centre in Agartala for consultation, daycare procedures, and ENT surgery, with Major Amlan Debbarma, MBBS, MS ENT (Gold Medalist), Army Medical Corps (Retd.). ENT laser is now available in Agartala. Specialist in sinus surgery, vertigo treatment, asthma management, allergy testing, and advanced coblation surgeries. ` +
       CLINIC_SCHEDULE_SUMMARY,
     keywords:
-      'ENT doctor Agartala, book ENT appointment Tripura, Dr Amlan Debbarma ENT, Major Amlan, otolaryngologist Agartala, ENT specialist Tripura Medical College, sinus doctor Agartala, vertigo treatment Tripura, asthma treatment, allergy management, coblation surgery Agartala, turbinate reduction, Sunday ENT clinic Agartala, Wednesday closed, best ENT doctor, leading ENT specialist, MS ENT Gold Medalist',
+      'ENT doctor Agartala, book ENT appointment Tripura, Dr Amlan Debbarma ENT, Major Amlan, otolaryngologist Agartala, ENT specialist Tripura Medical College, sinus doctor Agartala, vertigo treatment Tripura, asthma treatment, allergy management, ENT laser Agartala, coblation surgery Agartala, turbinate reduction, Sunday ENT Agartala, Wednesday closed, MS ENT Gold Medalist',
     canonicalUrl: 'https://www.dr-major-amlan-ent.in/',
   },
   '/home': {
-    title:
-      'Major Amlan - ENT Specialist in Agartala, Tripura | Online Appointment',
+    title: `${CLINIC_NAME} | ENT Specialist in Agartala, Tripura`,
     description:
-      'Book appointment with Major Amlan, expert ENT specialist in Agartala, Tripura. MBBS, MS ENT (Gold Medalist), Army Medical Corps (Retd.). Specialist in sinus surgery, vertigo treatment, asthma management, allergy testing, advanced coblation surgeries. ' +
+      `Book an appointment at ${CLINIC_NAME}, an ENT and allergy care centre in Agartala for consultation, daycare procedures, and ENT surgery, with Major Amlan Debbarma, MBBS, MS ENT (Gold Medalist), Army Medical Corps (Retd.). ENT laser is now available in Agartala. Specialist in sinus surgery, vertigo treatment, asthma management, allergy testing, and advanced coblation surgeries. ` +
       CLINIC_SCHEDULE_SUMMARY,
     keywords:
-      'ENT doctor Agartala, book ENT appointment Tripura, Dr Amlan Debbarma ENT, Major Amlan, otolaryngologist Agartala, ENT specialist Tripura Medical College, sinus doctor Agartala, vertigo treatment Tripura, asthma treatment, allergy management, coblation surgery Agartala, turbinate reduction, Sunday ENT clinic Agartala, Wednesday closed, best ENT doctor, leading ENT specialist, MS ENT Gold Medalist',
+      'ENT doctor Agartala, book ENT appointment Tripura, Dr Amlan Debbarma ENT, Major Amlan, otolaryngologist Agartala, ENT specialist Tripura Medical College, sinus doctor Agartala, vertigo treatment Tripura, asthma treatment, allergy management, ENT laser Agartala, coblation surgery Agartala, turbinate reduction, Sunday ENT Agartala, Wednesday closed, MS ENT Gold Medalist',
     canonicalUrl: 'https://www.dr-major-amlan-ent.in/', // Same canonical as / - tells Google this is duplicate
   },
   '/about': {
     title:
       'About Dr. (Major) Amlan Debbarma - ENT, Head & Neck Surgeon and Allergy Specialist | Tripura Medical College',
-    description:
-      'Learn about Dr. (Major) Amlan Debbarma, MBBS, MS ENT (Gold Medalist), Army Medical Corps (Retd.) officer. ENT, Head & Neck Surgeon and Allergy Specialist at Tripura Medical College, Agartala. Specialist in endoscopic surgery, vertigo treatment, advanced coblation surgeries.',
+    description: `Learn about Dr. (Major) Amlan Debbarma, MBBS, MS ENT (Gold Medalist), Army Medical Corps (Retd.) officer at ${CLINIC_NAME}, an ENT and allergy care centre in Agartala for consultation, daycare procedures, and ENT surgery. ENT, Head & Neck Surgeon and Allergy Specialist at Tripura Medical College. Specialist in endoscopic surgery, vertigo treatment, ENT laser, and advanced coblation surgeries.`,
     keywords:
-      'Dr Amlan Debbarma biography, ENT Head Neck Surgeon Tripura Medical College, MS ENT Gold Medalist Agartala, Allergy Specialist Agartala, Army Medical Corps ENT, otolaryngologist background Tripura, ENT doctor qualifications Agartala, coblation surgery specialist, leading ENT surgeon, best ENT doctor',
+      'Dr Amlan Debbarma biography, ENT Head Neck Surgeon Tripura Medical College, MS ENT Gold Medalist Agartala, Allergy Specialist Agartala, Army Medical Corps ENT, otolaryngologist background Tripura, ENT doctor qualifications Agartala, ENT laser Agartala, coblation surgery specialist',
     canonicalUrl: 'https://www.dr-major-amlan-ent.in/about',
   },
   '/contact': {
-    title:
-      "Contact Major Amlan's ENT & Allergy Clinic Agartala | Book Appointment Tripura",
+    title: `Contact ${CLINIC_NAME} Agartala | Book Appointment Tripura`,
     description:
-      "Contact Major Amlan's ENT & Allergy Clinic in Agartala, Tripura. Located at Capital pathlab, in between Sankar Chowmuhani and Bijoykumar Chowmuhani, near Lenskart. Call +91 6033521499 for appointments. " +
+      `Contact ${CLINIC_NAME} in Agartala, Tripura. Located at Capital pathlab, in between Sankar Chowmuhani and Bijoykumar Chowmuhani, near Lenskart. Call +91 6033521499 for appointments. ` +
       CLINIC_SCHEDULE_SUMMARY,
     keywords:
-      'ENT clinic Agartala contact, Dr Amlan Debbarma phone number, Major Amlan clinic, ENT appointment Tripura, Capital Pathlab ENT clinic, Sankar Chowmuhani, Bijoykumar Chowmuhani, Lenskart Agartala ENT, clinic timings Agartala, Sunday ENT clinic, Wednesday closed',
+      'ENT care Agartala contact, Dr Amlan Debbarma phone number, Major Amlan ENT, ENT appointment Tripura, Capital Pathlab ENT Agartala, Sankar Chowmuhani, Bijoykumar Chowmuhani, Lenskart Agartala ENT, consultation hours Agartala, Sunday ENT Agartala, Wednesday closed',
     canonicalUrl: 'https://www.dr-major-amlan-ent.in/contact',
   },
   '/appointment': {
-    title:
-      'Book ENT Appointment Online - Major Amlan Agartala | ₹500 Consultation',
+    title: `Book ENT Appointment Online - ${CLINIC_NAME} | ₹500 Consultation`,
     description:
-      'Book online appointment with Major Amlan, expert ENT specialist in Agartala, Tripura. ₹500 consultation fee payable at the clinic. ' +
+      `Book an online appointment at ${CLINIC_NAME} with Major Amlan Debbarma in Agartala, Tripura. ₹500 consultation fee payable during your visit. ` +
       CLINIC_SCHEDULE_SUMMARY +
-      /* PRESERVED: ' Secure online payment.' */ ' Payment collected at the clinic.',
+      /* PRESERVED: ' Secure online payment.' */ ' Payment collected during your visit.',
     keywords:
-      'book ENT appointment online Agartala, ENT consultation fee Tripura, Dr Amlan Debbarma appointment, Major Amlan appointment, online ENT booking Agartala, ENT doctor appointment Tripura, Sunday ENT clinic Agartala, best ENT appointment booking, leading ENT consultation',
+      'book ENT appointment online Agartala, ENT consultation fee Tripura, Dr Amlan Debbarma appointment, Major Amlan appointment, online ENT booking Agartala, ENT doctor appointment Tripura, Sunday ENT Agartala',
     canonicalUrl: 'https://www.dr-major-amlan-ent.in/appointment',
   },
   '/privacy-policy': {
-    title:
-      "Privacy Policy & Terms - Major Amlan's ENT & Allergy Clinic Agartala",
+    title: `Privacy Policy & Terms - ${CLINIC_NAME} Agartala`,
     description:
-      "Privacy policy, terms & conditions, and refund policy for Major Amlan's ENT & Allergy Clinic, Agartala, Tripura. Patient data protection and appointment policies. Clinic hours: " +
+      `Privacy policy, terms & conditions, and refund policy for ${CLINIC_NAME}, Agartala, Tripura. Patient data protection and appointment policies. Consultation hours: ` +
       CLINIC_SCHEDULE_SUMMARY,
     keywords:
-      'ENT clinic privacy policy Agartala, Dr Amlan Debbarma terms conditions, patient data protection Tripura, ENT appointment refund policy, clinic timings Agartala, Sunday ENT clinic, Wednesday closed',
+      'ENT privacy policy Agartala, Dr Amlan Debbarma terms conditions, patient data protection Tripura, ENT appointment refund policy, consultation hours Agartala, Sunday ENT Agartala, Wednesday closed',
     canonicalUrl: 'https://www.dr-major-amlan-ent.in/privacy-policy',
   },
   '/faq': {
-    title:
-      "FAQ - Major Amlan's ENT & Allergy Clinic Agartala | Common Questions Answered",
+    title: `FAQ - ${CLINIC_NAME} Agartala | Common Questions Answered`,
     description:
-      "Frequently asked questions about Major Amlan's ENT & Allergy Clinic in Agartala, Tripura. Find answers about consultation fees, clinic timings (" +
+      `Frequently asked questions about ${CLINIC_NAME} in Agartala, Tripura. Find answers about consultation fees, consultation hours (` +
       CLINIC_SCHEDULE_SUMMARY +
-      '), booking appointments online with payment at the clinic, and ENT treatments.',
+      '), booking appointments online with payment during your visit, and ENT treatments.',
     keywords:
-      'ENT clinic FAQ Agartala, Dr Amlan Debbarma questions, ENT consultation fees Tripura, book online pay at clinic, clinic timings Agartala, Sunday ENT clinic, Wednesday closed, ENT appointment booking, ENT treatment questions',
+      'ENT FAQ Agartala, Dr Amlan Debbarma questions, ENT consultation fees Tripura, book online pay during visit, consultation hours Agartala, Sunday ENT Agartala, Wednesday closed, ENT appointment booking, ENT treatment questions',
     canonicalUrl: 'https://www.dr-major-amlan-ent.in/faq',
   },
 };
@@ -132,11 +127,7 @@ export const useSEO = (customSEO?: Partial<SEOData>) => {
       'property',
     );
     updateMetaTag('og:type', 'website', 'property');
-    updateMetaTag(
-      'og:site_name',
-      "Major Amlan's ENT & Allergy Clinic",
-      'property',
-    );
+    updateMetaTag('og:site_name', CLINIC_NAME, 'property');
     updateMetaTag('og:locale', 'en_IN', 'property');
 
     // Twitter Card tags
@@ -158,8 +149,8 @@ export const useSEO = (customSEO?: Partial<SEOData>) => {
     updateMetaTag('author', 'Dr. (Major) Amlan Debbarma', 'name');
     updateMetaTag('geo.region', 'IN-TR', 'name');
     updateMetaTag('geo.placename', 'Agartala, Tripura', 'name');
-    updateMetaTag('geo.position', '23.8315;91.2868', 'name');
-    updateMetaTag('ICBM', '23.8315, 91.2868', 'name');
+    updateMetaTag('geo.position', '23.838351;91.270935', 'name');
+    updateMetaTag('ICBM', '23.838351, 91.270935', 'name');
 
     // Canonical URL
     updateCanonicalLink(
@@ -223,17 +214,16 @@ const updateStructuredData = (seo: SEOData, currentPath: string) => {
         {
           '@type': 'MedicalOrganization',
           '@id': 'https://www.dr-major-amlan-ent.in/#organization',
-          name: "Major Amlan's ENT & Allergy Clinic",
+          name: CLINIC_NAME,
           url: 'https://www.dr-major-amlan-ent.in/',
           logo: {
             '@type': 'ImageObject',
             url: IMAGES.CLINIC_LOGO,
-            width: 512,
-            height: 512,
+            width: 1254,
+            height: 1254,
           },
           image: IMAGES.DOCTOR_PHOTO_ORIGINAL,
-          description:
-            'Expert ENT & Allergy clinic in Agartala, Tripura providing comprehensive ear, nose, throat, head & neck, allergy treatments, and advanced coblation surgeries',
+          description: `${CLINIC_NAME} is an ENT and allergy care centre in Agartala, Tripura for consultation, daycare procedures, and ENT surgery, providing comprehensive ear, nose, throat, head and neck, allergy treatments, ENT laser, and advanced coblation surgeries. ENT laser is now available in Agartala. Consultation hours: Monday, Tuesday, Thursday and Friday 6:00 PM to 8:30 PM; Saturday 6:00 PM to 8:30 PM except the 2nd and 4th Saturday; Sunday 10:30 AM to 1:30 PM. Closed every Wednesday and on the 2nd and 4th Saturday of each month.`,
           address: {
             '@type': 'PostalAddress',
             streetAddress:
@@ -245,8 +235,8 @@ const updateStructuredData = (seo: SEOData, currentPath: string) => {
           },
           geo: {
             '@type': 'GeoCoordinates',
-            latitude: 23.8315,
-            longitude: 91.2868,
+            latitude: 23.838351,
+            longitude: 91.270935,
           },
           telephone: '+91-6033521499',
           email: 'debbarmaamlan@gmail.com',
@@ -255,19 +245,12 @@ const updateStructuredData = (seo: SEOData, currentPath: string) => {
             'Tu 18:00-20:30',
             'Th 18:00-20:30',
             'Fr 18:00-20:30',
-            'Sa 18:00-20:30',
-            'Su 10:30-13:00',
+            'Su 10:30-13:30',
           ],
           openingHoursSpecification: [
             {
               '@type': 'OpeningHoursSpecification',
-              dayOfWeek: [
-                'Monday',
-                'Tuesday',
-                'Thursday',
-                'Friday',
-                'Saturday',
-              ],
+              dayOfWeek: ['Monday', 'Tuesday', 'Thursday', 'Friday'],
               opens: '18:00',
               closes: '20:30',
             },
@@ -275,7 +258,7 @@ const updateStructuredData = (seo: SEOData, currentPath: string) => {
               '@type': 'OpeningHoursSpecification',
               dayOfWeek: 'Sunday',
               opens: '10:30',
-              closes: '13:00',
+              closes: '13:30',
             },
           ],
           medicalSpecialty: 'Otolaryngology',
@@ -301,6 +284,7 @@ const updateStructuredData = (seo: SEOData, currentPath: string) => {
             'Allergy Testing',
             'Asthma Management',
             'Coblation Surgery',
+            'ENT Laser',
           ],
           alumniOf: 'Tripura Medical College',
           memberOf: {
@@ -322,6 +306,12 @@ const updateStructuredData = (seo: SEOData, currentPath: string) => {
           telephone: '+91-6033521499',
           email: 'debbarmaamlan@gmail.com',
         },
+        {
+          '@type': 'WebSite',
+          '@id': 'https://www.dr-major-amlan-ent.in/#website',
+          name: CLINIC_NAME,
+          url: 'https://www.dr-major-amlan-ent.in/',
+        },
       ],
     };
   } else if (currentPath === '/faq') {
@@ -338,7 +328,7 @@ const updateStructuredData = (seo: SEOData, currentPath: string) => {
           name: 'What ENT conditions do you treat?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'We provide comprehensive ENT care including ear infections, hearing loss, tinnitus, vertigo, nasal congestion, sinusitis, allergies, asthma management, throat infections, tonsillitis, voice disorders, advanced coblation surgeries, endoscopic sinus surgery, microscopic ear procedures, and allergy testing and treatment.',
+            text: 'We provide comprehensive ENT care including ear infections, hearing loss, tinnitus, vertigo, nasal congestion, sinusitis, allergies, asthma management, throat infections, tonsillitis, voice disorders, ENT laser now available in Agartala, advanced coblation surgeries, endoscopic sinus surgery, microscopic ear procedures, and allergy testing and treatment.',
           },
         },
         {
@@ -350,12 +340,12 @@ const updateStructuredData = (seo: SEOData, currentPath: string) => {
             text: 'Consultation fee is ₹500 (Fixed). We accept online payment via PhonePe including UPI, Credit/Debit Cards, and Net Banking.First follow-up within 2 weeks is free (offline only).',
             text: 'Consultation fee is ₹500 (Fixed) and is payable at the clinic during your visit. Online payment via PhonePe is temporarily unavailable. First follow-up within 2 weeks is free (offline only).',
             */
-            text: 'Consultation fee is ₹500 (Fixed). Book your appointment online; payment is collected at the clinic during your visit. First follow-up within 2 weeks is free (offline only).',
+            text: 'Consultation fee is ₹500 (Fixed). Book your appointment online; payment is collected during your visit. First follow-up within 2 weeks is free (offline only).',
           },
         },
         {
           '@type': 'Question',
-          name: 'What are the clinic timings?',
+          name: 'What are the consultation hours?',
           acceptedAnswer: {
             '@type': 'Answer',
             text:
@@ -369,7 +359,7 @@ const updateStructuredData = (seo: SEOData, currentPath: string) => {
           acceptedAnswer: {
             '@type': 'Answer',
             /* PRESERVED: (10 slots per day) ... (10 additional offline slots) */
-            text: 'Book online through our Appointment page and pay the ₹500 consultation fee at the clinic during your visit, or walk-in during consultation hours. Contact us at +91 6033521499 or WhatsApp +91 6033521499 for assistance.',
+            text: 'Book online through our Appointment page and pay the ₹500 consultation fee during your visit, or walk in during consultation hours. Contact us at +91 6033521499 or WhatsApp +91 6033521499 for assistance.',
           },
         },
         {
@@ -381,7 +371,7 @@ const updateStructuredData = (seo: SEOData, currentPath: string) => {
             text: 'We accept secure online payments through PhonePe payment gateway including UPI, Credit Cards, Debit Cards, and Net Banking. All payments are processed securely with PCI DSS compliance.',
             text: 'For online bookings, the ₹500 consultation fee is payable at the clinic location. Online PhonePe payment (UPI, cards, net banking) is temporarily unavailable and will be restored when the gateway is back online.',
             */
-            text: 'Book online and pay at the clinic. The ₹500 consultation fee for online bookings is collected at the clinic during your visit. No online card or bank payment is taken on this website.',
+            text: 'Book online and pay during your visit. The ₹500 consultation fee for online bookings is collected at the counter during your visit. No online card or bank payment is taken on this website.',
           },
         },
         {
@@ -419,7 +409,7 @@ const updateStructuredData = (seo: SEOData, currentPath: string) => {
       ],
       about: {
         '@type': 'MedicalOrganization',
-        name: "Major Amlan's ENT & Allergy Clinic",
+        name: CLINIC_NAME,
       },
     };
   } else {
@@ -432,12 +422,12 @@ const updateStructuredData = (seo: SEOData, currentPath: string) => {
       url: `https://www.dr-major-amlan-ent.in${currentPath}`,
       isPartOf: {
         '@type': 'WebSite',
-        name: "Major Amlan's ENT & Allergy Clinic",
+        name: CLINIC_NAME,
         url: 'https://www.dr-major-amlan-ent.in/',
       },
       about: {
         '@type': 'MedicalOrganization',
-        name: "Major Amlan's ENT & Allergy Clinic",
+        name: CLINIC_NAME,
       },
     };
   }

@@ -16,7 +16,7 @@ export const WelcomeSection = () => {
             <h2
               id="welcome-heading"
               className={`text-foreground ${textHeader} xxxs:text-2xl xs:text-2xl xs:mb-4 mb-3 text-xl font-bold sm:text-3xl md:text-4xl`}>
-              Welcome to Major Amlan&apos;s ENT &amp; Allergy Clinic
+              Welcome to Major Amlan&apos;s ENT &amp; Allergy Care
             </h2>
 
             <p className="text-muted-foreground xs:text-base mb-4 text-sm text-blue-600 sm:mb-5 md:mb-6">
@@ -26,6 +26,12 @@ export const WelcomeSection = () => {
 
           <div
             className={`text-foreground ${textColor} xs:text-base xs:leading-relaxed mb-4 text-justify text-sm leading-relaxed sm:leading-relaxed`}>
+            <p className="mb-4">
+              Major Amlan&apos;s ENT &amp; Allergy Care is an ENT and allergy
+              care centre in Agartala for consultation, daycare procedures, and
+              ENT surgery. ENT laser is now available here for the first time in
+              Agartala, with advanced laser and coblation technology.
+            </p>
             <p className="mb-4">
               Comprehensive evaluation and treatment is provided here for all
               ear, nose, and throat conditions, using precise diagnostics and
@@ -39,7 +45,7 @@ export const WelcomeSection = () => {
               <p className="font-bold">
                 Skin prick test / Serum-specific IgE testing for allergen
                 identification and tailored immunotherapy regimens are available
-                at the clinic.
+                here.
               </p>
             </section>
 
@@ -55,14 +61,14 @@ export const WelcomeSection = () => {
               </p>
             </section>
 
-            <section className="mb-4" aria-labelledby="coblation-surgeries">
-              <h3 id="coblation-surgeries" className="sr-only">
-                Advanced Coblation Surgeries
+            <section className="mb-4" aria-labelledby="laser-coblation-care">
+              <h3 id="laser-coblation-care" className="sr-only">
+                ENT Laser and Advanced Coblation Surgeries
               </h3>
               <p className="font-bold">
-                Advanced Coblation surgeries: Bloodless Tonsil removal, Adenoid
-                removal, Turbinate reduction, nasal polyp removal, Sleep apnea
-                surgeries.
+                ENT laser and advanced Coblation surgeries: Bloodless Tonsil
+                removal, Adenoid removal, Turbinate reduction, nasal polyp
+                removal, Sleep apnea surgeries.
               </p>
             </section>
 
@@ -70,7 +76,7 @@ export const WelcomeSection = () => {
               className="mb-4 not-italic"
               aria-labelledby="clinic-location">
               <h3 id="clinic-location" className="sr-only">
-                Clinic Location
+                Our Location
               </h3>
               <p>
                 Located at Capital pathlab, in between Sankar Chowmuhani and

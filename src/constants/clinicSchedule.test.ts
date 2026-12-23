@@ -91,6 +91,18 @@ describe('clinicSchedule', () => {
       expect(getNavbarScheduleStatus(now)).toBe('open-evening');
     });
 
+    it('reports open on Sunday until 1:30 PM', () => {
+      const openAtClose = new Date(2026, 8, 6, 13, 30, 0);
+      expect(isClinicOpenAtTime(openAtClose)).toBe(true);
+      expect(getNavbarScheduleStatus(openAtClose)).toBe('open-sunday');
+
+      const afterClose = new Date(2026, 8, 6, 13, 31, 0);
+      expect(isClinicOpenAtTime(afterClose)).toBe(false);
+      expect(getNavbarScheduleStatus(afterClose)).toBe(
+        'closed-sunday-off-hours',
+      );
+    });
+
     it('reports closed-wednesday on Wednesdays', () => {
       const now = new Date(2026, 8, 2, 12, 0, 0);
       expect(getNavbarScheduleStatus(now)).toBe('closed-wednesday');

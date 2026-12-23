@@ -1,5 +1,5 @@
 /**
- * Frontend Types for Major Amlan's ENT & Allergy Clinic
+ * Frontend Types for Major Amlan's ENT & Allergy Care
  * Centralized type definitions to ensure consistency
  */
 

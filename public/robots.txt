@@ -1,4 +1,4 @@
-# Robots.txt for Major Amlan's ENT & Allergy Clinic
+# Robots.txt for Major Amlan's ENT & Allergy Care
 # https://www.dr-major-amlan-ent.in/
 
 User-agent: *
@@ -46,6 +46,3 @@ Allow: /browserconfig.xml
 
 # Sitemap location (canonical version only)
 Sitemap: https://www.dr-major-amlan-ent.in/sitemap.xml
-
-# Crawl delay (be respectful to server resources)
-Crawl-delay: 1

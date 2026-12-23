@@ -1,6 +1,6 @@
-# Major Amlan's ENT & Allergy Clinic — Frontend
+# Major Amlan's ENT & Allergy Care — Frontend
 
-Official marketing and **online appointment** site for Major Amlan's ENT & Allergy Clinic (Agartala, West Tripura). This repository is the **SPA only**. Business logic for payments and protected APIs lives in a **separate backend** repository, deployed as its own Vercel project. The frontend still ships a tiny **Vercel serverless** proxy under `api/` for PhonePe webhooks (see below).
+Official marketing and **online appointment** site for Major Amlan's ENT & Allergy Care (Agartala, West Tripura). This repository is the **SPA only**. Business logic for payments and protected APIs lives in a **separate backend** repository, deployed as its own Vercel project. The frontend still ships a tiny **Vercel serverless** proxy under `api/` for PhonePe webhooks (see below).
 
 Canonical production host (from app SEO and `vercel.json`): [www.dr-major-amlan-ent.in](https://www.dr-major-amlan-ent.in/)
 
@@ -21,7 +21,7 @@ Schedule copy and client-side date validation live in **`src/constants/clinicSch
 | Rule                 | Detail                                                                           |
 | -------------------- | -------------------------------------------------------------------------------- |
 | **Evening clinic**   | Mon, Tue, Thu, Fri, and most Sat — **6:00 PM – 8:30 PM**                         |
-| **Sunday clinic**    | **10:30 AM – 1:00 PM** (online booking allowed)                                  |
+| **Sunday clinic**    | **10:30 AM – 1:30 PM** (online booking allowed)                                  |
 | **Closed**           | Every **Wednesday**; **2nd & 4th Saturday** of each month                        |
 | **Advance window**   | Up to **10 days** ahead                                                          |
 | **Same-day cutoffs** | **7:00 PM** (evening days); **12:00 PM** (Sundays)                               |
@@ -218,4 +218,4 @@ This software is confidential and owned by Dr. (Major) Amlan Debbarma. Unauthori
 
 ---
 
-© 2026 Major Amlan's ENT & Allergy Clinic. All rights reserved.
+© 2026 Major Amlan's ENT & Allergy Care. All rights reserved.

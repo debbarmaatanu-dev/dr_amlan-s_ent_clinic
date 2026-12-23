@@ -111,7 +111,7 @@ export const ContactInfo: React.FC = () => {
         <ContactItem
           icon="fa-solid fa-clock"
           iconBg="bg-blue-600"
-          title="Clinic Hours"
+          title="Consultation Hours"
           textColor={textColor}>
           <p className={textSecondary}>{CLINIC_SCHEDULE_SUMMARY}</p>
         </ContactItem>

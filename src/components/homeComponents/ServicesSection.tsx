@@ -52,7 +52,7 @@ export const ServicesSection = (): React.JSX.Element => {
             </p>
           </article>
 
-          {/* Advanced Coblation surgeries */}
+          {/* ENT laser and advanced Coblation surgeries */}
           <article
             className="rounded-xl bg-blue-700 p-8 shadow-lg"
             itemScope
@@ -60,15 +60,16 @@ export const ServicesSection = (): React.JSX.Element => {
             <figure className="mb-4">
               <i
                 className="fa-solid fa-briefcase-medical text-5xl text-white"
-                aria-label="Advanced Coblation surgeries icon"
+                aria-label="ENT laser and advanced Coblation surgeries icon"
                 role="img"></i>
             </figure>
             <h3 className="mb-3 text-2xl font-bold text-white" itemProp="name">
-              Advanced Coblation surgeries
+              ENT Laser and Coblation
             </h3>
             <p className="text-white" itemProp="description">
-              Bloodless Tonsil removal, Adenoid removal, Turbinate reduction,
-              nasal polyp removal, Sleep apnea surgeries
+              ENT laser is now available in Agartala, with advanced coblation
+              care for tonsil, adenoid, turbinate, nasal polyp, and sleep apnea
+              procedures.
             </p>
           </article>
 

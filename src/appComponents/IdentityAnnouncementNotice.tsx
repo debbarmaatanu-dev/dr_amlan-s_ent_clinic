@@ -2,7 +2,7 @@ import {useEffect, useState} from 'react';
 import {useTheme} from '@/hooks/useTheme';
 import {IMAGES} from '@/constants/images';
 
-const SESSION_KEY = 'identity-announcement-acked';
+const SESSION_KEY = 'laser-announcement-acked';
 
 /** Crawlers / preview bots — never mount the notice (keeps index + lab crawls clean). */
 const isNonHumanClient = (): boolean => {
@@ -14,7 +14,7 @@ const isNonHumanClient = (): boolean => {
 };
 
 /**
- * Full-viewport identity notice above the nav stack.
+ * Full-viewport ENT laser announcement above the nav stack.
  * - Once per browser session (sessionStorage); refresh keeps it dismissed.
  * - Skipped for known crawlers; deferred so hero can claim LCP first.
  * - position:fixed → does not shift document layout (CLS-safe).
@@ -90,21 +90,21 @@ export const IdentityAnnouncementNotice = () => {
       className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-1 xxxxxs:p-1 xxxxs:p-1.5 xs:p-2 sm:p-2.5 md:p-3"
       role="dialog"
       aria-modal="true"
-      aria-labelledby="identity-announcement-title"
+      aria-labelledby="laser-announcement-title"
       data-nosnippet>
       <div
         className={`flex max-h-[98dvh] w-full max-w-5xl flex-col overflow-hidden rounded-xl shadow-2xl ${panelBg}`}>
-        <h2 id="identity-announcement-title" className="sr-only">
-          Important announcement — Major Amlan Debbarma identity clarification
+        <h2 id="laser-announcement-title" className="sr-only">
+          ENT laser now available at Major Amlan&apos;s ENT &amp; Allergy Care
         </h2>
 
         <div className="min-h-0 w-full grow overflow-hidden">
           <img
             src={IMAGES.IDENTITY_ANNOUNCEMENT}
-            alt="Important announcement: There are two ENT specialists named Dr. Amlan Debbarma. This clinic is Major Amlan Debbarma, Retd. Army Officer, ENT Surgeon and Allergist. Location near Lenskart between Sankar Chowmuhani and Bijoykumar Chowmuhani, Agartala. Appointments 6033521499."
+            alt="Do you know? ENT laser is now available for the first time in Agartala at Major Amlan's ENT and Allergy Care. Advanced ENT care with laser and coblation technology. An advanced allergy centre. Call for appointment: 6033521499."
             className="mx-auto h-auto max-h-[calc(98dvh-3rem)] w-full object-contain xxxxxs:max-h-[calc(98dvh-2.75rem)] xs:max-h-[calc(98dvh-3.25rem)] sm:max-h-[calc(98dvh-3.5rem)]"
-            width={1200}
-            height={675}
+            width={1536}
+            height={1024}
             decoding="async"
             loading="lazy"
             fetchPriority="low"

@@ -205,7 +205,7 @@ export const createPayAtClinicBooking = async (
       if (data.code === 'CLINIC_CLOSED') {
         return {
           success: false,
-          error: data.error || 'Clinic bookings are temporarily closed.',
+          error: data.error || 'Bookings are temporarily closed.',
         };
       }
 
@@ -252,7 +252,7 @@ export const initiatePayment = async (
   return {
     success: false,
     error:
-      'Online PhonePe payments are temporarily disabled. Book online and pay at the clinic.',
+      'Online PhonePe payments are temporarily disabled. Book online and pay during your visit.',
   };
 };
 
@@ -268,6 +268,6 @@ export const resolvePaymentCallback = async (
     ok: false,
     title: 'Online payments unavailable',
     message:
-      'Online PhonePe payments are temporarily disabled. Book online and pay at the clinic.',
+      'Online PhonePe payments are temporarily disabled. Book online and pay during your visit.',
   };
 };

@@ -32,18 +32,20 @@ describe('BookingReceipt', () => {
     expect(screen.getByText('Amount Paid:')).toBeInTheDocument();
     expect(screen.getByText('Paid')).toBeInTheDocument();
     expect(screen.getByText('txn_paid_1')).toBeInTheDocument();
-    expect(screen.queryByText('Payable at the clinic')).not.toBeInTheDocument();
+    expect(
+      screen.queryByText('Payable during your visit'),
+    ).not.toBeInTheDocument();
   });
 
   it('shows pay-at-clinic wording for temporary unpaid bookings', () => {
     render(<BookingReceipt bookingData={clinicBooking} />);
 
     expect(screen.getByText('Amount Due:')).toBeInTheDocument();
-    expect(screen.getByText('Payable at the clinic')).toBeInTheDocument();
-    expect(screen.getByText('At clinic location')).toBeInTheDocument();
+    expect(screen.getByText('Payable during your visit')).toBeInTheDocument();
+    expect(screen.getByText('At the counter')).toBeInTheDocument();
     expect(screen.getByText('clinic_abc123')).toBeInTheDocument();
     expect(
-      screen.getByText(/Payment will be collected at the clinic/i),
+      screen.getByText(/Payment will be collected during your visit/i),
     ).toBeInTheDocument();
     expect(screen.queryByText('Amount Paid:')).not.toBeInTheDocument();
   });

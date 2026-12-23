@@ -29,7 +29,7 @@ export const PrivacyPolicy = (): React.JSX.Element => {
               className={`mb-6 flex shrink-0 items-center justify-center rounded-2xl bg-white p-3 shadow-lg`}>
               <img
                 src={logo}
-                alt="Major Amlan's ENT & Allergy Clinic Logo"
+                alt="Major Amlan's ENT & Allergy Care Logo"
                 className="h-40 w-40 object-contain"
                 width="160"
                 height="160"
@@ -108,7 +108,7 @@ export const PrivacyPolicy = (): React.JSX.Element => {
                 <div className={`space-y-4 ${textSecondary}`}>
                   <p>
                     This Privacy Policy describes how Major Amlan&apos;s ENT
-                    &amp; Allergy Clinic collects, uses, shares, protects or
+                    &amp; Allergy Care collects, uses, shares, protects or
                     otherwise processes your information/personal data through
                     our website.
                   </p>
@@ -135,8 +135,8 @@ export const PrivacyPolicy = (): React.JSX.Element => {
                       securely by PhonePe (we do not store card/bank details).
                       */}
                       Payment information: Online booking does not collect card
-                      or bank details. The consultation fee is paid at the
-                      clinic during your visit.
+                      or bank details. The consultation fee is paid during your
+                      visit.
                     </li>
                     <li>
                       Transaction information related to appointments and
@@ -209,11 +209,11 @@ export const PrivacyPolicy = (): React.JSX.Element => {
                       </p>
                       */}
                       <p>
-                        <strong>Book online, pay at the clinic:</strong> Online
-                        appointments are confirmed without taking payment on
-                        this website. The ₹500 consultation fee is collected at
-                        the clinic during your visit. No card or bank details
-                        are collected during online booking.
+                        <strong>Book online, pay during your visit:</strong>{' '}
+                        Online appointments are confirmed without taking payment
+                        on this website. The ₹500 consultation fee is collected
+                        at the counter during your visit. No card or bank
+                        details are collected during online booking.
                       </p>
                       <p>
                         <strong>Booking confirmation security:</strong>{' '}
@@ -270,10 +270,9 @@ export const PrivacyPolicy = (): React.JSX.Element => {
                       </li>
                       */}
                       <li>
-                        <strong>Clinic counter payments:</strong> Consultation
-                        fees for online bookings are collected at the clinic; no
-                        online payment gateway is used on this website at
-                        present
+                        <strong>Counter payments:</strong> Consultation fees for
+                        online bookings are collected at the counter; no online
+                        payment gateway is used on this website at present
                       </li>
                       <li>
                         <strong>Google Firebase:</strong> Enterprise-grade data
@@ -326,12 +325,11 @@ export const PrivacyPolicy = (): React.JSX.Element => {
                     */}
                     <p className="mt-2 text-orange-700">
                       Online booking reserves your appointment slot only. The
-                      consultation fee is paid at the clinic, so booking on this
-                      website does not deduct money from your bank account.
-                      Refunds for clinic-collected fees follow the clinic&apos;s
-                      counter policy. If the clinic is closed or the doctor is
-                      unavailable after you have paid at the clinic, contact us
-                      for assistance.
+                      consultation fee is paid during your visit, so booking on
+                      this website does not deduct money from your bank account.
+                      Refunds for counter fees follow the counter policy. If we
+                      are closed or the doctor is unavailable after you have
+                      paid, contact us for assistance.
                     </p>
                   </div>
 
@@ -345,18 +343,19 @@ export const PrivacyPolicy = (): React.JSX.Element => {
                   <ul className="list-disc space-y-2 pl-6">
                     <li>
                       <strong>Online booking:</strong> No money is deducted on
-                      this website. The consultation fee is paid at the clinic.
+                      this website. The consultation fee is paid during your
+                      visit.
                     </li>
                     <li>
-                      <strong>Clinic payment issues:</strong> If you paid at the
-                      clinic and need help with a receipt or fee dispute,
-                      contact us with your booking details and registered phone
-                      number.
+                      <strong>Counter payment issues:</strong> If you paid
+                      during your visit and need help with a receipt or fee
+                      dispute, contact us with your booking details and
+                      registered phone number.
                     </li>
                     <li>
-                      <strong>Clinic closure / doctor unavailability:</strong>{' '}
-                      Contact us for assistance if you have already paid at the
-                      clinic under those circumstances.
+                      <strong>Closure / doctor unavailability:</strong> Contact
+                      us for assistance if you have already paid under those
+                      circumstances.
                     </li>
                   </ul>
 
@@ -368,7 +367,7 @@ export const PrivacyPolicy = (): React.JSX.Element => {
                       Contact us immediately at <strong>+91 6033521499</strong>{' '}
                       or email <strong>debbarmaamlan@gmail.com</strong> with
                       your booking details if you face any payment-related
-                      issues at the clinic.
+                      issues during your visit.
                     </p>
                   </div>
                 </div>
@@ -385,9 +384,9 @@ export const PrivacyPolicy = (): React.JSX.Element => {
                       Important Notice:
                     </p>
                     <p className="mt-2 text-red-700">
-                      Major Amlan&apos;s ENT &amp; Allergy Clinic operates on a
-                      NO REFUND and NO CANCELLATION policy for all appointments
-                      and services unless geniune circumstances arise.
+                      Major Amlan&apos;s ENT &amp; Allergy Care operates on a NO
+                      REFUND and NO CANCELLATION policy for all appointments and
+                      services unless geniune circumstances arise.
                     </p>
                   </div>
 
@@ -398,22 +397,22 @@ export const PrivacyPolicy = (): React.JSX.Element => {
                     <li>
                       {/* PRESERVED: booked and payment is made */}
                       <strong>No Cancellations:</strong> Once an appointment is
-                      booked (including online bookings with payment at the
-                      clinic), it cannot be cancelled.
+                      booked (including online bookings with payment during your
+                      visit), it cannot be cancelled.
                     </li>
                     <li>
                       <strong>Refunds:</strong> All payments made for
                       appointments and services are final and non-refundable. If
                       payment is deducted but no booking receipt is received,
                       please contact us within 2 days for a refund. Refunds will
-                      also be issued in case of clinic closure or doctor
+                      also be issued in case of closure or doctor
                       unavailability.
                     </li>
                     <li>
                       <strong>Rescheduling:</strong> In case you cannot attend
-                      your scheduled appointment, please contact the clinic at
-                      least 24 hours in advance. We may accommodate rescheduling
-                      based on availability, but no refund will be provided.
+                      your scheduled appointment, please contact us at least 24
+                      hours in advance. We may accommodate rescheduling based on
+                      availability, but no refund will be provided.
                     </li>
                     <li>
                       <strong>Missed Appointments:</strong> If you miss your
@@ -440,7 +439,7 @@ export const PrivacyPolicy = (): React.JSX.Element => {
                 </h2>
                 <div className={`space-y-2 ${textSecondary}`}>
                   <p>
-                    <strong>Major Amlan&apos;s ENT &amp; Allergy Clinic</strong>
+                    <strong>Major Amlan&apos;s ENT &amp; Allergy Care</strong>
                   </p>
                   <p>
                     Capital pathlab, in between Sankar Chowmuhani and Bijoykumar
@@ -464,7 +463,8 @@ export const PrivacyPolicy = (): React.JSX.Element => {
                     </a>
                   </p>
                   <p>
-                    <strong>Clinic Hours:</strong> {CLINIC_SCHEDULE_SUMMARY}
+                    <strong>Consultation Hours:</strong>{' '}
+                    {CLINIC_SCHEDULE_SUMMARY}
                   </p>
                 </div>
               </section>

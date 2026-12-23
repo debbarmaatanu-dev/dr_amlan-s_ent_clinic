@@ -196,7 +196,7 @@ export const NavBar = () => {
 
             <section aria-labelledby="clinic-hours">
               <h2 id="clinic-hours" className="sr-only">
-                Clinic Hours and Status
+                Consultation Hours and Status
               </h2>
               <div className="flex items-center gap-2">
                 <div className={styles.clockIcon} aria-hidden="true">
@@ -238,7 +238,7 @@ export const NavBar = () => {
                 ) : scheduleStatus === 'open-sunday' ? (
                   <div role="status" aria-live="polite">
                     <span className="text-md font-semibold">Open:</span>
-                    <span className="font-semibold">10:30am - 1:00pm</span>
+                    <span className="font-semibold">10:30am - 1:30pm</span>
                     <span className="ml-2 text-xs font-medium">(Sunday)</span>
                   </div>
                 ) : scheduleStatus === 'open-evening' ? (

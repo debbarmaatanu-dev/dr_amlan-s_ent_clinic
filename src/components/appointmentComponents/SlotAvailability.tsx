@@ -24,7 +24,7 @@ export const SlotAvailability: React.FC<SlotAvailabilityProps> = ({
       <div className="mb-6 rounded-lg border-2 border-red-300 bg-red-50 px-4 py-3">
         <div className="flex items-center justify-between">
           <div>
-            <p className={`text-sm font-medium ${textColor}`}>Clinic Status</p>
+            <p className={`text-sm font-medium ${textColor}`}>Booking Status</p>
             <p className="text-md font-bold text-red-600">Temporarily Closed</p>
           </div>
           <div>

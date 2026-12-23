@@ -72,7 +72,7 @@ export const ImportantNotices = (): React.JSX.Element => {
               <i
                 className="fa-solid fa-exclamation-triangle mr-2"
                 aria-hidden="true"></i>
-              CLINIC TEMPORARILY CLOSED
+              TEMPORARILY CLOSED
             </h3>
           </header>
           <p className={`text-sm ${textRedSecondary} font-medium`}>
@@ -118,9 +118,9 @@ export const ImportantNotices = (): React.JSX.Element => {
           </h3>
         </header>
         <dl className={`space-y-2 text-sm ${textBlueSecondary}`}>
-          <NoticeRow icon="fa-clock" label="Evening clinic">
-            <strong>Evening clinic:</strong> {CLINIC_HOURS_EVENING} (Mon, Tue,
-            Thu, Fri &amp; Sat except 2nd &amp; 4th)
+          <NoticeRow icon="fa-clock" label="Evening consultation">
+            <strong>Evening consultation:</strong> {CLINIC_HOURS_EVENING} (Mon,
+            Tue, Thu, Fri &amp; Sat except 2nd &amp; 4th)
           </NoticeRow>
           <NoticeRow icon="fa-clock" label="Sunday">
             <strong>Sunday:</strong> {CLINIC_HOURS_SUNDAY}
@@ -137,7 +137,7 @@ export const ImportantNotices = (): React.JSX.Element => {
             {/* PRESERVED: <strong>Consultation Fee:</strong> ₹500 (Fixed) */}
             {/* PRESERVED PhonePe: ₹500 via secure online payment */}
             <strong>Consultation Fee:</strong> ₹500 (Fixed) — book online, pay
-            at the clinic
+            during your visit
           </NoticeRow>
           <NoticeRow icon="fa-calendar-check" label="Online booking slots">
             {/* PRESERVED: <strong>Online Booking Slots per Day:</strong> 10 */}
@@ -145,8 +145,7 @@ export const ImportantNotices = (): React.JSX.Element => {
           </NoticeRow>
           <NoticeRow icon="fa-users" label="Offline booking slots">
             {/* PRESERVED: 10 additional slots available */}
-            <strong>Offline Booking Slots (at clinic):</strong> available at the
-            counter
+            <strong>Offline Booking Slots:</strong> available at the counter
           </NoticeRow>
         </dl>
       </article>
@@ -169,8 +168,7 @@ export const ImportantNotices = (): React.JSX.Element => {
         <p className={`text-sm ${textAmberSecondary}`}>
           First (1st) Follow-up appointments within 2 weeks are free of charge.{' '}
           <span className={`${textAmber} font-semibold`}>
-            Follow-ups must be booked offline by calling or visiting at the
-            clinic location.
+            Follow-ups must be booked offline by calling or visiting in person.
           </span>
         </p>
       </article>
