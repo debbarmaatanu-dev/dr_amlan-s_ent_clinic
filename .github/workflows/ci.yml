@@ -46,7 +46,7 @@ jobs:
       - name: Check for unexpected install scripts
         run: bun run check-install-scripts
 
-      - name: Run verify (lint, format, tsc, tsc:app, test, fallow dead-code)
+      - name: Run verify (lint, format, tsc, tsc:app, test, fallow dead-code, fallow architecture)
         run: bun verify
 
   audit:

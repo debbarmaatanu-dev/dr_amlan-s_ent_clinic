@@ -109,6 +109,9 @@
     "react/unsupported-syntax": "warn",
     "react/use-memo": "warn",
     "react/void-use-memo": "warn",
+    "react/jsx-no-target-blank": "warn",
+    "react/jsx-no-script-url": "warn",
+    "react/jsx-no-constructed-context-values": "warn",
 
     "typescript/array-type": ["warn", {"default": "array"}],
     "typescript/consistent-type-assertions": [

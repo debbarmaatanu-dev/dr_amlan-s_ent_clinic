@@ -200,8 +200,9 @@ bun run format:check        # oxfmt check (no writes)
 bun run tsc                 # typecheck (project references)
 bun run tsc:app             # typecheck app sources, excluding tests
 bun run test                # Jest (co-located src/**/*.test.ts)
-bun verify                  # lint + format:check + tsc + tsc:app + test + fallow dead-code
+bun verify                  # lint + format:check + tsc + tsc:app + test + fallow dead-code + architecture
 bun run fallow:dead         # Fallow dead-code
+bun run fallow:arch         # Fallow architecture (circular imports)
 bun run check-install-scripts
 bun audit                   # dependency security audit (also run in CI)
 ```

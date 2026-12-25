@@ -61,7 +61,6 @@ export const Appointment = (): React.JSX.Element => {
     readPaymentCallbackIdFromUrl(),
   );
   */
-  const [paymentCallbackId] = useState<string | null>(() => null);
 
   const [selectedDate, setSelectedDate] = useState<string>('');
   const [name, setName] = useState<string>('');
@@ -135,7 +134,6 @@ export const Appointment = (): React.JSX.Element => {
   useEffect(() => {
     clearPaymentCallbackSearchParams();
   }, []);
-  void paymentCallbackId;
 
   const handleDateChange = (date: string) => {
     if (!date) {

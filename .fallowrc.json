@@ -36,6 +36,8 @@
     "@types/node",
     "@types/react",
     "@types/react-dom",
+    "@vitejs/devtools",
+    "@vitejs/devtools-rolldown",
     "@vitejs/plugin-react",
     "babel-jest",
     "fallow",
@@ -50,7 +52,7 @@
     "typescript",
     "vite"
   ],
-  "duplicates": {
+  "duplication": {
     "minOccurrences": 3,
     "ignore": [
       "**/lib/**",
@@ -67,7 +69,7 @@
       "**/*.test.tsx",
       "src/appStore/*"
     ],
-    "mode": "mild"
+    "mode": "exact"
   },
   "health": {
     "ignore": [
@@ -83,8 +85,19 @@
     ]
   },
   "rules": {
-    "circular-dependencies": "error",
-    "unused-types": "off",
-    "unused-exports": "off"
+    "circular-dependency": "error",
+    "unused-type": "off",
+    "unused-export": "off",
+    "duplicate-export": "error",
+    "dynamic-segment-name-conflict": "error",
+    "high-cognitive-complexity": "error",
+    "high-crap-score": "error",
+    "high-cyclomatic-complexity": "error",
+    "misconfigured-dependency-override": "error",
+    "route-collision": "error",
+    "unresolved-catalog-reference": "error",
+    "unresolved-import": "error",
+    "unused-class-member": "error",
+    "unused-enum-member": "error"
   }
 }

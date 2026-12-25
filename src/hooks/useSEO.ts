@@ -44,6 +44,41 @@ const resolveSEO = (path: string): SEOData => {
   };
 };
 
+type MetaAttribute = 'name' | 'property';
+type MetaTag = [name: string, content: string, attribute: MetaAttribute];
+
+/** Every meta tag the hook writes, in order, with fallbacks resolved. */
+const buildMetaTags = (seo: SEOData, pageUrl: string): MetaTag[] => {
+  const socialTitle = seo.ogTitle || seo.title;
+  const socialDescription = seo.ogDescription || seo.description;
+  const socialImage = seo.ogImage || DEFAULT_OG_IMAGE;
+
+  return [
+    ['description', seo.description, 'name'],
+    ['keywords', seo.keywords, 'name'],
+    // Open Graph
+    ['og:title', socialTitle, 'property'],
+    ['og:description', socialDescription, 'property'],
+    ['og:image', socialImage, 'property'],
+    ['og:url', pageUrl, 'property'],
+    ['og:type', 'website', 'property'],
+    ['og:site_name', CLINIC_NAME, 'property'],
+    ['og:locale', 'en_IN', 'property'],
+    // Twitter Card
+    ['twitter:card', 'summary_large_image', 'name'],
+    ['twitter:title', socialTitle, 'name'],
+    ['twitter:description', socialDescription, 'name'],
+    ['twitter:image', socialImage, 'name'],
+    // Robots, author and location
+    ['robots', seo.robots || 'index, follow', 'name'],
+    ['author', DOCTOR_NAME, 'name'],
+    ['geo.region', 'IN-TR', 'name'],
+    ['geo.placename', 'Agartala, Tripura', 'name'],
+    ['geo.position', `${CLINIC_LATITUDE};${CLINIC_LONGITUDE}`, 'name'],
+    ['ICBM', `${CLINIC_LATITUDE}, ${CLINIC_LONGITUDE}`, 'name'],
+  ];
+};
+
 export const useSEO = (customSEO?: Partial<SEOData>) => {
   const location = useLocation();
 
@@ -52,56 +87,12 @@ export const useSEO = (customSEO?: Partial<SEOData>) => {
     const finalSEO = {...resolveSEO(currentPath), ...customSEO};
     const pageUrl = finalSEO.canonicalUrl || absoluteUrl(currentPath);
 
-    // Update document title
     document.title = finalSEO.title;
-
-    // Update meta tags (but preserve favicon links)
-    updateMetaTag('description', finalSEO.description);
-    updateMetaTag('keywords', finalSEO.keywords);
-
-    // Open Graph tags
-    updateMetaTag('og:title', finalSEO.ogTitle || finalSEO.title, 'property');
-    updateMetaTag(
-      'og:description',
-      finalSEO.ogDescription || finalSEO.description,
-      'property',
-    );
-    updateMetaTag('og:image', finalSEO.ogImage || DEFAULT_OG_IMAGE, 'property');
-    updateMetaTag('og:url', pageUrl, 'property');
-    updateMetaTag('og:type', 'website', 'property');
-    updateMetaTag('og:site_name', CLINIC_NAME, 'property');
-    updateMetaTag('og:locale', 'en_IN', 'property');
-
-    // Twitter Card tags
-    updateMetaTag('twitter:card', 'summary_large_image', 'name');
-    updateMetaTag('twitter:title', finalSEO.ogTitle || finalSEO.title, 'name');
-    updateMetaTag(
-      'twitter:description',
-      finalSEO.ogDescription || finalSEO.description,
-      'name',
-    );
-    updateMetaTag(
-      'twitter:image',
-      finalSEO.ogImage || DEFAULT_OG_IMAGE,
-      'name',
-    );
-
-    // Additional SEO tags
-    updateMetaTag('robots', finalSEO.robots || 'index, follow', 'name');
-    updateMetaTag('author', DOCTOR_NAME, 'name');
-    updateMetaTag('geo.region', 'IN-TR', 'name');
-    updateMetaTag('geo.placename', 'Agartala, Tripura', 'name');
-    updateMetaTag(
-      'geo.position',
-      `${CLINIC_LATITUDE};${CLINIC_LONGITUDE}`,
-      'name',
-    );
-    updateMetaTag('ICBM', `${CLINIC_LATITUDE}, ${CLINIC_LONGITUDE}`, 'name');
-
-    // Canonical URL
+    // Meta tags are updated in place, so favicon links are left alone.
+    for (const [name, content, attribute] of buildMetaTags(finalSEO, pageUrl)) {
+      updateMetaTag(name, content, attribute);
+    }
     updateCanonicalLink(pageUrl);
-
-    // JSON-LD Structured Data
     updateStructuredData(currentPath);
   }, [location.pathname, customSEO]);
 };
@@ -109,7 +100,7 @@ export const useSEO = (customSEO?: Partial<SEOData>) => {
 const updateMetaTag = (
   name: string,
   content: string,
-  attribute: 'name' | 'property' = 'name',
+  attribute: MetaAttribute = 'name',
 ) => {
   let element = document.querySelector(
     `meta[${attribute}="${name}"]`,

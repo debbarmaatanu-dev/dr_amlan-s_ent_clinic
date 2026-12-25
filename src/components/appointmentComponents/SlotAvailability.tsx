@@ -7,8 +7,9 @@ interface SlotAvailabilityProps {
   selectedDate: string;
 }
 
+// availableSlots stays in the props for the preserved full-day banner below;
+// destructure it again when the 10-slot limit is restored.
 export const SlotAvailability: React.FC<SlotAvailabilityProps> = ({
-  availableSlots,
   selectedDate,
 }) => {
   const {actualTheme} = useTheme();
@@ -86,7 +87,6 @@ export const SlotAvailability: React.FC<SlotAvailabilityProps> = ({
     );
   }
   */
-  void availableSlots;
 
   // Don't show slot count while unlimited online booking is active
   return null;

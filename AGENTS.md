@@ -48,7 +48,7 @@ Never add, remove, upgrade, downgrade, pin, or replace a dependency unless the u
 ## Verification
 
 - During work: `bun run tsc:app` and `bun run lint:app` (app code only, fast).
-- Full gate: `bun verify` (lint + format check, both tsc runs, all tests, fallow dead-code). CI runs it on every push to `main`. Ask before running it unless the user requested it.
+- Full gate: `bun verify` (lint + format check, both tsc runs, all tests, fallow dead-code, fallow architecture). CI runs it on every push to `main`. Ask before running it unless the user requested it.
 - Tests alone: `bun run test`.
 - Formatting: `bun run format` rewrites files. Run it only on files you changed, or when asked.
 

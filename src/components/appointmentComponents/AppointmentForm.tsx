@@ -42,7 +42,6 @@ export const AppointmentForm: React.FC<AppointmentFormProps> = ({
   phone,
   setPhone,
   loading,
-  availableSlots,
   onSubmit,
   today,
   maxDate,
@@ -50,8 +49,8 @@ export const AppointmentForm: React.FC<AppointmentFormProps> = ({
   const {actualTheme} = useTheme();
   const {isClinicClosed, clinicStatus} = useClinicStatus();
 
-  // Prop still passed from parent; slot-cap UI temporarily commented out below.
-  void availableSlots;
+  // availableSlots stays in the props for the preserved slot-cap UI below;
+  // destructure it again when the 10-slot limit is restored.
 
   // Field-level validation state
   const [fieldErrors, setFieldErrors] = useState<FieldError[]>([]);
