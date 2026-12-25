@@ -56,7 +56,8 @@ export function Footer() {
   };
 
   const usefulLinks = [
-    {label: 'Home', path: '/home', ariaLabel: 'Navigate to Home page'},
+    {label: 'Home', path: '/', ariaLabel: 'Navigate to Home page'},
+    {label: 'Services', path: '/services', ariaLabel: 'ENT services'},
     {
       label: 'Appointment',
       path: '/appointment',
@@ -65,7 +66,7 @@ export function Footer() {
     {
       label: 'About',
       path: '/about',
-      ariaLabel: 'Learn about Major Amlan Debbarma',
+      ariaLabel: 'Learn about Dr. (Major) Amlan Debbarma',
     },
     {label: 'Contact', path: '/contact', ariaLabel: 'Contact information'},
     {label: 'FAQ', path: '/faq', ariaLabel: 'Frequently asked questions'},
@@ -95,6 +96,10 @@ export function Footer() {
                   className="text-xl font-bold text-blue-600">
                   Major Amlan&apos;s ENT &amp; Allergy Care
                 </h2>
+                <p
+                  className={`text-md sm:text-sm ${getTextColor(actualTheme)}`}>
+                  Dr. (Major) Amlan Debbarma
+                </p>
                 <p
                   className={`text-md sm:text-sm ${getTextColor(actualTheme)}`}>
                   MBBS, MS ENT
@@ -142,12 +147,11 @@ export function Footer() {
                   Address
                 </h3>
                 <p className={`${getTextColor(actualTheme)} mb-1`}>Address:</p>
-                <p>Capital pathlab,</p>
-                <p>in between Sankar Chowmuhani</p>
-                <p>and Bijoykumar Chowmuhani,</p>
-                <p>near Lenskart</p>
-                <p>Agartala, West Tripura</p>
-                <p>Pin - 799001</p>
+                <p>Capital Pathlab, near Lenskart,</p>
+                <p>between Sankar Chowmuhani</p>
+                <p>and Bijoy Kumar Chowmuhani,</p>
+                <p>Krishna Nagar, Agartala,</p>
+                <p>West Tripura - 799001</p>
               </address>
 
               <div>
@@ -207,7 +211,7 @@ export function Footer() {
               className="flex h-64 w-full items-center justify-center border-gray-600 bg-gray-700">
               {mapVisible ? (
                 <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1824.7221673939662!2d91.27093479839479!3d23.838350600000005!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3753f5f9892cd077%3A0xfff222b42806a678!2sMajor%20Amlan&#39;s%20ENT%20%26%20Allergy%20Care!5e0!3m2!1sen!2sin!4v1764597791497!5m2!1sen!2sin"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1824.7221673939662!2d91.2732628!3d23.8383175!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3753f5f9892cd077%3A0xfff222b42806a678!2sMajor%20Amlan&#39;s%20ENT%20%26%20Allergy%20Care!5e0!3m2!1sen!2sin!4v1764597791497!5m2!1sen!2sin"
                   width="100%"
                   height="256"
                   style={{border: '0.5px solid #6a7282', borderRadius: '8px'}}
@@ -215,7 +219,7 @@ export function Footer() {
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                   title="Major Amlan's ENT & Allergy Care location on Google Maps"
-                  aria-label="Interactive map showing Major Amlan's ENT & Allergy Care location at Capital pathlab, in between Sankar Chowmuhani and Bijoykumar Chowmuhani, near Lenskart, Agartala"
+                  aria-label="Interactive map showing Major Amlan's ENT & Allergy Care location at Capital Pathlab, near Lenskart, between Sankar Chowmuhani and Bijoy Kumar Chowmuhani, Krishna Nagar, Agartala"
                 />
               ) : (
                 // Placeholder shown before map loads — preserves layout, no CLS

@@ -1,4 +1,5 @@
 {
+  "trailingSlash": false,
   "redirects": [
     {
       "source": "/(.*)",
@@ -10,11 +11,69 @@
       ],
       "destination": "https://www.dr-major-amlan-ent.in/$1",
       "permanent": true
+    },
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/review",
+      "destination": "https://www.google.com/maps?cid=18442841581196584568",
+      "permanent": false
     }
   ],
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/about",
+      "destination": "/about.html"
+    },
+    {
+      "source": "/services",
+      "destination": "/services.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html"
+    },
+    {
+      "source": "/appointment",
+      "destination": "/appointment.html"
+    },
+    {
+      "source": "/faq",
+      "destination": "/faq.html"
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/privacy-policy.html"
+    },
+    {
+      "source": "/services/allergy-testing-immunotherapy",
+      "destination": "/services/allergy-testing-immunotherapy.html"
+    },
+    {
+      "source": "/services/ent-laser-coblation-surgery",
+      "destination": "/services/ent-laser-coblation-surgery.html"
+    },
+    {
+      "source": "/services/sinus-nasal-endoscopy",
+      "destination": "/services/sinus-nasal-endoscopy.html"
+    },
+    {
+      "source": "/services/ear-hearing-care",
+      "destination": "/services/ear-hearing-care.html"
+    },
+    {
+      "source": "/services/vertigo-balance-disorders",
+      "destination": "/services/vertigo-balance-disorders.html"
+    },
+    {
+      "source": "/services/throat-tonsil-voice-care",
+      "destination": "/services/throat-tonsil-voice-care.html"
+    },
+    {
+      "source": "/admin-login",
       "destination": "/index.html"
     }
   ],

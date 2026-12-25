@@ -243,7 +243,7 @@ export const FAQ = (): React.JSX.Element => {
         <div>
           <p className="mb-2">
             <strong>
-              Yes, Major Amlan Debbarma is specially trained in asthma and
+              Yes, Dr. (Major) Amlan Debbarma is specially trained in asthma and
               allergy management.
             </strong>
           </p>

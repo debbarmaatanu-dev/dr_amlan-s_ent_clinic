@@ -4,6 +4,7 @@ import {
   BrowserRouter as Router,
   Routes,
   useLocation,
+  useNavigationType,
 } from 'react-router-dom';
 import {
   WhatsAppIcon,
@@ -14,11 +15,11 @@ import {NavBar} from './appComponents/nav/topNavbar/Navbar';
 import {Footer} from './appComponents/nav/footer/Footer';
 import {ProtectedRoute} from './appComponents/ProtectedRoute';
 import {IdentityAnnouncementNotice} from './appComponents/IdentityAnnouncementNotice';
+// Home is the main landing page: loaded with the main bundle so the hero
+// does not wait for an extra network round trip (LCP).
+import {Home} from './pages/Home';
 
-// Lazy load pages for better code splitting
-const Home = lazy(() =>
-  import('./pages/Home').then(module => ({default: module.Home})),
-);
+// Lazy load the other pages for better code splitting
 const About = lazy(() =>
   import('./pages/About').then(module => ({default: module.About})),
 );
@@ -38,6 +39,17 @@ const Appointment = lazy(() =>
 );
 const Login = lazy(() =>
   import('./pages/Login').then(module => ({default: module.Login})),
+);
+const Services = lazy(() =>
+  import('./pages/Services').then(module => ({default: module.Services})),
+);
+const ServiceDetail = lazy(() =>
+  import('./pages/ServiceDetail').then(module => ({
+    default: module.ServiceDetail,
+  })),
+);
+const NotFound = lazy(() =>
+  import('./pages/NotFound').then(module => ({default: module.NotFound})),
 );
 
 // Placeholder component for routes without content yet
@@ -97,6 +109,16 @@ const RoutesWrapper = ({
     return () => observer.disconnect();
   }, []);
 
+  // Start each newly opened page at the top (links such as the home service
+  // cards). Back/forward (POP) keeps the browser's own scroll restoration.
+  const navigationType = useNavigationType();
+  const lastPathname = useRef(location.pathname);
+  useEffect(() => {
+    if (lastPathname.current === location.pathname) return;
+    lastPathname.current = location.pathname;
+    if (navigationType !== 'POP') window.scrollTo(0, 0);
+  }, [location.pathname, navigationType]);
+
   // Check if the current path is "/pdf-viewer"
   const hiddenRoutes = ['/admin-login', '/payment-confirmation'];
   const currentDisAllowedIcon = hiddenRoutes.includes(location.pathname);
@@ -127,6 +149,8 @@ const RoutesWrapper = ({
           <Routes>
             <Route path={'/'} element={<Home />} />
             <Route path={'/home'} element={<Home />} />
+            <Route path={'/services'} element={<Services />} />
+            <Route path={'/services/:slug'} element={<ServiceDetail />} />
             <Route path={'/about'} element={<About />} />
             <Route path={'/contact'} element={<Contact />} />
             <Route path={'/privacy-policy'} element={<PrivacyPolicy />} />
@@ -140,6 +164,7 @@ const RoutesWrapper = ({
                 </ProtectedRoute>
               }
             />
+            <Route path={'*'} element={<NotFound />} />
           </Routes>
         </Suspense>
       </main>

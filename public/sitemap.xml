@@ -1,30 +1,73 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
-        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   
   <!-- Homepage -->
   <url>
     <loc>https://www.dr-major-amlan-ent.in/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://res.cloudinary.com/mobeet/image/upload/v1798023766/c3mcrybylf98bfgv1hia_xc2oef.webp</image:loc>
       <image:title>Major Amlan's ENT &amp; Allergy Care Logo</image:title>
-      <image:caption>Expert ENT &amp; Allergy doctor in Agartala, Tripura specializing in comprehensive ear, nose, throat, head &amp; neck, allergy treatments, ENT laser, and advanced coblation surgeries</image:caption>
+      <image:caption>ENT &amp; allergy clinic in Agartala, Tripura specializing in comprehensive ear, nose, throat, head &amp; neck, allergy treatments, ENT laser, and advanced coblation surgeries</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://res.cloudinary.com/mobeet/image/upload/w_896,c_limit,q_auto,f_auto/v1789916048/New_v2/ptlicwfods7w7iwpbniv_ypmcas.webp</image:loc>
-      <image:title>Major Amlan Debbarma — ENT Specialist</image:title>
-      <image:caption>Major Amlan Debbarma, MBBS, MS ENT (Gold Medalist), Army Medical Corps (Retd.), ENT Head &amp; Neck Surgeon and Allergy Specialist in Agartala, Tripura</image:caption>
+      <image:title>Dr. (Major) Amlan Debbarma, ENT Specialist in Agartala</image:title>
+      <image:caption>Dr. (Major) Amlan Debbarma, MBBS, MS ENT (Gold Medalist), Army Medical Corps (Retd.), ENT Head &amp; Neck Surgeon and Allergy Specialist in Agartala, Tripura</image:caption>
     </image:image>
   </url>
   
+  <!-- Services -->
+  <url>
+    <loc>https://www.dr-major-amlan-ent.in/services</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.dr-major-amlan-ent.in/services/allergy-testing-immunotherapy</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.dr-major-amlan-ent.in/services/ent-laser-coblation-surgery</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.dr-major-amlan-ent.in/services/sinus-nasal-endoscopy</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.dr-major-amlan-ent.in/services/ear-hearing-care</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.dr-major-amlan-ent.in/services/vertigo-balance-disorders</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.dr-major-amlan-ent.in/services/throat-tonsil-voice-care</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
   <!-- About Page -->
   <url>
     <loc>https://www.dr-major-amlan-ent.in/about</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -37,7 +80,7 @@
   <!-- Appointment Booking -->
   <url>
     <loc>https://www.dr-major-amlan-ent.in/appointment</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
@@ -45,7 +88,7 @@
   <!-- Contact Page -->
   <url>
     <loc>https://www.dr-major-amlan-ent.in/contact</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -53,7 +96,7 @@
   <!-- Privacy Policy -->
   <url>
     <loc>https://www.dr-major-amlan-ent.in/privacy-policy</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
@@ -61,7 +104,7 @@
   <!-- FAQ Page -->
   <url>
     <loc>https://www.dr-major-amlan-ent.in/faq</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

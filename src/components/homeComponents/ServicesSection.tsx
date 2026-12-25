@@ -1,5 +1,6 @@
 import {useTheme} from '@/hooks/useTheme';
 import {IMAGES} from '@/constants/images';
+import {Link} from 'react-router-dom';
 
 const vertigoImage = IMAGES.VERTIGO_ICON;
 const entImage = IMAGES.ENT_ICON;
@@ -50,6 +51,12 @@ export const ServicesSection = (): React.JSX.Element => {
               Complete assessment and management of ear, nose, and throat
               disorders for patients of all ages.
             </p>
+            <Link
+              to="/services"
+              className="mt-4 inline-block font-medium text-white underline underline-offset-4"
+              aria-label="Learn more about ENT services">
+              Learn more
+            </Link>
           </article>
 
           {/* ENT laser and advanced Coblation surgeries */}
@@ -71,6 +78,12 @@ export const ServicesSection = (): React.JSX.Element => {
               care for tonsil, adenoid, turbinate, nasal polyp, and sleep apnea
               procedures.
             </p>
+            <Link
+              to="/services/ent-laser-coblation-surgery"
+              className="mt-4 inline-block font-medium text-white underline underline-offset-4"
+              aria-label="Learn more about ENT laser and coblation">
+              Learn more
+            </Link>
           </article>
 
           {/* Allergy Testing & Immunotherapy */}
@@ -94,6 +107,12 @@ export const ServicesSection = (): React.JSX.Element => {
               customized immunotherapy for long-term relief from allergic
               conditions.
             </p>
+            <Link
+              to="/services/allergy-testing-immunotherapy"
+              className="mt-4 inline-block font-medium text-gray-800 underline underline-offset-4"
+              aria-label="Learn more about allergy testing and immunotherapy">
+              Learn more
+            </Link>
           </article>
 
           {/* Vertigo & Balance Disorders */}
@@ -118,6 +137,12 @@ export const ServicesSection = (): React.JSX.Element => {
               Comprehensive neurotological examination and treatment for
               patients suffering from dizziness, balance disorders and vertigo.
             </p>
+            <Link
+              to="/services/vertigo-balance-disorders"
+              className="mt-4 inline-block font-medium text-white underline underline-offset-4"
+              aria-label="Learn more about vertigo and balance treatment">
+              Learn more
+            </Link>
           </article>
 
           {/* Endoscopic & Advanced Procedures */}
@@ -140,7 +165,21 @@ export const ServicesSection = (): React.JSX.Element => {
               Modern ENT procedures including nasal endoscopy, laryngoscopy, and
               minimally invasive treatments.
             </p>
+            <Link
+              to="/services/sinus-nasal-endoscopy"
+              className="mt-4 inline-block font-medium text-cyan-700 underline underline-offset-4"
+              aria-label="Learn more about endoscopic and sinus procedures">
+              Learn more
+            </Link>
           </article>
+        </div>
+
+        <div className="mt-10 text-center">
+          <Link
+            to="/services"
+            className="inline-block rounded-md bg-blue-600 px-6 py-3 font-medium text-white shadow-md hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:outline-none">
+            View all ENT services
+          </Link>
         </div>
       </div>
     </section>

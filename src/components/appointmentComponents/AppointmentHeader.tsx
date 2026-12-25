@@ -45,7 +45,7 @@ export const AppointmentHeader: React.FC = () => {
         <span className="absolute right-0 -bottom-1 h-1 w-1/2 rounded bg-yellow-400"></span>
       </h1>
       <p className={`mb-4 text-center text-lg ${textSecondary}`}>
-        Schedule your visit with Major Amlan Debbarma
+        Schedule your visit with Dr. (Major) Amlan Debbarma
       </p>
       <p className={`text-center text-sm ${textTertiary}`}>
         {CLINIC_SCHEDULE_SUMMARY}

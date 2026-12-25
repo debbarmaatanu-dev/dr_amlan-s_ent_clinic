@@ -1,7 +1,5 @@
-import {auth} from '@/services/firebase';
 import React, {type ReactNode, useEffect} from 'react';
 import {useAppStore} from './appStore/appStore';
-import {onIdTokenChanged, type User} from 'firebase/auth';
 import {resolveAdminUser} from '@/services/authHelpers';
 
 export const AuthWrapper = ({
@@ -18,23 +16,36 @@ export const AuthWrapper = ({
     initializeTheme();
   }, [initializeTheme]);
 
-  // Initialize auth state asynchronously in background (non-blocking)
+  // Initialize auth state asynchronously in background (non-blocking).
+  // Firebase is imported on demand so it stays out of the main bundle and
+  // does not delay the first paint; admin UI waits on authInitialized.
   useEffect(() => {
-    // Check if there's already a current user (for existing sessions)
-    const checkCurrentUser = async () => {
-      setUser(resolveAdminUser(auth.currentUser));
+    let cancelled = false;
+    let unsubscribe: (() => void) | undefined;
+
+    void Promise.all([import('@/services/firebase'), import('firebase/auth')])
+      .then(([{auth}, {onIdTokenChanged}]) => {
+        if (cancelled) return;
+
+        // Check immediately for an existing session
+        setUser(resolveAdminUser(auth.currentUser));
+
+        // Set up listener for auth state changes
+        unsubscribe = onIdTokenChanged(auth, user => {
+          setUser(resolveAdminUser(user));
+          setAuthInitialized(true);
+        });
+      })
+      .catch(() => {
+        // Without Firebase the public site still works; stop the admin
+        // placeholder from waiting forever.
+        if (!cancelled) setAuthInitialized(true);
+      });
+
+    return () => {
+      cancelled = true;
+      unsubscribe?.();
     };
-
-    // Check immediately for existing user
-    void checkCurrentUser();
-
-    // Set up listener for auth state changes
-    const unsubscribe = onIdTokenChanged(auth, async (user: User | null) => {
-      setUser(resolveAdminUser(user));
-      setAuthInitialized(true);
-    });
-
-    return () => unsubscribe();
   }, [setUser, setAuthInitialized]);
 
   // Render immediately without waiting for auth check

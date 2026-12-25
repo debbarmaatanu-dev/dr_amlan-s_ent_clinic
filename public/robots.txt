@@ -1,48 +1,15 @@
 # Robots.txt for Major Amlan's ENT & Allergy Care
 # https://www.dr-major-amlan-ent.in/
+#
+# One group applies to every crawler, including search engines and AI search
+# and assistant crawlers (OAI-SearchBot, ChatGPT-User, GPTBot, ClaudeBot,
+# Claude-SearchBot, Claude-User, PerplexityBot, Google-Extended, Bingbot).
+# A crawler that matches a named group ignores the * group, so do not add
+# named groups unless they repeat these Disallow lines.
 
 User-agent: *
 Allow: /
-
-# Allow all major search engines
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Slurp
-Allow: /
-
-User-agent: DuckDuckBot
-Allow: /
-
-User-agent: Baiduspider
-Allow: /
-
-User-agent: YandexBot
-Allow: /
-
-# Disallow admin and private areas
 Disallow: /admin-login
 Disallow: /api/
-Disallow: /_next/
-Disallow: /static/
 
-# Allow important pages for SEO
-Allow: /
-Allow: /home
-Allow: /about
-Allow: /contact
-Allow: /appointment
-Allow: /privacy-policy
-
-# Allow favicon and icon files
-Allow: /favicon.ico
-Allow: /favicon*.png
-Allow: /apple-touch-icon.png
-Allow: /site.webmanifest
-Allow: /browserconfig.xml
-
-# Sitemap location (canonical version only)
 Sitemap: https://www.dr-major-amlan-ent.in/sitemap.xml

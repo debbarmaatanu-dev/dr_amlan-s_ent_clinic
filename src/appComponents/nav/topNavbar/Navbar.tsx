@@ -1,7 +1,6 @@
 import {Fragment, useEffect, useRef, useState} from 'react';
 import {useNavigate} from 'react-router-dom';
 import {useAppStore} from '@/appStore/appStore';
-import {auth} from '@/services/firebase';
 import {LogoSection} from './LogoSection';
 import {NavLinks} from './NavLinks';
 import {MobileMenu} from './MobileMenu';
@@ -80,6 +79,7 @@ export const NavBar = () => {
 
   const handleLogout = async () => {
     try {
+      const {auth} = await import('@/services/firebase');
       await auth.signOut();
       setShowLogoutModal(false);
       handleNavClick('home');

@@ -33,7 +33,7 @@ Schedule copy and client-side date validation live in **`src/constants/clinicSch
 - **Navbar banner:** `getNavbarScheduleStatus()` — open/closed messaging and colors (orange = scheduled/off-hours closed, red = admin override, blue = open).
 - **Sticky header:** On **Wednesday**, **2nd/4th Saturday**, and **admin override**, the top info banner stays pinned with the nav while scrolling; on other days only the main nav is sticky.
 - **Patient copy:** `CLINIC_SCHEDULE_SUMMARY` (plain text) and `ClinicScheduleSummaryText` (styled JSX for appointment help + home FAQ).
-- **SEO:** `useSEO.ts` meta + JSON-LD; static fallback in `index.html`; `public/sitemap.xml` lastmod on content pages.
+- **SEO:** `src/seo/seoData.ts` (route meta + JSON-LD, built from `CLINIC_SCHEDULE_SUMMARY`), applied by `useSEO.ts` and by the per-route HTML build step; `public/sitemap.xml` lastmod on content pages.
 
 Server-side enforcement on booking (and preserved payment order creation) is on the **backend**; the frontend rules improve UX and catch invalid dates early.
 
@@ -53,7 +53,7 @@ Agartala, West Tripura — 799001
 | UI            | React 19, TypeScript 7                                                                                                                    |
 | Build         | Vite 8 (Rolldown + Oxc minify), `@vitejs/plugin-react` with **React Compiler** (`oxc-transform-react`)                                    |
 | CSS           | Tailwind CSS 4 (`tailwindcss`, `@tailwindcss/vite` in **devDependencies**), `tailwind.config.ts` (dark mode: `class`, custom breakpoints) |
-| Routing       | `react-router-dom` 7 (lazy-loaded pages, `Suspense`)                                                                                      |
+| Routing       | `react-router-dom` 7 (lazy-loaded pages except `Home`, `Suspense`)                                                                        |
 | State         | Zustand 5 + Immer (`src/appStore/*` slices)                                                                                               |
 | Auth          | Firebase 12 browser SDK for Google sign-in and ID tokens; booking data comes from the backend                                             |
 | Integrations  | Google sign-in (admin), PhonePe (**redirect** flow via backend), Google Maps / Places (via CSP allowlist), Cloudinary assets              |
@@ -82,16 +82,19 @@ Production is deployed on **Vercel**; the repository does not record the Vercel 
 - **HTTP backend** (`import.meta.env.VITE_API_BACKEND_URL`): All booking-critical reads/writes happen via the backend (slot availability, payment order creation, payment status, clinic status, appointment search, and protected admin operations). The frontend keeps a small **30s in-memory cache** for slot availability in `src/services/appointmentService.ts`.
 - **Firestore (browser)**: **Not used** for booking slots/availability in the current code paths (intentionally moved to backend Admin SDK so client Firestore rules can be tightened safely).
 - **Admin UI**: Firebase Google popup sign-in; only emails listed in env vars are treated as admins in the client (-navbar modals, download/control tools). Server-side authorization for APIs is enforced on the backend.
-- **`AuthWrapper`**: Syncs Firebase `onIdTokenChanged` into Zustand; initializes theme from cookie.
+- **`AuthWrapper`**: Imports Firebase on demand after first render, then syncs `onIdTokenChanged` into Zustand; initializes theme from cookie.
 - **`ProtectedRoute`** (wraps `/admin-login`): If an admin session already exists, user is redirected to **`/home`** so the login screen is only for unauthenticated visitors.
-- **`useSEO`**: Per-route `<title>`, meta, canonical URLs, and structured data (including `openingHours`; Wednesday omitted — 2nd/4th Sat not expressible in JSON-LD). Defaults align with production domain; `index.html` provides a no-JS fallback description.
+- **`useSEO`**: Per-route `<title>`, meta, canonical URLs, and structured data from `src/seo/seoData.ts` (`openingHoursSpecification` includes Saturday; Wednesday omitted; the 2nd/4th Saturday closure is in the description because JSON-LD cannot express it). Unknown routes get `noindex`. The build writes one HTML file per route so non-JavaScript crawlers see each page's own tags and summary; see `docs/ARCHITECTURE.md`.
 
 ## Routes
 
 | Path                                            | Purpose                                                                                     |
 | ----------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| `/`, `/home`                                    | Landing                                                                                     |
+| `/`, `/home`                                    | Landing (`/home` redirects to `/` on Vercel)                                                |
 | `/about`, `/contact`, `/faq`, `/privacy-policy` | Static content                                                                              |
+| `/services`, `/services/:slug`                  | ENT service pages from `src/constants/services.ts`                                          |
+| `/review`                                       | Vercel redirect to the clinic's Google Maps listing                                         |
+| any other path                                  | Page not found (`404.html`, real 404 status, `noindex`)                                     |
 | `/appointment`                                  | Slot check, booking form, PhonePe return handling, receipts, admin shortcuts when logged in |
 | `/admin-login`                                  | Google admin login                                                                          |
 
@@ -152,7 +155,10 @@ dr_amlan-s_ent_clinic/
 │   ├── components/           # Pages sections + modals + appointment UI
 │   │   └── ClinicScheduleSummaryText.tsx   # Styled schedule copy (semibold highlights)
 │   ├── constants/
-│   │   └── clinicSchedule.ts # Schedule rules, validation, navbar status, display strings
+│   │   ├── clinicInfo.ts     # Clinic and doctor identity (must match Google Business Profile)
+│   │   ├── clinicSchedule.ts # Schedule rules, validation, navbar status, display strings
+│   │   └── services.ts       # ENT service page content
+│   ├── seo/                  # seoData.ts: route meta + JSON-LD (shared with the build step)
 │   ├── hooks/                # SEO, theme, clinic status, modals, etc.
 │   ├── pages/                # Route-level screens
 │   ├── services/             # firebase.ts, appointmentService.ts, googleLoginHelper.ts

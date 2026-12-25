@@ -5,7 +5,7 @@ import {useLocation} from 'react-router-dom';
 
 // ---------- Shared Nav Config ----------
 const NAV_ITEMS = [
-  {label: 'Home', route: 'home', path: '/home'},
+  {label: 'Home', route: '', path: '/'},
   {
     label: 'Appointment',
     route: 'appointment',
@@ -23,7 +23,7 @@ const useActiveHelpers = (actualTheme: ActualTheme) => {
 
   const active = (path: string) => {
     // Handle home route special case
-    if (path === '/home') {
+    if (path === '/') {
       return pathname === '/home' || pathname === '/';
     }
     return pathname === path;

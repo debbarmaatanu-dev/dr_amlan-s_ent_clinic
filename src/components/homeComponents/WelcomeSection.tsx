@@ -79,8 +79,9 @@ export const WelcomeSection = () => {
                 Our Location
               </h3>
               <p>
-                Located at Capital pathlab, in between Sankar Chowmuhani and
-                Bijoykumar Chowmuhani, near Lenskart, Agartala, West Tripura.
+                Located at Capital Pathlab, near Lenskart, between Sankar
+                Chowmuhani and Bijoy Kumar Chowmuhani, Krishna Nagar, Agartala,
+                West Tripura.
               </p>
             </address>
           </div>

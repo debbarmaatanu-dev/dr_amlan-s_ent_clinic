@@ -46,7 +46,7 @@ export const Landing = (): React.JSX.Element => {
                 )}
                 <img
                   src={landingImage}
-                  alt="Major Amlan Debbarma, MS ENT - Leading ENT specialist and surgeon in Agartala, Tripura"
+                  alt="Dr. (Major) Amlan Debbarma, MS ENT, ENT specialist and surgeon in Agartala, Tripura"
                   className={`h-full w-full object-cover transition-opacity duration-300 ${
                     loading ? 'opacity-0' : 'opacity-100'
                   }`}
@@ -66,27 +66,24 @@ export const Landing = (): React.JSX.Element => {
                 Major Amlan&apos;s ENT &amp; Allergy Care
               </h1>
               <p
-                className={`mb-6 text-base ${textColor} md:text-lg`}
-                itemScope
-                itemType="https://schema.org/Person">
-                <span itemProp="name">Major Amlan Debbarma</span>
-                <br />
-                <span itemProp="alumniOf">Army Medical Corps (Retd.)</span>
-                <br />
-                <span itemProp="hasCredential">
-                  MBBS, MS ENT (Gold Medalist)
+                className={`mb-4 text-base font-medium ${textColor} md:text-lg`}>
+                ENT (ear, nose and throat) specialist and surgeon, with allergy
+                testing and treatment, in Agartala, Tripura
+              </p>
+              <p className={`mb-6 text-base ${textColor} md:text-lg`}>
+                <span className="font-semibold">
+                  Dr. (Major) Amlan Debbarma
                 </span>
                 <br />
-                <span itemProp="jobTitle">
-                  Endoscopic and Microscopic ENT Surgeon
-                </span>
+                Army Medical Corps (Retd.)
                 <br />
-                at{' '}
-                <span itemProp="worksFor">
-                  Tripura Medical College, Agartala
-                </span>
+                MBBS, MS ENT (Gold Medalist)
                 <br />
-                <span className="text-md pt-2" itemProp="Specialty">
+                Endoscopic and Microscopic ENT Surgeon
+                <br />
+                at Tripura Medical College, Agartala
+                <br />
+                <span className="text-md pt-2">
                   Trained in Asthma and Allergy management
                 </span>
               </p>
@@ -94,7 +91,7 @@ export const Landing = (): React.JSX.Element => {
                 <button
                   className="w-fit cursor-pointer rounded-md bg-blue-600 px-6 py-3 text-white shadow-md transition-transform duration-180 hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:outline-none active:scale-95"
                   onClick={handleAppointmentPress}
-                  aria-label="Book an appointment with Major Amlan Debbarma">
+                  aria-label="Book an appointment with Dr. (Major) Amlan Debbarma">
                   <span className="text-base font-medium md:text-lg">
                     <i
                       className="fa-solid fa-calendar-plus mr-2"

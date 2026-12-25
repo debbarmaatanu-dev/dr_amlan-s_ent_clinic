@@ -98,8 +98,8 @@ export const ContactInfo: React.FC = () => {
           title="Address"
           textColor={textColor}>
           <p className={textSecondary}>
-            Capital pathlab, in between Sankar Chowmuhani and Bijoykumar
-            Chowmuhani, near Lenskart
+            Capital Pathlab, near Lenskart, between Sankar Chowmuhani and Bijoy
+            Kumar Chowmuhani, Krishna Nagar
             <br />
             Agartala, West Tripura
             <br />

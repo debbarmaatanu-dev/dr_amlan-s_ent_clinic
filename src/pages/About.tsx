@@ -3,6 +3,8 @@ import {ClipLoader} from '@/components/ClipLoader';
 import {useTheme} from '@/hooks/useTheme';
 import {useSEO} from '@/hooks/useSEO';
 import {IMAGES} from '@/constants/images';
+import {CLINIC_SERVICES} from '@/constants/services';
+import {Link} from 'react-router-dom';
 
 const aboutPhoto = IMAGES.DOCTOR_PHOTO_ABOUT;
 
@@ -31,7 +33,7 @@ export const About = (): React.JSX.Element => {
           <header className="flex flex-col items-center justify-center py-5">
             <h1
               className={`relative mb-6 inline-block text-4xl font-bold tracking-wide ${textColor}`}>
-              About Doctor
+              About Dr. (Major) Amlan Debbarma
               <span className="absolute right-0 -bottom-1 h-1 w-1/2 rounded bg-yellow-400"></span>
             </h1>
           </header>
@@ -52,7 +54,7 @@ export const About = (): React.JSX.Element => {
                   )}
                   <img
                     src={aboutPhoto}
-                    alt="Major Amlan Debbarma"
+                    alt="Dr. (Major) Amlan Debbarma, ENT surgeon in Agartala"
                     className={`h-full w-full object-cover transition-opacity duration-300 ${
                       loading ? 'opacity-0' : 'opacity-100'
                     }`}
@@ -68,39 +70,85 @@ export const About = (): React.JSX.Element => {
 
               {/* Right Box - Text Content */}
               <div className="flex flex-col justify-center p-8 md:p-12 lg:p-16">
-                <h1
+                <h2
                   className={`mb-3 cursor-text text-2xl font-bold ${textColor} md:text-3xl lg:text-4xl`}>
-                  Major Amlan Debbarma
+                  Dr. (Major) Amlan Debbarma
                   <span className="mt-1 block">Army Medical Corps (Retd.)</span>
                   <span className="mt-1 block">
                     ENT, Head &amp; Neck Surgeon and Allergy Specialist
                   </span>
-                </h1>
+                </h2>
                 <p className="text-md mb-3 cursor-text font-semibold text-blue-600 md:text-lg">
                   MBBS, MS ENT (Gold Medalist), Endoscopic and Microscopic ENT
                   surgeon. Regn no: 00811 (TSMC)
                 </p>
                 <p
                   className={`mb-6 cursor-text text-base ${textSecondary} md:text-lg`}>
-                  Dr. Debbarma is an otolaryngologist specializing in sinus
-                  disorders, endoscopic nasal surgery, adenotonsillectomy, head
-                  and neck surgeries, endoscopic and microscopic ear surgeries,
-                  vertigo, allergy treatment, ENT laser, and advanced coblation
-                  surgeries. With a wide range of clinical experience, service
-                  was rendered in the Army Medical Corps, including combat
-                  duties during counter-terrorism operations in Jammu and
-                  Kashmir, along with medical care provided to troops to keep
-                  them fighting fit in the Siachen Glacier, the highest
-                  battlefield in the world. Currently working as an ENT Surgeon
-                  at Tripura Medical College, dedication remains focused on
-                  providing patient-centered, evidence-based care for both
-                  adults and children. He consults at Major Amlan&apos;s ENT
-                  &amp; Allergy Care, an ENT and allergy care centre in Agartala
-                  for consultation, daycare procedures, and ENT surgery.
+                  Dr. (Major) Amlan Debbarma is an otolaryngologist specializing
+                  in sinus disorders, endoscopic nasal surgery,
+                  adenotonsillectomy, head and neck surgeries, endoscopic and
+                  microscopic ear surgeries, vertigo, allergy treatment, ENT
+                  laser, and advanced coblation surgeries. With a wide range of
+                  clinical experience, service was rendered in the Army Medical
+                  Corps, including combat duties during counter-terrorism
+                  operations in Jammu and Kashmir, along with medical care
+                  provided to troops to keep them fighting fit in the Siachen
+                  Glacier, the highest battlefield in the world. Currently
+                  working as an ENT Surgeon at Tripura Medical College,
+                  dedication remains focused on providing patient-centered,
+                  evidence-based care for both adults and children. He consults
+                  at Major Amlan&apos;s ENT &amp; Allergy Care, an ENT and
+                  allergy care centre in Agartala for consultation, daycare
+                  procedures, and ENT surgery.
                 </p>
               </div>
             </div>
           </article>
+
+          <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2">
+            <section
+              className={`rounded-2xl ${bgColor} p-8 shadow-xl`}
+              aria-labelledby="qualifications-heading">
+              <h2
+                id="qualifications-heading"
+                className={`mb-4 text-2xl font-bold ${textColor}`}>
+                Qualifications and experience
+              </h2>
+              <ul
+                className={`list-disc space-y-2 pl-5 text-base ${textSecondary}`}>
+                <li>MBBS, MS ENT (Gold Medalist)</li>
+                <li>Registration no: 00811 (TSMC)</li>
+                <li>
+                  Army Medical Corps (Retd.), including combat duties in Jammu
+                  and Kashmir and medical care for troops in the Siachen Glacier
+                </li>
+                <li>ENT Surgeon at Tripura Medical College</li>
+                <li>Endoscopic and microscopic ENT surgeon</li>
+                <li>Trained in asthma and allergy management</li>
+              </ul>
+            </section>
+
+            <section
+              className={`rounded-2xl ${bgColor} p-8 shadow-xl`}
+              aria-labelledby="care-areas-heading">
+              <h2
+                id="care-areas-heading"
+                className={`mb-4 text-2xl font-bold ${textColor}`}>
+                Areas of care
+              </h2>
+              <ul className="space-y-2 text-base">
+                {CLINIC_SERVICES.map(service => (
+                  <li key={service.slug}>
+                    <Link
+                      to={`/services/${service.slug}`}
+                      className="text-blue-600 underline hover:text-blue-800">
+                      {service.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </div>
         </section>
       </main>
     </div>
