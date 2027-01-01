@@ -41,6 +41,8 @@ export interface PaymentBookingData {
   orderId: string;
   paymentMethod?: string;
   paymentStatus?: string;
+  /** When the booking was made (ISO string from the backend). */
+  timestamp?: string;
   refundInfo?: {
     refundId?: string;
     status?: string;

@@ -34,13 +34,28 @@ export function formatLocalAppointmentDate(isoDate: string): string {
   });
 }
 
+const BOOKED_ON_FORMAT: Intl.DateTimeFormatOptions = {
+  day: '2-digit',
+  month: 'short',
+  year: 'numeric',
+  hour: '2-digit',
+  minute: '2-digit',
+};
+
 /** Current local date-time string for receipt "Booked on" line. */
 export function formatLocalBookedOnNow(): string {
-  return new Date().toLocaleString('en-IN', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-  });
+  return new Date().toLocaleString('en-IN', BOOKED_ON_FORMAT);
+}
+
+/**
+ * Receipt "Booked on" line from the booking's stored ISO timestamp.
+ * Falls back to now when the timestamp is missing or invalid (a booking
+ * that was just made may not carry one).
+ */
+export function formatLocalBookedOn(timestamp?: string): string {
+  const bookedAt = timestamp ? new Date(timestamp) : null;
+  if (!bookedAt || Number.isNaN(bookedAt.getTime())) {
+    return formatLocalBookedOnNow();
+  }
+  return bookedAt.toLocaleString('en-IN', BOOKED_ON_FORMAT);
 }

@@ -17,6 +17,7 @@ export function toPaymentBookingData(
     orderId: booking.orderId,
     paymentMethod: booking.paymentMethod,
     paymentStatus: booking.paymentStatus,
+    timestamp: booking.timestamp,
     refundInfo: booking.refundInfo,
   };
 }

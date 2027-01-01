@@ -6,7 +6,7 @@ import {
 } from '@/constants/clinicSchedule';
 import {
   formatLocalAppointmentDate,
-  formatLocalBookedOnNow,
+  formatLocalBookedOn,
 } from '@/utils/calendarDates';
 
 interface BookingReceiptProps {
@@ -19,7 +19,10 @@ export const BookingReceipt: React.FC<BookingReceiptProps> = ({
   const [formattedDate] = useState(() =>
     formatLocalAppointmentDate(bookingData.date),
   );
-  const [bookingTime] = useState(() => formatLocalBookedOnNow());
+  // Stored booking time from search results; now for a just-made booking.
+  const [bookingTime] = useState(() =>
+    formatLocalBookedOn(bookingData.timestamp),
+  );
 
   return (
     <div

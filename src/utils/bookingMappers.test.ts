@@ -16,6 +16,7 @@ describe('toPaymentBookingData', () => {
       orderId: 'ord_1',
       paymentMethod: 'UPI',
       paymentStatus: 'successful',
+      timestamp: '2026-12-24T12:45:00.000Z',
       refundInfo: {refundId: 'rf_1', reason: 'n/a'},
     };
 
@@ -31,6 +32,7 @@ describe('toPaymentBookingData', () => {
       orderId: 'ord_1',
       paymentMethod: 'UPI',
       paymentStatus: 'successful',
+      timestamp: '2026-12-24T12:45:00.000Z',
       refundInfo: {refundId: 'rf_1', reason: 'n/a'},
     });
   });

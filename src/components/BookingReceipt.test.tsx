@@ -49,4 +49,16 @@ describe('BookingReceipt', () => {
     ).toBeInTheDocument();
     expect(screen.queryByText('Amount Paid:')).not.toBeInTheDocument();
   });
+
+  it('shows the stored booking time in the Booked on line', () => {
+    const stored = new Date(2026, 11, 24, 18, 15, 0).toISOString();
+    render(
+      <BookingReceipt bookingData={{...paidBooking, timestamp: stored}} />,
+    );
+
+    const bookedOn = screen.getByText(/^Booked on:/);
+    expect(bookedOn.textContent).toMatch(/24/);
+    expect(bookedOn.textContent).toMatch(/Dec/);
+    expect(bookedOn.textContent).toMatch(/2026/);
+  });
 });
