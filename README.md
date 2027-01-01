@@ -6,6 +6,7 @@ Canonical production host (from app SEO and `vercel.json`): [www.dr-major-amlan-
 
 ## Developer documentation
 
+- [System overview](docs/SYSTEM_OVERVIEW.md): how this site, the backend API, DNS, Vercel, Firebase, and Cloudflare fit together. Start here if you are taking over the project
 - [Frontend architecture and folder structure](docs/ARCHITECTURE.md)
 - [User flows and backend API](docs/FLOWS_AND_API.md)
 
@@ -55,7 +56,7 @@ Agartala, West Tripura — 799001
 | CSS           | Tailwind CSS 4 (`tailwindcss`, `@tailwindcss/vite` in **devDependencies**), `tailwind.config.ts` (dark mode: `class`, custom breakpoints) |
 | Routing       | `react-router-dom` 7 (lazy-loaded pages except `Home`, `Suspense`)                                                                        |
 | State         | Zustand 5 + Immer (`src/appStore/*` slices)                                                                                               |
-| Auth          | Firebase 12 browser SDK for Google sign-in and ID tokens; booking data comes from the backend                                             |
+| Auth          | Firebase 13 browser SDK for the admin Google sign-in only; the backend then sets a session cookie                                         |
 | Integrations  | Google sign-in (admin), PhonePe (**redirect** flow via backend), Google Maps / Places (via CSP allowlist), Cloudinary assets              |
 | PDF / capture | `jspdf`, `html-to-image`                                                                                                                  |
 | Icons         | Font Awesome subset loaded from `src/utils/icons.ts`                                                                                      |
@@ -81,8 +82,8 @@ Production is deployed on **Vercel**; the repository does not record the Vercel 
 - **React SPA**: `index.html` + `src/main.tsx` → `App` → `AuthWrapper` → `Routing`.
 - **HTTP backend** (`import.meta.env.VITE_API_BACKEND_URL`): All booking-critical reads/writes happen via the backend (slot availability, payment order creation, payment status, clinic status, appointment search, and protected admin operations). The frontend keeps a small **30s in-memory cache** for slot availability in `src/services/appointmentService.ts`.
 - **Firestore (browser)**: **Not used** for booking slots/availability in the current code paths (intentionally moved to backend Admin SDK so client Firestore rules can be tightened safely).
-- **Admin UI**: Firebase Google popup sign-in; only emails listed in env vars are treated as admins in the client (-navbar modals, download/control tools). Server-side authorization for APIs is enforced on the backend.
-- **`AuthWrapper`**: Imports Firebase on demand after first render, then syncs `onIdTokenChanged` into Zustand; initializes theme from cookie.
+- **Admin UI**: Firebase Google popup sign-in behind a Cloudflare Turnstile check. The backend swaps the Google ID token for an httpOnly session cookie (8 hours) and the Firebase client session is dropped, so page scripts never hold a token. Admin requests send the cookie plus an `X-CSRF-Token` header (`src/services/adminSession.ts`). Only emails listed in env vars are treated as admins in the client (navbar modals, download/control tools); the backend enforces access.
+- **`AuthWrapper`**: Restores the admin session from `GET /api/auth/me`, only when this browser signed in before (a localStorage flag), so public visitors make no extra request; initializes theme from cookie.
 - **`ProtectedRoute`** (wraps `/admin-login`): If an admin session already exists, user is redirected to **`/home`** so the login screen is only for unauthenticated visitors.
 - **`useSEO`**: Per-route `<title>`, meta, canonical URLs, and structured data from `src/seo/seoData.ts` (`openingHoursSpecification` includes Saturday; Wednesday omitted; the 2nd/4th Saturday closure is in the description because JSON-LD cannot express it). Unknown routes get `noindex`. The build writes one HTML file per route so non-JavaScript crawlers see each page's own tags and summary; see `docs/ARCHITECTURE.md`.
 
@@ -123,14 +124,16 @@ Create `.env.local` (or set in Vercel **Environment Variables**) with:
 - `VITE_FIREBASE_ADMIN_EMAIL1`
 - `VITE_FIREBASE_ADMIN_EMAIL2`
 
+**Cloudflare Turnstile (booking form and admin login)**
+
+- `VITE_TURNSTILE_SITE_KEY` — public site key. Local dev uses Cloudflare's test key `1x00000000000000000000AA`.
+
 Never commit real secrets; keep them in local env files (gitignored) or Vercel.
 
 ## Vercel serverless (`api/`)
 
-- `api/payment/webhook.js` — Proxies PhonePe webhooks to the real backend (`BACKEND_URL`, optional `WEBHOOK_ENDPOINT_PATH`) so webhook URLs can use the frontend-approved domain while processing stays on the backend.
-- `api/payment/webhook-test.js` — Test counterpart.
-
-**Note:** The webhook proxy currently has a fallback default backend URL in code if `BACKEND_URL` is not set. Prefer setting `BACKEND_URL` in Vercel env for correctness across Preview/Production.
+- `api/payment/webhook.js` and `webhook-test.js` — PhonePe webhook stubs. While PhonePe is disabled they return 503 `PHONEPE_DISABLED`.
+- `api/payment.preserved/` — the full proxy that forwards PhonePe webhooks to the backend (`BACKEND_URL`, optional `WEBHOOK_ENDPOINT_PATH`). When it is restored, set `BACKEND_URL` to `https://api.dr-major-amlan-ent.in`: its in-code fallback is the old `*.vercel.app` address, which the backend now answers with 404.
 
 SPA routing, apex→www redirect, and security headers (CSP covering Firebase, Google, PhonePe, Maps, backend host) are declared in **`vercel.json`**.
 

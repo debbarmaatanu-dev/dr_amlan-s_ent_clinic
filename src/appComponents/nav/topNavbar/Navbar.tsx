@@ -1,4 +1,5 @@
 import {Fragment, useEffect, useRef, useState} from 'react';
+import {endAdminSession} from '@/services/adminSession';
 import {useNavigate} from 'react-router-dom';
 import {useAppStore} from '@/appStore/appStore';
 import {LogoSection} from './LogoSection';
@@ -26,6 +27,7 @@ export const NavBar = () => {
   const navigation = useNavigate();
   const user = useAppStore(state => state.user);
   const authInitialized = useAppStore(state => state.authInitialized);
+  const setUser = useAppStore(state => state.setUser);
   const setMobileNavOpen = useAppStore(state => state.setMobileNavOpen);
   const {actualTheme} = useTheme();
 
@@ -79,8 +81,8 @@ export const NavBar = () => {
 
   const handleLogout = async () => {
     try {
-      const {auth} = await import('@/services/firebase');
-      await auth.signOut();
+      await endAdminSession();
+      setUser(null);
       setShowLogoutModal(false);
       handleNavClick('home');
       window.scrollTo(0, 0);

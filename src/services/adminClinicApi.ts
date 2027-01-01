@@ -1,5 +1,5 @@
 import {logger} from '../utils/logger';
-import {getBearerAuthHeaders} from './authHeaders';
+import {adminFetch} from './adminSession';
 
 export interface ProtectedClinicStatus {
   isManuallyOverridden: boolean;
@@ -21,15 +21,10 @@ export type AdminActionResult =
  */
 export async function fetchProtectedClinicStatus(): Promise<ProtectedClinicStatusResult> {
   try {
-    const headers = await getBearerAuthHeaders();
-    if (!headers) {
+    const response = await adminFetch('/api/protected/clinic-status');
+    if (!response || response.status === 401) {
       return {ok: false, authRequired: true, error: 'Authentication required'};
     }
-
-    const response = await fetch(
-      `${import.meta.env.VITE_API_BACKEND_URL}/api/protected/clinic-status`,
-      {method: 'GET', headers},
-    );
 
     const data = await response.json();
     if (data.success) {
@@ -51,22 +46,13 @@ export async function controlClinicClosure(
   closedTill: string | null,
 ): Promise<AdminActionResult> {
   try {
-    const headers = await getBearerAuthHeaders();
-    if (!headers) {
+    const response = await adminFetch('/api/protected/control-clinic', {
+      method: 'POST',
+      body: JSON.stringify({closedFrom, closedTill}),
+    });
+    if (!response || response.status === 401) {
       return {ok: false, authRequired: true, error: 'Authentication required'};
     }
-
-    const response = await fetch(
-      `${import.meta.env.VITE_API_BACKEND_URL}/api/protected/control-clinic`,
-      {
-        method: 'POST',
-        headers,
-        body: JSON.stringify({
-          closedFrom,
-          closedTill,
-        }),
-      },
-    );
 
     const data = await response.json();
 
@@ -94,18 +80,12 @@ export async function controlClinicClosure(
  */
 export async function turnOnClinicBookings(): Promise<AdminActionResult> {
   try {
-    const headers = await getBearerAuthHeaders();
-    if (!headers) {
+    const response = await adminFetch('/api/protected/turn-on-clinic', {
+      method: 'POST',
+    });
+    if (!response || response.status === 401) {
       return {ok: false, authRequired: true, error: 'Authentication required'};
     }
-
-    const response = await fetch(
-      `${import.meta.env.VITE_API_BACKEND_URL}/api/protected/turn-on-clinic`,
-      {
-        method: 'POST',
-        headers,
-      },
-    );
 
     const data = await response.json();
 

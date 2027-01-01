@@ -1,6 +1,6 @@
 # Frontend architecture
 
-This document describes the frontend as it is implemented in this repository. [Flows and backend API](./FLOWS_AND_API.md) covers requests that cross into the separate backend repository.
+This document describes the frontend as it is implemented in this repository. [Flows and backend API](./FLOWS_AND_API.md) covers requests that cross into the separate backend repository. [System overview](./SYSTEM_OVERVIEW.md) covers both repositories, DNS, env vars, and third-party services.
 
 ## System boundary
 
@@ -16,14 +16,14 @@ flowchart LR
   API --> PhonePe[PhonePe payment service]
 ```
 
-The frontend owns pages, form state, display rules, and client-side validation. It does not directly read or write appointment documents in Firestore. The backend is authoritative for slot counts, booking creation, payment status, clinic controls, and admin authorization. The frontend's Firebase SDK is used for Google sign-in and ID tokens.
+The frontend owns pages, form state, display rules, and client-side validation. It does not directly read or write appointment documents in Firestore. The backend is authoritative for slot counts, booking creation, payment status, clinic controls, and admin authorization. The frontend's Firebase SDK is used only for the admin's Google sign-in; the ID token is exchanged for a backend session cookie right away.
 
 ## Startup and routing
 
 1. `index.html` supplies the app root, initial metadata, favicons, and resource hints.
 2. [`src/main.tsx`](../src/main.tsx) loads the Font Awesome subset and mounts `App` in React Strict Mode.
 3. [`src/App.tsx`](../src/App.tsx) wraps the router in `AuthWrapper`.
-4. [`src/AuthWrapper.tsx`](../src/AuthWrapper.tsx) restores the theme from a cookie, imports Firebase on demand after the first render (so it stays out of the main bundle), checks the current Firebase user, and keeps the Zustand admin state in sync with `onIdTokenChanged`. It does not block the first render while auth initializes.
+4. [`src/AuthWrapper.tsx`](../src/AuthWrapper.tsx) restores the theme from a cookie and, only when this browser signed in as admin before, restores the admin session from the backend (`GET /api/auth/me`) into Zustand. Firebase loads only on the admin login page. It does not block the first render while auth initializes.
 5. [`src/Routing.tsx`](../src/Routing.tsx) owns the browser router, lazy page imports, shared navbar/footer, and floating controls.
 
 | Route                                           | Page and purpose                                                                 |
@@ -60,7 +60,7 @@ Page modules are loaded on demand with `React.lazy` and `Suspense`, except `Home
 ## State and data ownership
 
 - **Local component state** holds form values, selected dates, modal visibility, loading states, and receipt data. The appointment form validates fields before invoking the page's payment handler.
-- **Zustand `adminSlice`** holds the allowlisted Firebase user and auth initialization state. Client-side email checks control UI visibility only; the backend checks tokens and its own admin email list.
+- **Zustand `adminSlice`** holds the signed-in admin (`{email}`, restored from the backend session) and auth initialization state. Client-side email checks control UI visibility only; the backend checks tokens and its own admin email list.
 - **Zustand `clinicSlice`** fetches the public clinic status endpoint and stores the manual-closure status and display message. `useClinicStatus` combines this with today's date for the booking UI.
 - **Zustand `themeSlice`** applies the `dark` class and persists the choice in a cookie.
 - **`appointmentService` slot cache** keeps backend slot counts in memory for 30 seconds. A forced refresh bypasses it after a successful payment return. This cache is a UI optimization, not a reservation or final availability check.

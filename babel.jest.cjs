@@ -18,6 +18,7 @@ module.exports = {
                   VITE_API_BACKEND_URL: "http://backend.test",
                   VITE_FIREBASE_ADMIN_EMAIL1: "admin1@test.com",
                   VITE_FIREBASE_ADMIN_EMAIL2: "admin2@test.com",
+                  VITE_TURNSTILE_SITE_KEY: "test-site-key",
                   DEV: true,
                   PROD: false
                 }}`,

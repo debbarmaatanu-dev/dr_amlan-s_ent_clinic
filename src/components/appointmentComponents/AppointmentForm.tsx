@@ -3,6 +3,7 @@ import {ClipLoader} from '@/components/ClipLoader';
 import {useTheme} from '@/hooks/useTheme';
 import {useClinicStatus} from '@/hooks/useClinicStatus';
 import {ClinicScheduleSummaryText} from '@/components/ClinicScheduleSummaryText';
+import {TurnstileWidget} from '@/components/TurnstileWidget';
 /* PRESERVED kill-switch:
 import {PAYMENTS_TEMPORARILY_DISABLED} from '@/constants/paymentGateway';
 */
@@ -28,6 +29,9 @@ interface AppointmentFormProps {
   onSubmit: (e: React.SubmitEvent<HTMLFormElement>) => void;
   today: string;
   maxDate: string;
+  /** Changing it remounts the security check for a fresh token. */
+  turnstileKey: number;
+  onTurnstileToken: (token: string | null) => void;
 }
 
 export const AppointmentForm: React.FC<AppointmentFormProps> = ({
@@ -45,6 +49,8 @@ export const AppointmentForm: React.FC<AppointmentFormProps> = ({
   onSubmit,
   today,
   maxDate,
+  turnstileKey,
+  onTurnstileToken,
 }) => {
   const {actualTheme} = useTheme();
   const {isClinicClosed, clinicStatus} = useClinicStatus();
@@ -437,6 +443,14 @@ export const AppointmentForm: React.FC<AppointmentFormProps> = ({
           </p>
         </div>
       </fieldset>
+
+      {/* Cloudflare Turnstile security check */}
+      <TurnstileWidget
+        key={turnstileKey}
+        action="booking"
+        theme={actualTheme === 'light' ? 'light' : 'dark'}
+        onToken={onTurnstileToken}
+      />
 
       {/* Submit Button */}
       <button

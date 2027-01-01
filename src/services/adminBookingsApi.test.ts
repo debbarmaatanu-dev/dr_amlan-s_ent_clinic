@@ -1,47 +1,41 @@
 import {afterEach, beforeEach, describe, expect, it, jest} from '@jest/globals';
-import {auth} from './firebase';
+import {adminFetch} from './adminSession';
 import {fetchAdminBookings} from './adminBookingsApi';
 
-jest.mock('./firebase', () => ({
-  auth: {
-    currentUser: null as null | {getIdToken: () => Promise<string>},
-  },
+jest.mock('./adminSession', () => ({
+  adminFetch: jest.fn(),
 }));
 
-describe('fetchAdminBookings', () => {
-  const fetchMock = jest.fn() as jest.MockedFunction<typeof fetch>;
-  const getIdToken = jest.fn(async () => 'token-abc');
+const adminFetchMock = jest.mocked(adminFetch);
 
+describe('fetchAdminBookings', () => {
   beforeEach(() => {
     jest.spyOn(console, 'error').mockImplementation(() => {});
-    fetchMock.mockReset();
-    global.fetch = fetchMock;
-    (
-      auth as {currentUser: null | {getIdToken: typeof getIdToken}}
-    ).currentUser = null;
-    getIdToken.mockClear();
+    adminFetchMock.mockReset();
   });
 
   afterEach(() => {
     jest.restoreAllMocks();
   });
 
-  it('requires authentication', async () => {
+  it('requires an admin session', async () => {
+    adminFetchMock.mockResolvedValue(null);
     await expect(fetchAdminBookings('2026-09-03')).resolves.toEqual({
       ok: false,
       error: 'Authentication required. Please log in again.',
     });
-    expect(fetchMock).not.toHaveBeenCalled();
+
+    adminFetchMock.mockResolvedValue({status: 401} as Response);
+    await expect(fetchAdminBookings('2026-09-03')).resolves.toEqual({
+      ok: false,
+      error: 'Authentication required. Please log in again.',
+    });
   });
 
-  it('fetches bookings with a bearer token', async () => {
-    (auth as {currentUser: {getIdToken: typeof getIdToken}}).currentUser = {
-      getIdToken,
-    };
+  it('fetches bookings through the session', async () => {
     const bookings = [{slotNumber: 1, name: 'Pat', phone: '9876543210'}];
-
-    fetchMock.mockResolvedValue({
-      ok: true,
+    adminFetchMock.mockResolvedValue({
+      status: 200,
       json: async () => ({success: true, bookings}),
     } as Response);
 
@@ -49,27 +43,14 @@ describe('fetchAdminBookings', () => {
       ok: true,
       bookings,
     });
-
-    expect(getIdToken).toHaveBeenCalledWith(true);
-    expect(fetchMock).toHaveBeenCalledWith(
-      'http://backend.test/api/protected/bookings/2026-09-03',
-      {
-        method: 'GET',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: 'Bearer token-abc',
-        },
-      },
+    expect(adminFetchMock).toHaveBeenCalledWith(
+      '/api/protected/bookings/2026-09-03',
     );
   });
 
   it('maps backend and network failures', async () => {
-    (auth as {currentUser: {getIdToken: typeof getIdToken}}).currentUser = {
-      getIdToken,
-    };
-
-    fetchMock.mockResolvedValueOnce({
-      ok: true,
+    adminFetchMock.mockResolvedValueOnce({
+      status: 200,
       json: async () => ({success: false, error: 'No bookings'}),
     } as Response);
 
@@ -78,7 +59,7 @@ describe('fetchAdminBookings', () => {
       error: 'No bookings',
     });
 
-    fetchMock.mockRejectedValueOnce(new Error('offline'));
+    adminFetchMock.mockRejectedValueOnce(new Error('offline'));
 
     await expect(fetchAdminBookings('2026-09-03')).resolves.toEqual({
       ok: false,

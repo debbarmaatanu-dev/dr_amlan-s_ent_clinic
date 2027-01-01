@@ -37,7 +37,9 @@ The date is first checked by [`clinicSchedule.ts`](../src/constants/clinicSchedu
 
 Patients can search by phone number and date through [`appointmentSearchApi.ts`](../src/services/appointmentSearchApi.ts). The backend reads `appointment_bookings` and returns either one booking for a receipt or several bookings for a selection table. The frontend maps a selected table row to receipt data in [`bookingMappers.ts`](../src/utils/bookingMappers.ts).
 
-Admins sign in with Firebase Google popup auth. [`AuthWrapper.tsx`](../src/AuthWrapper.tsx) exposes a user in client state only when the email matches the `VITE_FIREBASE_ADMIN_EMAIL1/2` allowlist. For protected requests, [`authHeaders.ts`](../src/services/authHeaders.ts) gets a fresh Firebase ID token and sends `Authorization: Bearer <token>`. The backend independently verifies the token with Firebase Admin and checks `ADMIN_EMAIL1/2`. The frontend email check alone does not grant API access.
+Admins pass a Cloudflare Turnstile check, then sign in with the Firebase Google popup. [`googleLoginHelper.ts`](../src/services/googleLoginHelper.ts) sends the fresh ID token to `POST /api/auth/session`; the backend verifies it, checks `ADMIN_EMAIL1/2`, and sets an httpOnly, SameSite=Strict session cookie (8 hours) plus a CSRF cookie. The Firebase client session is then signed out, so no token stays in the browser. [`adminSession.ts`](../src/services/adminSession.ts) sends the cookie and an `X-CSRF-Token` header on every protected request; a 401 signs the admin out of the UI. [`AuthWrapper.tsx`](../src/AuthWrapper.tsx) restores the session after a reload with `GET /api/auth/me`, and logout calls `POST /api/auth/logout`. The frontend email check alone does not grant API access.
+
+The booking form also needs a Turnstile token, sent as the `X-Turnstile-Token` header. Tokens work once, so the widget is remounted after each submit.
 
 The admin download modal retrieves bookings for a chosen date. The admin control modal reads protected clinic status, posts a closure range, or turns bookings on for today. The public clinic status endpoint feeds the navbar and appointment page; protected clinic endpoints drive admin controls. A manual closure is separate from the regular weekly schedule.
 
@@ -45,21 +47,24 @@ The admin download modal retrieves bookings for a chosen date. The admin control
 
 All paths in this table are on the **backend origin**, except the final two proxy paths. JSON responses use `success` for application-level status; callers also handle fetch/parse failures.
 
-| Method and path                                         | Frontend caller                                  | Main response/use                                                 |
-| ------------------------------------------------------- | ------------------------------------------------ | ----------------------------------------------------------------- |
-| `GET /api/appointment/available-slots?date=YYYY-MM-DD`  | `appointmentService.checkAvailableSlots`         | `availableSlots`; 30-second browser cache                         |
-| `GET /api/appointment/clinic-status`                    | `appStore/clinicSlice`                           | Public manual-closure status and banner message                   |
-| `POST /api/appointment/search`                          | `appointmentSearchApi.searchAppointments`        | `booking` or `bookings` for receipt lookup                        |
-| `POST /api/appointment/book-pay-at-clinic`              | `appointmentService.createPayAtClinicBooking`    | Confirmed booking; payment at clinic (TEMPORARY active path)      |
-| `POST /api/payment/create-order`                        | `appointmentService.initiatePayment` (preserved) | `redirectUrl` for PhonePe checkout (inactive UI)                  |
-| `GET /api/payment/webhook-status/:transactionId`        | `appointmentService.resolvePaymentCallback`      | Whether a webhook has processed the transaction                   |
-| `GET /api/payment/status-by-transaction/:transactionId` | `appointmentService.resolvePaymentCallback`      | Payment status and booking details                                |
-| `GET /api/protected/bookings/:date`                     | `adminBookingsApi.fetchAdminBookings`            | Date's bookings; Firebase bearer token required                   |
-| `GET /api/protected/clinic-status`                      | `adminClinicApi.fetchProtectedClinicStatus`      | Admin clinic-control state; bearer token required                 |
-| `POST /api/protected/control-clinic`                    | `adminClinicApi.controlClinicClosure`            | Set `closedFrom` and optional `closedTill`; bearer token required |
-| `POST /api/protected/turn-on-clinic`                    | `adminClinicApi.turnOnClinicBookings`            | Turn bookings on for today; bearer token required                 |
-| `POST /api/payment/webhook`                             | PhonePe to frontend Vercel proxy                 | Forwarded to backend `POST /payment/webhook`                      |
-| `GET/POST /api/payment/webhook-test`                    | Proxy connectivity checks                        | Forwarded to backend `/payment/webhook-test`                      |
+| Method and path                                         | Frontend caller                                  | Main response/use                                                  |
+| ------------------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------ |
+| `GET /api/appointment/available-slots?date=YYYY-MM-DD`  | `appointmentService.checkAvailableSlots`         | `availableSlots`; 30-second browser cache                          |
+| `GET /api/appointment/clinic-status`                    | `appStore/clinicSlice`                           | Public manual-closure status and banner message                    |
+| `POST /api/appointment/search`                          | `appointmentSearchApi.searchAppointments`        | `booking` or `bookings` for receipt lookup                         |
+| `POST /api/appointment/book-pay-at-clinic`              | `appointmentService.createPayAtClinicBooking`    | Confirmed booking; payment at clinic; Turnstile token required     |
+| `POST /api/auth/session`                                | `adminSession.createAdminSession`                | Admin session cookies from a Google ID token; Turnstile required   |
+| `GET /api/auth/me`                                      | `adminSession.restoreAdminSession`               | Current admin email and CSRF token after a reload                  |
+| `POST /api/auth/logout`                                 | `adminSession.endAdminSession`                   | Revokes the session and clears both cookies                        |
+| `POST /api/payment/create-order`                        | `appointmentService.initiatePayment` (preserved) | `redirectUrl` for PhonePe checkout (inactive UI)                   |
+| `GET /api/payment/webhook-status/:transactionId`        | `appointmentService.resolvePaymentCallback`      | Whether a webhook has processed the transaction                    |
+| `GET /api/payment/status-by-transaction/:transactionId` | `appointmentService.resolvePaymentCallback`      | Payment status and booking details                                 |
+| `GET /api/protected/bookings/:date`                     | `adminBookingsApi.fetchAdminBookings`            | Date's bookings; admin session and CSRF header required            |
+| `GET /api/protected/clinic-status`                      | `adminClinicApi.fetchProtectedClinicStatus`      | Admin clinic-control state; admin session required                 |
+| `POST /api/protected/control-clinic`                    | `adminClinicApi.controlClinicClosure`            | Set `closedFrom` and optional `closedTill`; admin session required |
+| `POST /api/protected/turn-on-clinic`                    | `adminClinicApi.turnOnClinicBookings`            | Turn bookings on for today; admin session required                 |
+| `POST /api/payment/webhook`                             | PhonePe to frontend Vercel proxy                 | Forwarded to backend `POST /payment/webhook`                       |
+| `GET/POST /api/payment/webhook-test`                    | Proxy connectivity checks                        | Forwarded to backend `/payment/webhook-test`                       |
 
 The backend implementation is in the sibling `dr_amlan-s_ent_clinic_backend` repository: `src/routes/appointmentRoutes.ts`, `paymentRoutes.ts`, `protected.ts`, and `webhookRoutes.ts`. Its `src/services/bookingService.ts` and `phonePeService.ts` own final booking and payment work.
 
@@ -69,11 +74,13 @@ The backend implementation is in the sibling `dr_amlan-s_ent_clinic_backend` rep
 | ------------------------- | --------------------------------------------------- | ----------------------------------------------------------------------- |
 | Frontend Vite build       | `VITE_API_BACKEND_URL`                              | Backend base URL embedded in browser JavaScript                         |
 | Frontend Vite build       | `VITE_FIREBASE_*`                                   | Firebase web-app configuration and client admin UI allowlist            |
+| Frontend Vite build       | `VITE_TURNSTILE_SITE_KEY`                           | Public Turnstile site key for the booking form and admin login          |
 | Frontend Vercel functions | `BACKEND_URL`, optional `WEBHOOK_ENDPOINT_PATH`     | Server-to-server webhook forwarding; proxy code has a fallback URL      |
 | Backend Vercel project    | `FRONTEND_DNS`, optional other `FRONTEND_*` origins | PhonePe return URL and backend CORS allowlist                           |
 | Backend Vercel project    | Firebase Admin, PhonePe, and admin-email variables  | Token verification, Firestore access, payment, and server authorization |
+| Backend Vercel project    | `TURNSTILE_SECRET_KEY`                              | Server-side Turnstile token checks                                      |
 
-`VITE_*` values are compiled into the public browser bundle. Keep Firebase Admin credentials, PhonePe credentials, and webhook passwords in the backend's server environment. Keep the backend origin in the frontend's CSP `connect-src` list and the frontend origin in the backend CORS allowlist. For local development, use [`.env.example`](../.env.example) for frontend variable names and the backend repository's `.env.example` for server variables.
+`VITE_*` values are compiled into the public browser bundle. Keep Firebase Admin credentials, PhonePe credentials, and webhook passwords in the backend's server environment. Keep the backend origin (`https://api.dr-major-amlan-ent.in`) in the frontend's CSP `connect-src` list and the frontend origin in the backend CORS allowlist. For local development, use [`.env.example`](../.env.example) for frontend variable names and the backend repository's `.env.example` for server variables.
 
 ## Integration checks after changes
 

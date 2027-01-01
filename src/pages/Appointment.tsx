@@ -69,6 +69,9 @@ export const Appointment = (): React.JSX.Element => {
   const [phone, setPhone] = useState<string>('');
   // PRESERVED: () => paymentCallbackId !== null && !PAYMENTS_TEMPORARILY_DISABLED
   const [loading, setLoading] = useState<boolean>(false);
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  // Turnstile tokens work once; a new key remounts the widget for a new one.
+  const [turnstileKey, setTurnstileKey] = useState(0);
   const [availableOnlineSlots, setAvailableOnlineSlots] = useState<number>(10);
   const [message, setMessage] = useState<{
     type: 'success' | 'error';
@@ -237,6 +240,22 @@ export const Appointment = (): React.JSX.Element => {
     }
     */
 
+    if (!turnstileToken) {
+      const errorMessage =
+        'Please wait for the security check below to finish, then try again.';
+      setModalContent({
+        title: 'Security Check',
+        message: errorMessage,
+        type: 'warning',
+      });
+      setShowModal(true);
+      setMessage({type: 'error', text: errorMessage});
+      return;
+    }
+    const bookingTurnstileToken = turnstileToken;
+    setTurnstileToken(null);
+    setTurnstileKey(key => key + 1);
+
     setLoading(true);
     setMessage(null);
 
@@ -299,6 +318,7 @@ export const Appointment = (): React.JSX.Element => {
         gender,
         ageNum,
         phone,
+        bookingTurnstileToken,
       );
 
       if (!result.success) {
@@ -410,6 +430,8 @@ export const Appointment = (): React.JSX.Element => {
                 onSubmit={handleSubmit}
                 today={today}
                 maxDate={maxDateString}
+                turnstileKey={turnstileKey}
+                onTurnstileToken={setTurnstileToken}
               />
 
               {/* Payment Note */}

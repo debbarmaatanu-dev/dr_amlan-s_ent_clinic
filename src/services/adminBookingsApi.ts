@@ -1,34 +1,26 @@
 import {handleGeoRestrictionError} from '../utils/modalHelpers';
 import {logger} from '../utils/logger';
 import type {BookingTableData} from '../types/booking';
-import {getBearerAuthHeaders} from './authHeaders';
+import {adminFetch} from './adminSession';
 
 export type AdminBookingsResult =
   | {ok: true; bookings: BookingTableData[]}
   | {ok: false; error: string};
 
 /**
- * Fetch all bookings for a date (admin, bearer token).
+ * Fetch all bookings for a date (admin session cookie).
  */
 export async function fetchAdminBookings(
   date: string,
 ): Promise<AdminBookingsResult> {
   try {
-    const headers = await getBearerAuthHeaders();
-    if (!headers) {
+    const response = await adminFetch(`/api/protected/bookings/${date}`);
+    if (!response || response.status === 401) {
       return {
         ok: false,
         error: 'Authentication required. Please log in again.',
       };
     }
-
-    const response = await fetch(
-      `${import.meta.env.VITE_API_BACKEND_URL}/api/protected/bookings/${date}`,
-      {
-        method: 'GET',
-        headers,
-      },
-    );
 
     const data = await response.json();
 

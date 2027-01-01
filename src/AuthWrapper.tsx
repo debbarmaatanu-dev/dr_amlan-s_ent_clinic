@@ -1,6 +1,10 @@
 import React, {type ReactNode, useEffect} from 'react';
 import {useAppStore} from './appStore/appStore';
-import {resolveAdminUser} from '@/services/authHelpers';
+import {isAllowedAdminEmail} from '@/services/authHelpers';
+import {
+  onAdminSessionExpired,
+  restoreAdminSession,
+} from '@/services/adminSession';
 
 export const AuthWrapper = ({
   children,
@@ -8,7 +12,6 @@ export const AuthWrapper = ({
   children: ReactNode;
 }): React.ReactNode => {
   const setUser = useAppStore(state => state.setUser);
-  const setAuthInitialized = useAppStore(state => state.setAuthInitialized);
   const initializeTheme = useAppStore(state => state.initializeTheme);
 
   // Initialize theme from cookie on app load (synchronous)
@@ -16,37 +19,24 @@ export const AuthWrapper = ({
     initializeTheme();
   }, [initializeTheme]);
 
-  // Initialize auth state asynchronously in background (non-blocking).
-  // Firebase is imported on demand so it stays out of the main bundle and
-  // does not delay the first paint; admin UI waits on authInitialized.
+  // Restore an admin session in the background (non-blocking). It only
+  // calls the backend when this browser has signed in before, so public
+  // visitors make no extra request. Admin UI waits on authInitialized.
   useEffect(() => {
     let cancelled = false;
-    let unsubscribe: (() => void) | undefined;
 
-    void Promise.all([import('@/services/firebase'), import('firebase/auth')])
-      .then(([{auth}, {onIdTokenChanged}]) => {
-        if (cancelled) return;
+    onAdminSessionExpired(() => setUser(null));
 
-        // Check immediately for an existing session
-        setUser(resolveAdminUser(auth.currentUser));
-
-        // Set up listener for auth state changes
-        unsubscribe = onIdTokenChanged(auth, user => {
-          setUser(resolveAdminUser(user));
-          setAuthInitialized(true);
-        });
-      })
-      .catch(() => {
-        // Without Firebase the public site still works; stop the admin
-        // placeholder from waiting forever.
-        if (!cancelled) setAuthInitialized(true);
-      });
+    void restoreAdminSession().then(email => {
+      if (cancelled) return;
+      setUser(email && isAllowedAdminEmail(email) ? {email} : null);
+    });
 
     return () => {
       cancelled = true;
-      unsubscribe?.();
+      onAdminSessionExpired(null);
     };
-  }, [setUser, setAuthInitialized]);
+  }, [setUser]);
 
   // Render immediately without waiting for auth check
   return children;

@@ -1,11 +1,11 @@
 import {describe, expect, it, jest} from '@jest/globals';
 import {render, screen} from '@testing-library/react';
 import {MemoryRouter, Route, Routes} from 'react-router-dom';
-import type {User} from 'firebase/auth';
+import type {AdminUser} from '../appStore/adminSlice';
 import {ProtectedRoute} from './ProtectedRoute';
 
 const mockState = {
-  user: null as User | null,
+  user: null as AdminUser | null,
 };
 
 jest.mock('../appStore/appStore', () => ({
@@ -37,7 +37,7 @@ describe('ProtectedRoute', () => {
   });
 
   it('redirects authenticated admins to /home', () => {
-    mockState.user = {email: 'admin1@test.com'} as User;
+    mockState.user = {email: 'admin1@test.com'};
 
     render(
       <MemoryRouter initialEntries={['/admin-login']}>

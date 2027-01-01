@@ -1,29 +1,24 @@
 import {afterEach, beforeEach, describe, expect, it, jest} from '@jest/globals';
-import {auth} from './firebase';
+import {adminFetch} from './adminSession';
 import {
   controlClinicClosure,
   fetchProtectedClinicStatus,
   turnOnClinicBookings,
 } from './adminClinicApi';
 
-jest.mock('./firebase', () => ({
-  auth: {
-    currentUser: null as null | {getIdToken: () => Promise<string>},
-  },
+jest.mock('./adminSession', () => ({
+  adminFetch: jest.fn(),
 }));
 
-describe('adminClinicApi', () => {
-  const fetchMock = jest.fn() as jest.MockedFunction<typeof fetch>;
-  const getIdToken = jest.fn(async () => 'token-abc');
+const adminFetchMock = jest.mocked(adminFetch);
 
+const reply = (body: unknown, status = 200) =>
+  ({status, json: async () => body}) as Response;
+
+describe('adminClinicApi', () => {
   beforeEach(() => {
     jest.spyOn(console, 'error').mockImplementation(() => {});
-    fetchMock.mockReset();
-    global.fetch = fetchMock;
-    (auth as {currentUser: {getIdToken: typeof getIdToken}}).currentUser = {
-      getIdToken,
-    };
-    getIdToken.mockClear();
+    adminFetchMock.mockReset();
   });
 
   afterEach(() => {
@@ -31,8 +26,15 @@ describe('adminClinicApi', () => {
   });
 
   describe('fetchProtectedClinicStatus', () => {
-    it('requires auth', async () => {
-      (auth as {currentUser: null}).currentUser = null;
+    it('requires an admin session', async () => {
+      adminFetchMock.mockResolvedValueOnce(null);
+      await expect(fetchProtectedClinicStatus()).resolves.toEqual({
+        ok: false,
+        authRequired: true,
+        error: 'Authentication required',
+      });
+
+      adminFetchMock.mockResolvedValueOnce(reply({}, 401));
       await expect(fetchProtectedClinicStatus()).resolves.toEqual({
         ok: false,
         authRequired: true,
@@ -46,36 +48,21 @@ describe('adminClinicApi', () => {
         closedFrom: '2026-09-01',
         closedTill: '2026-09-05',
       };
-
-      fetchMock.mockResolvedValue({
-        ok: true,
-        json: async () => ({success: true, status}),
-      } as Response);
+      adminFetchMock.mockResolvedValue(reply({success: true, status}));
 
       await expect(fetchProtectedClinicStatus()).resolves.toEqual({
         ok: true,
         status,
       });
-
-      expect(fetchMock).toHaveBeenCalledWith(
-        'http://backend.test/api/protected/clinic-status',
-        {
-          method: 'GET',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: 'Bearer token-abc',
-          },
-        },
+      expect(adminFetchMock).toHaveBeenCalledWith(
+        '/api/protected/clinic-status',
       );
     });
   });
 
   describe('controlClinicClosure', () => {
     it('posts closure dates and builds success message', async () => {
-      fetchMock.mockResolvedValue({
-        ok: true,
-        json: async () => ({success: true}),
-      } as Response);
+      adminFetchMock.mockResolvedValue(reply({success: true}));
 
       await expect(
         controlClinicClosure('2026-09-03', '2026-09-05'),
@@ -83,26 +70,16 @@ describe('adminClinicApi', () => {
         ok: true,
         message: 'Clinic bookings closed from 2026-09-03 to 2026-09-05',
       });
-
-      expect(fetchMock).toHaveBeenCalledWith(
-        'http://backend.test/api/protected/control-clinic',
+      expect(adminFetchMock).toHaveBeenCalledWith(
+        '/api/protected/control-clinic',
         {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: 'Bearer token-abc',
-          },
           body: JSON.stringify({
             closedFrom: '2026-09-03',
             closedTill: '2026-09-05',
           }),
         },
       );
-
-      fetchMock.mockResolvedValueOnce({
-        ok: true,
-        json: async () => ({success: true}),
-      } as Response);
 
       await expect(controlClinicClosure('2026-09-03', null)).resolves.toEqual({
         ok: true,
@@ -112,18 +89,15 @@ describe('adminClinicApi', () => {
     });
 
     it('returns backend and network errors', async () => {
-      fetchMock.mockResolvedValueOnce({
-        ok: true,
-        json: async () => ({success: false, error: 'Denied'}),
-      } as Response);
-
+      adminFetchMock.mockResolvedValueOnce(
+        reply({success: false, error: 'Denied'}),
+      );
       await expect(controlClinicClosure('2026-09-03', null)).resolves.toEqual({
         ok: false,
         error: 'Denied',
       });
 
-      fetchMock.mockRejectedValueOnce(new Error('offline'));
-
+      adminFetchMock.mockRejectedValueOnce(new Error('offline'));
       await expect(controlClinicClosure('2026-09-03', null)).resolves.toEqual({
         ok: false,
         error: 'Failed to update clinic status. Please try again.',
@@ -133,25 +107,15 @@ describe('adminClinicApi', () => {
 
   describe('turnOnClinicBookings', () => {
     it('posts turn-on and returns success', async () => {
-      fetchMock.mockResolvedValue({
-        ok: true,
-        json: async () => ({success: true}),
-      } as Response);
+      adminFetchMock.mockResolvedValue(reply({success: true}));
 
       await expect(turnOnClinicBookings()).resolves.toEqual({
         ok: true,
         message: 'Clinic bookings turned on for today',
       });
-
-      expect(fetchMock).toHaveBeenCalledWith(
-        'http://backend.test/api/protected/turn-on-clinic',
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: 'Bearer token-abc',
-          },
-        },
+      expect(adminFetchMock).toHaveBeenCalledWith(
+        '/api/protected/turn-on-clinic',
+        {method: 'POST'},
       );
     });
   });

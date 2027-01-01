@@ -177,6 +177,7 @@ export const createPayAtClinicBooking = async (
   gender: string,
   age: number,
   phone: string,
+  turnstileToken: string,
 ): Promise<
   {success: true; booking: PaymentBookingData} | {success: false; error: string}
 > => {
@@ -185,7 +186,10 @@ export const createPayAtClinicBooking = async (
       `${import.meta.env.VITE_API_BACKEND_URL}/api/appointment/book-pay-at-clinic`,
       {
         method: 'POST',
-        headers: {'Content-Type': 'application/json'},
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Turnstile-Token': turnstileToken,
+        },
         body: JSON.stringify({date, name, gender, age, phone, amount: 500}),
       },
     );

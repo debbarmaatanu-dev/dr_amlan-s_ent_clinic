@@ -201,13 +201,17 @@ describe('appointmentService', () => {
         'Male',
         30,
         '9876543210',
+        'turnstile-token',
       );
 
       expect(fetchMock).toHaveBeenCalledWith(
         'http://backend.test/api/appointment/book-pay-at-clinic',
         {
           method: 'POST',
-          headers: {'Content-Type': 'application/json'},
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Turnstile-Token': 'turnstile-token',
+          },
           body: JSON.stringify({
             date: '2026-09-03',
             name: 'Test Patient',
@@ -239,7 +243,14 @@ describe('appointmentService', () => {
       } as Response);
 
       await expect(
-        createPayAtClinicBooking('2026-09-03', 'A', 'Female', 25, '9876543210'),
+        createPayAtClinicBooking(
+          '2026-09-03',
+          'A',
+          'Female',
+          25,
+          '9876543210',
+          'tok',
+        ),
       ).resolves.toEqual({
         success: false,
         error: 'Closed by admin',
@@ -253,7 +264,14 @@ describe('appointmentService', () => {
       } as Response);
 
       await expect(
-        createPayAtClinicBooking('2026-09-03', 'A', 'Male', 40, '9876543210'),
+        createPayAtClinicBooking(
+          '2026-09-03',
+          'A',
+          'Male',
+          40,
+          '9876543210',
+          'tok',
+        ),
       ).resolves.toEqual({
         success: false,
         error: expect.stringMatching(/only available in India/i),
@@ -264,7 +282,14 @@ describe('appointmentService', () => {
       fetchMock.mockRejectedValue(new Error('offline'));
 
       await expect(
-        createPayAtClinicBooking('2026-09-03', 'A', 'Male', 40, '9876543210'),
+        createPayAtClinicBooking(
+          '2026-09-03',
+          'A',
+          'Male',
+          40,
+          '9876543210',
+          'tok',
+        ),
       ).resolves.toEqual({
         success: false,
         error: 'Failed to book appointment',

@@ -1,7 +1,8 @@
 import {useAppStore} from '@/appStore/appStore';
 import {handleAdminGoogleLogin} from '@/services/googleLoginHelper';
-import {type MouseEvent} from 'react';
+import {type MouseEvent, useState} from 'react';
 import {useTheme} from '@/hooks/useTheme';
+import {TurnstileWidget} from '@/components/TurnstileWidget';
 
 import {IMAGES} from '@/constants/images';
 
@@ -24,6 +25,9 @@ export default function AdminLoginForm({
 }: AdminLoginFormProps): React.JSX.Element {
   const setAdmin = useAppStore(state => state.setUser);
   const {actualTheme} = useTheme();
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  // Turnstile tokens work once; a new key remounts the widget for a new one.
+  const [turnstileKey, setTurnstileKey] = useState(0);
 
   const allowedAdminEmails: string[] = [
     import.meta.env.VITE_FIREBASE_ADMIN_EMAIL1,
@@ -31,9 +35,15 @@ export default function AdminLoginForm({
   ];
 
   const handleGoogleLogin = (e: MouseEvent<HTMLButtonElement>) => {
+    const token = turnstileToken;
+    if (token) {
+      setTurnstileToken(null);
+      setTurnstileKey(key => key + 1);
+    }
     void handleAdminGoogleLogin(
       e,
       allowedAdminEmails,
+      token,
       setError,
       setLoading,
       setSuccess,
@@ -95,6 +105,16 @@ export default function AdminLoginForm({
             </div>
           </div>
         )}
+
+        {/* Cloudflare Turnstile security check */}
+        <div className="mb-6">
+          <TurnstileWidget
+            key={turnstileKey}
+            action="admin_login"
+            theme={actualTheme === 'light' ? 'light' : 'dark'}
+            onToken={setTurnstileToken}
+          />
+        </div>
 
         {/* Google Login Button */}
         <button
