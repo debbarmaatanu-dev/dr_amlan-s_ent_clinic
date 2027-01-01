@@ -72,7 +72,7 @@ export const handleAdminGoogleLogin = async (
       setAdmin({email: session.email});
       setError(null);
       window.scrollTo(0, 0);
-    }, 2000);
+    }, 800);
   } catch (error: unknown) {
     setLoading(false);
     setError('❌ Google login failed: ' + (error as Error).message);

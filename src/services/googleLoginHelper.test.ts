@@ -113,7 +113,7 @@ describe('handleAdminGoogleLogin', () => {
     expect(setSuccessMessage).toHaveBeenCalledWith('✅ Login successful!');
     expect(setAdmin).not.toHaveBeenCalled();
 
-    jest.advanceTimersByTime(2000);
+    jest.advanceTimersByTime(800);
 
     expect(setAdmin).toHaveBeenCalledWith({email: 'admin1@test.com'});
     expect(setError).toHaveBeenCalledWith(null);
