@@ -48,10 +48,18 @@ export const BookingReceipt: React.FC<BookingReceiptProps> = ({
         <p className="text-sm text-gray-500">Booked on: {bookingTime}</p>
       </div>
 
-      {/* Success Icon */}
+      {/* Success Icon: inline SVG, not the icon font, so the PDF capture
+          needs no font download (blocked by connect-src on the live site). */}
       <div className="mb-6 flex justify-center">
         <div className="flex h-16 w-16 items-center justify-center rounded-full bg-green-100">
-          <i className="fa-solid fa-check text-3xl text-green-600"></i>
+          <svg
+            className="h-[1.875rem] w-[1.875rem] text-green-600"
+            viewBox="0 0 448 512"
+            fill="currentColor"
+            aria-hidden="true"
+            data-testid="receipt-success-icon">
+            <path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z" />
+          </svg>
         </div>
       </div>
 
